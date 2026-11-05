@@ -1,0 +1,22 @@
+schema_version: "1.0"
+preset:
+  id: ust-i2s
+  name: UST Intent-to-Spec
+  version: "0.1.0"
+  description: EARS criteria, traceability, deferred decisions and component impact
+  author: UST
+requires:
+  speckit_version: ">=1.0.0,<2.0.0"
+  extensions:
+    - id: ust-i2s
+      version: "==0.1.0"
+provides:
+  templates:
+    - type: template
+      name: spec-template
+      file: templates/spec-template.md
+      strategy: replace
+    - type: template
+      name: plan-template
+      file: templates/plan-template.md
+      strategy: replace

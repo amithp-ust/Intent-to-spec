@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "ust-i2s": {
+      "version": "0.1.0",
+      "source": "local",
+      "manifest_hash": "sha256:9eff00b8721ad9ffe7ddc0ce09ab4b1c8688f97f0bc9909c683fadadecc7b75e",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": [
+        "speckit-ust-i2s-interview",
+        "speckit-ust-i2s-context",
+        "speckit-ust-i2s-gate"
+      ],
+      "installed_at": "2026-11-05T07:37:26.453327+00:00"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Shield Intent-to-Spec workspace instructions
 
-Read `i2s.profile.yaml` and the applicable files in
-`amithp-ust/shield-context` before starting a session. Use the context repo's
+Read the authoritative `..\shield-context\i2s.profile.yaml` and applicable files in
+`amithp-ust/shield-context` before starting a session. There is no local profile copy. Use the context repo's
 glossary, component map, scope, and standards as the shared source of context.
 
 Do not run a model or gate until the client has approved the required models,
@@ -15,8 +15,20 @@ records into this repository.
 
 Create a feature folder under `specs/<three-digit-sequence>-<intent-slug>/`
 only during an actual Intent-to-Spec session. Do not create placeholder feature
-specs. The canonical package is created after the gate passes and reviewed by
-the client; agents must not merge pull requests.
+specs. Drafts, failed/passing scorecards and the final full package remain in that one feature folder.
+Finalize only after the current build-ready gate passes and open one specification PR here.
+The client reviews/merges; agents must not merge pull requests.
+
+Do not install the full authoring stack or copy specification slices into application repositories.
+Keep actual application component ownership in the context map. Every `##` group in `tasks.md`
+must contain exactly one `Repo: amithp-ust/<mapped-application-repo>` line. After human approval/merge,
+use `i2s handoff --repo <application> --specs-root . --ref <reviewed-40-character-specs-commit>`
+with the current context/profile; build issues live in apps and source URLs reference this repository.
+
+This is an authoring workspace, not a Shield application. Do not run `/speckit-implement` or write
+application implementation code here. Use the installed Intent-to-Spec workflow and routed handoff.
+Generate requirement metrics only here; CSV changes go through PR review. Never edit scores or
+drop failed scorecard runs. Never push directly to protected branches.
 
 The accelerator's agent, skills, gate, Spec Kit preset/extension, and schemas
 are UST-owned. Install them only from an approved pinned release; do not

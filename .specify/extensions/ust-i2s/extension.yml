@@ -1,0 +1,17 @@
+schema_version: "1.0"
+extension:
+  id: ust-i2s
+  name: UST Intent-to-Spec
+  version: "0.1.0"
+  description: Interview, context grounding and independent clarity review
+  author: UST
+requires:
+  speckit_version: ">=1.0.0,<2.0.0"
+provides:
+  commands:
+    - name: speckit.ust-i2s.interview
+      file: commands/interview.md
+    - name: speckit.ust-i2s.context
+      file: commands/context.md
+    - name: speckit.ust-i2s.gate
+      file: commands/gate.md

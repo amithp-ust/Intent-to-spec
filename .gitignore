@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.i2s-tool/
+.i2s-context/
+.i2s-apps/
+# Canonical specs, interviews and scorecards are intentionally versioned.

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "ust-i2s": {
+      "version": "0.1.0",
+      "source": "local",
+      "manifest_hash": "sha256:3bcda893aee78fa450df0adf0bf92df43e6652aa153d70bb33e0a3e164b6e1d0",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": {},
+      "installed_at": "2026-11-05T07:39:57.337693+00:00"
+    }
+  }
+}
