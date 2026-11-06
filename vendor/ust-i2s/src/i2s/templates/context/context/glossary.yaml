@@ -1,0 +1,9 @@
+terms:
+  - id: GL-0001
+    term: Example term
+    aka: []
+    definition: Replace with the business definition, written by the domain owner.
+    source: Replace with the document and section this came from.
+    related: []
+    owner: Replace with the owning team
+    status: draft

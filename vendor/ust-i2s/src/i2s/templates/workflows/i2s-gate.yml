@@ -1,0 +1,74 @@
+name: i2s-gate
+on:
+  pull_request:
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect specification changes
+        id: changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$BASE_SHA" HEAD -- specs | cut -d/ -f2 | sort -u > "$RUNNER_TEMP/i2s-changed-features"
+          if git diff --quiet "$BASE_SHA" HEAD -- specs; then
+            echo "specs=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "specs=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Require client context configuration
+        if: steps.changes.outputs.specs == 'true'
+        env:
+          CONTEXT_REPOSITORY: ${{ vars.I2S_CONTEXT_REPOSITORY }}
+          CONTEXT_REF: ${{ vars.I2S_CONTEXT_REF }}
+        run: |
+          test -n "$CONTEXT_REPOSITORY" || { echo "::error::Set I2S_CONTEXT_REPOSITORY"; exit 1; }
+          [[ "$CONTEXT_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Set I2S_CONTEXT_REF to an approved full commit SHA"; exit 1; }
+      # i2s:token-checkout:start
+      - uses: actions/checkout@v4
+        if: steps.changes.outputs.specs == 'true'
+        with:
+          repository: UST-PACE/Intent-to-spec-accelerator
+          ref: "__I2S_REF__"
+          token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
+          path: .i2s-tool
+          persist-credentials: false
+      # i2s:token-checkout:end
+      - uses: actions/checkout@v4
+        if: steps.changes.outputs.specs == 'true'
+        with:
+          repository: ${{ vars.I2S_CONTEXT_REPOSITORY }}
+          ref: ${{ vars.I2S_CONTEXT_REF }}
+          token: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
+          path: .i2s-context
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        if: steps.changes.outputs.specs == 'true'
+      - run: uv tool install --from __I2S_TOOL_DIR__ ust-i2s
+        if: steps.changes.outputs.specs == 'true'
+      - run: i2s context check .i2s-context
+        if: steps.changes.outputs.specs == 'true'
+      - name: Read current application snapshots
+        if: steps.changes.outputs.specs == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.I2S_APPLICATION_TOKEN || github.token }}
+        run: |
+          i2s context repositories .i2s-context --profile .i2s-context/i2s.profile.yaml > "$RUNNER_TEMP/i2s-application-repositories"
+          while IFS= read -r repository; do
+            gh repo clone "$repository" ".i2s-apps/${repository#*/}" -- --depth 1
+          done < "$RUNNER_TEMP/i2s-application-repositories"
+      - run: i2s doctor --scope gate --profile .i2s-context/i2s.profile.yaml
+        if: steps.changes.outputs.specs == 'true'
+      - name: Verify changed canonical feature packages
+        if: steps.changes.outputs.specs == 'true'
+        run: |
+          while IFS= read -r feature; do
+            if [ -d "specs/$feature" ]; then
+              i2s gate status "specs/$feature" --require-build-ready --context .i2s-context --profile .i2s-context/i2s.profile.yaml --app-repo .i2s-apps
+            fi
+          done < "$RUNNER_TEMP/i2s-changed-features"

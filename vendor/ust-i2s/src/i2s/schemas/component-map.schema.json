@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Component map",
+  "type": "object",
+  "required": ["components"],
+  "properties": {
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "paths", "owner_team"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^CM-[A-Z0-9]+(-[A-Z0-9]+)*$"},
+          "name": {"type": "string", "minLength": 1},
+          "application": {"type": "string"},
+          "repo": {"type": "string"},
+          "external": {"type": "boolean"},
+          "paths": {"type": "array", "items": {"type": "string"}},
+          "depends_on": {"type": "array", "items": {"type": "string", "pattern": "^CM-[A-Z0-9]+(-[A-Z0-9]+)*$"}},
+          "contracts": {"type": "array", "items": {"type": "string"}},
+          "data_classes": {"type": "array", "items": {"type": "string"}},
+          "regions": {"type": "array", "items": {"type": "string"}},
+          "entry_points": {"type": "array", "items": {"type": "string"}},
+          "owns": {"type": "array", "items": {"type": "string"}},
+          "shared_with": {"type": "array", "items": {"type": "string"}},
+          "owner_team": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

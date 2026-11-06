@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glossary",
+  "type": "object",
+  "required": ["terms"],
+  "properties": {
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "term", "definition", "owner", "status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^GL-\\d{4}$"},
+          "term": {"type": "string", "minLength": 1},
+          "aka": {"type": "array", "items": {"type": "string"}},
+          "definition": {"type": "string", "minLength": 1},
+          "source": {"type": "string"},
+          "related": {"type": "array", "items": {"type": "string"}},
+          "owner": {"type": "string", "minLength": 1},
+          "status": {"enum": ["draft", "approved", "deprecated"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

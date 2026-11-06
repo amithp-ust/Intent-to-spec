@@ -1,47 +1,150 @@
-# Shield Insurance Intent-to-Spec workspace
+# Shield canonical Intent-to-Spec workspace
 
-Client-owned workspace for running the UST Intent-to-Spec accelerator for
-Shield Insurance.
+`amithp-ust/Intent-to-spec` is the client-owned **session, canonical specification and metrics**
+repository for the Shield demo. The personal namespace simulates a client organization; this does
+not prove organization-only policy or production readiness.
 
-The accelerator itself remains UST-owned. This repository holds Shield-specific
-configuration and, after an Intent-to-Spec session passes its gate, the
-canonical Spec Kit feature packages.
+## Architecture
 
-## Current contents
+- **UST accelerator:** `UST-PACE/Intent-to-spec-accelerator` owns the method, CLI, schemas,
+  generated agents/skills and Spec Kit contributions.
+- **Authoritative client policy/context:** `amithp-ust/shield-context` owns the only
+  `i2s.profile.yaml`, glossary, actual component map, scope and standards. There is deliberately
+  no duplicate profile in this repository.
+- **This repository:** interviews, research, diagrams, specifications, plans, routed tasks,
+  complete scorecard history, specification PRs, Spec Kit authoring stack and central metrics.
+- **Six Shield application repositories:** implementation source/contracts, feasibility evidence,
+  build issues referencing the canonical specification, application tests and reviewed code PRs.
+  They do not need the full authoring installation or copies/slices of specifications.
 
-- `i2s.profile.yaml`: initial Shield Copilot profile. Model and tool approvals
-  are intentionally pending; this profile does not authorize a model run.
-- `AGENTS.md`: client-specific instructions for sessions and specification
-  changes.
-- `specs/`: intentionally empty until a requirement has completed the workflow.
+Keep all feature artifacts in `specs/NNN-slug/`. The directory stays empty until a real session;
+no placeholder feature, scorecard, model approval or compliance approval is supplied.
 
-The context repo also currently contains an `i2s.profile.yaml`. Keep the two
-profiles aligned until the accelerator setup defines one authoritative location.
+## Installed toolchain
 
-## Accelerator setup status
+- Accelerator revision: `bc98b0c602f9199159009d0b815cf3617857c21e`, vendored in
+  `vendor/ust-i2s` with source/file hashes in `VENDORED.json`. Keep this repository private.
+- Spec Kit CLI: **1.0.10**, initialized for Copilot with portable Python scripts.
+- UST extension and preset: **0.1.0**, installed from the accelerator revision above.
+- Generated Intent-to-Spec agent, five skills and vendored gate/setup/metrics workflows.
+- The constitution is generated from Shield context standards, not an invented compliance sign-off.
 
-This repository is scaffolding only and is not yet runnable. The following
-must be installed from an approved, pinned UST accelerator release:
+Review the coordinated [context PR](https://github.com/amithp-ust/shield-context/pull/2) before
+using this installation. The demo operator approved `claude-sonnet-5.5` and local CLI/tool use
+for synthetic data. Copilot CLI 1.0.105 login and the real isolated judge canary passed locally.
+This is not production approval; each environment must pass its own live check.
 
-- Copilot agent and skills
-- Spec Kit CLI, UST preset, and extension
-- Gate CLI and schemas
-- Bootstrap and required validation workflows
+## Local setup
 
-Use a reviewed full 40-character accelerator commit SHA when installing. Do
-not copy or recreate accelerator-owned files by hand. Validate this profile
-against the release's schemas and run its doctor before using the workflow.
-Complete client model, tool, CLI, and Copilot policy reviews before any
-session or gate execution.
+Clone this repo, `shield-context` and the six Shield applications as siblings. Open **this** repo
+as the active VS Code workspace; use the application clones only for authorized code inspection.
 
-The initial `app_repo` in the profile is `shield-policy-service`. Update it
-through an approved profile change when a session targets another Shield
-application; cross-repository intents need an explicit set of participating
-repositories and owners.
+The private UST checkout/token is no longer required at runtime. In Windows PowerShell run:
 
-## Creating a feature package
+```powershell
+.\scripts\prepare-demo.ps1
+```
 
-Create `specs/<three-digit-sequence>-<intent-slug>/` only as part of a real
-session. The package is produced after the intent has been clarified and the
-shared gate passes. Do not add a sample or placeholder feature spec just to
-populate the directory.
+If needed, run the script with `-GitHubCli <official-gh.exe-path>` to copy a portable CLI into
+the ignored `.tools/gh` directory. The script installs only a local `.venv`, verifies vendor
+hashes, selects the immutable sibling Shield context from `.i2s-demo.json`, clones missing
+mapped apps and runs the full doctor with a live canary. It preserves dirty existing context.
+Install uv and official GitHub CLI >=2.80.0 first; sign in using `copilot.cmd login` and
+`gh.exe auth login` with the demo account. VS Code sign-in alone is not CLI authentication.
+If execution policy blocks the script, use a session-scoped policy allowed by your organization;
+do not disable machine-wide protections. Open a fresh terminal after opening this workspace.
+
+Doctor must pass before any live session/gate run. Use the actual client-approved model IDs, an exact
+installed Copilot CLI version, client-issued authentication and the explicitly accepted
+service-managed backend-version exception. Candidate regulations remain unverified until their
+proper owner supplies evidence/decisions.
+
+The checked-in Spec Kit files are the installed authoring stack; no initialization in application
+repos is needed. When upgrading, use an approved pinned Spec Kit CLI, run `specify init --here
+--force --non-interactive --integration copilot --script py`, install UST extension/preset from
+the same approved accelerator checkout, run `i2s bootstrap --root . --profile
+..\shield-context\i2s.profile.yaml --vendored`, and regenerate the
+constitution with `i2s constitution ..\shield-context --out .specify\memory\constitution.md`.
+Review all generated changes through a PR. Initialization may overwrite generated templates.
+Upstream generated files retain their [Spec Kit license](LICENSE-SPECKIT).
+
+## Repository administrator setup
+
+Set these variables in **this** repository:
+
+| Variable | Value |
+|---|---|
+| `I2S_CONTEXT_REPOSITORY` | `amithp-ust/shield-context` |
+| `I2S_CONTEXT_REF` | Approved full context commit SHA after coordinated review/merge |
+
+Set read-scoped secrets only if context/applications are private:
+
+- `I2S_CONTEXT_TOKEN`: access to Shield context.
+- `I2S_APPLICATION_TOKEN`: access to the six mapped Shield application repositories.
+
+The public Shield context/applications use `github.token` as a fallback. No
+`I2S_ACCELERATOR_TOKEN` is used by these workflows; keep the vendored specs repository private.
+
+Require `i2s-gate / scorecard`, `workspace / installation` and human specification review on the
+default branch. No agent changes branch protection or merges. The gate runs on every PR, skips
+non-spec changes and checks only changed feature folders against current context/profile and
+application evidence. The setup job installs the gate CLI; approved live Copilot authentication
+must separately be available in the chosen session environment. Copilot coding-agent entitlement
+and genuine authenticated GitHub CLI access must be verified.
+
+Application repositories require ordinary unit tests and code review, not these authoring workflows.
+If protected-branch enforcement is unavailable on the private personal repository's subscription,
+require manual human review for the demo; this is not equivalent to protected production enforcement.
+
+## One end-to-end session
+
+1. Select the installed **intent-to-spec** agent here. Give the business owner's real intent using
+   synthetic data and name the affected Shield applications.
+2. Record intent with `i2s new <slug> --intent "<verbatim words>"`. Interview, research and discovery
+   stay in the resulting `specs/NNN-slug/`. Inspect other code or research only with owner permission.
+3. Gate with `--context ..\shield-context --profile ..\shield-context\i2s.profile.yaml --app-repo ..`.
+   Address named gaps, write spec/plan/tasks/diagram, and re-gate after all final edits.
+   Use `--jobs 4` to overlap independent scoring calls without lowering the gate's thresholds.
+   Each `##` task group must have exactly one `Repo: amithp-ust/<mapped-application>` line.
+   A clarity pass alone does not mean build-ready.
+4. Finalize without application writes:
+   ```powershell
+   i2s spec publish specs\<feature> --context ..\shield-context --profile ..\shield-context\i2s.profile.yaml --repos-root .. --specs-root .
+   i2s metrics specs --out metrics\requirements.csv
+   ```
+   Commit the complete package, including failed/passing scorecard history and optional versioned
+   CSV. Open **one specification PR here** and obtain human approval/merge.
+5. Fetch the reviewed canonical specs commit, check out its exact package and dry-run each app:
+   ```powershell
+   i2s handoff specs\<feature> --repo amithp-ust/<application> --specs-root . --ref <reviewed-40-character-specs-commit> --context ..\shield-context --profile ..\shield-context\i2s.profile.yaml
+   ```
+   Confirm the issue target is the application and all source URLs point to this repository at
+   that immutable commit. Each issue includes destination-owned requirements/context/tasks so
+   the coding agent does not need access to this private repo. The operator permits synthetic
+   demo snapshots in public Shield issues, never private UST code or real client data.
+   Then add `--execute`; the commit must be on the fetched remote default branch.
+   Assignment uses `@copilot`; use `--no-assign` for manual UI assignment and verify an actual
+   coding-agent session starts. Issue creation alone is not execution.
+6. Review application code PRs, run their tests and cross-repository fixture validation. Shield is
+   a Python fixture, not an HTTP deployment. Fraud reads the policy view through injected SQLite.
+   Require human code review; no automatic merges.
+7. Verify rejection after post-gate edits, context/profile/source changes, missing or ambiguous
+   `Repo:` routing, wrong target apps, mutable execution refs and `--allow-demo --execute`.
+8. Inspect the central metrics artifact, record real rehearsal evidence, and repeat the demo.
+
+See the accelerator's [full runbook](https://github.com/UST-PACE/Intent-to-spec-accelerator/blob/bc98b0c602f9199159009d0b815cf3617857c21e/docs/github-copilot-setup.md)
+for optional Copilot Space setup and detailed acceptance checks. A Space is supplementary context,
+not the session workspace or an approval mechanism.
+
+## Readiness and metrics
+
+This is installed, tested wiring for a controlled client-like demo, **not an already completed live
+demo**. Merge coordinated PRs through review, complete approvals/secrets/branch protection, then
+run an actual independently judged session and coding handoff. Compliance decisions, entitlements
+and two complete rehearsals still need evidence. Ten-case SME calibration, ingestion, private
+catalog deployment and automated PR-defect/review-round collection remain MVP work.
+
+[Central metrics](metrics/README.md) are derived from versioned scorecard history. The workflow
+uploads a 90-day CSV artifact and never pushes to protected `main`. For long-term CSV retention,
+include regenerated output in a reviewed PR here. Never ignore canonical client scorecards or
+write them to the UST/application repositories.

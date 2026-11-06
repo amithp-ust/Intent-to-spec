@@ -1,0 +1,5 @@
+installed:
+- ust-i2s
+settings:
+  auto_execute_hooks: true
+hooks: {}

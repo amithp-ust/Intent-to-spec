@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "terminal.integrated.env.windows": {
+    "PATH": "${workspaceFolder}\\.tools\\gh;${workspaceFolder}\\.venv\\Scripts;${env:APPDATA}\\npm;${env:PATH}",
+    "I2S_PROFILE": "${workspaceFolder}\\..\\shield-context\\i2s.profile.yaml"
+  }
+}

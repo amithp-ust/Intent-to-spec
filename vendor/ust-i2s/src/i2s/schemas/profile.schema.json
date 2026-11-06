@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client profile",
+  "type": "object",
+  "required": ["client", "specs_repo", "surfaces", "handoff", "judge", "model_policy"],
+  "properties": {
+    "client": {"type": "string", "minLength": 1},
+    "specs_repo": {"type": "string", "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*$"},
+    "surfaces": {"type": "array", "minItems": 1, "items": {"enum": ["copilot", "claude-code", "kiro"]}},
+    "handoff": {"enum": ["copilot-coding-agent", "claude-code", "kiro"]},
+    "entry_point": {"enum": ["unvetted-idea", "approved-requirement"]},
+    "context_repo": {"type": "string"},
+    "app_repo": {"type": "string"},
+    "judge": {
+      "type": "object",
+      "required": ["provider", "model", "version"],
+      "properties": {
+        "provider": {"type": "string"},
+        "model": {"type": "string"},
+        "version": {"type": "string"},
+        "credentials": {"enum": ["client-issued", "ust-owned", "shared", "not-applicable"]},
+        "allow_mock": {"type": "boolean"},
+        "allow_unpinned_model": {"type": "boolean"},
+        "cli_version": {"type": "string"}
+      }
+    },
+    "session_models": {"type": "object", "additionalProperties": {"type": "string"}},
+    "model_policy": {
+      "type": "object",
+      "required": ["approved_judges", "approved_session_models"],
+      "properties": {
+        "approved_judges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["provider", "model"],
+            "properties": {"provider": {"type": "string"}, "model": {"type": "string"}}
+          }
+        },
+        "approved_session_models": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "copilot": {
+      "type": "object",
+      "properties": {"cli_policy_enabled": {"type": "boolean"}}
+    },
+    "tool_register": {"type": "array", "items": {"type": "string"}}
+  }
+}

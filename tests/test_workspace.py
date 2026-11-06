@@ -1,0 +1,79 @@
+import json
+import re
+import unittest
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ACCELERATOR = "bc98b0c602f9199159009d0b815cf3617857c21e"
+
+
+class InstallationTests(unittest.TestCase):
+    def test_one_authoritative_external_profile(self):
+        self.assertFalse((ROOT / "i2s.profile.yaml").exists())
+        self.assertIn("shield-context", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_speckit_version_and_portable_scripts(self):
+        options = json.loads((ROOT / ".specify/init-options.json").read_text(encoding="utf-8"))
+        self.assertEqual(options["speckit_version"], "1.0.10")
+        self.assertEqual(options["integration"], "copilot")
+        self.assertEqual(options["script"], "py")
+        self.assertTrue(any((ROOT / ".specify/scripts/python").glob("*.py")))
+
+    def test_ust_contributions_are_installed(self):
+        for kind in ("extensions", "presets"):
+            directory = ROOT / ".specify" / kind
+            registry = json.loads((directory / ".registry").read_text(encoding="utf-8"))
+            installed = registry[kind]["ust-i2s"]
+            self.assertEqual(installed["version"], "0.1.0")
+            self.assertTrue(installed["enabled"])
+            manifest = "extension.yml" if kind == "extensions" else "preset.yml"
+            self.assertTrue((directory / "ust-i2s" / manifest).is_file())
+
+    def test_generated_authoring_agent_and_skills(self):
+        agent = (ROOT / ".github/agents/intent-to-spec.agent.md").read_text(encoding="utf-8")
+        self.assertIn("specs_repo", agent)
+        for name in ("interview", "discovery", "context", "clarity-review", "spec-writing"):
+            self.assertTrue((ROOT / f".github/skills/i2s-{name}/SKILL.md").is_file())
+        for name in ("interview", "context", "gate"):
+            self.assertTrue((ROOT / f".github/skills/speckit-ust-i2s-{name}/SKILL.md").is_file())
+
+    def test_workflows_install_the_committed_vendor_without_accelerator_tokens(self):
+        for name in ("i2s-gate", "i2s-metrics", "copilot-setup-steps"):
+            text = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+            self.assertIn("uv tool install --from ./vendor/ust-i2s ust-i2s", text)
+            self.assertNotIn("I2S_ACCELERATOR_TOKEN", text)
+            self.assertNotIn("repository: UST-PACE", text)
+            self.assertNotIn("__I2S_REF__", text)
+        metrics = (ROOT / ".github/workflows/i2s-metrics.yml").read_text(encoding="utf-8")
+        self.assertIn("contents: read", metrics)
+        self.assertNotIn("git push", metrics)
+
+    def test_vendor_manifest_and_generated_files_match_the_committed_source(self):
+        sys.path.insert(0, str(ROOT / "vendor/ust-i2s/src"))
+        from i2s.vendoring import verify
+        from i2s.adapters.copilot import drift
+
+        manifest = verify(ROOT / "vendor/ust-i2s")
+        self.assertEqual(manifest["source_commit"], ACCELERATOR)
+        self.assertEqual(manifest["source_repository"], "UST-PACE/Intent-to-spec-accelerator")
+        self.assertEqual(drift(ROOT), [])
+        self.assertIn("speckit/preset-ust-i2s/templates/tasks-template.md", manifest["files"])
+
+    def test_local_demo_context_is_pinned_and_setup_is_present(self):
+        config = json.loads((ROOT / ".i2s-demo.json").read_text(encoding="utf-8"))
+        self.assertEqual(config["context_repository"], "amithp-ust/shield-context")
+        self.assertRegex(config["context_ref"], r"^[0-9a-f]{40}$")
+        self.assertTrue((ROOT / "scripts/prepare-demo.ps1").is_file())
+
+    def test_generated_files_have_no_machine_local_paths(self):
+        for folder in (ROOT / ".specify", ROOT / ".github"):
+            for path in folder.rglob("*"):
+                if path.is_file() and path.suffix in (".json", ".yml", ".yaml", ".md"):
+                    text = path.read_text(encoding="utf-8")
+                    self.assertNotIn("C:\\Users\\", text, path)
+                    self.assertNotIn("C:/Users/", text, path)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,56 @@
+gate:
+  total_min: 30        # out of 35
+  check_min: 4         # no single check below this
+  judge_runs: 3
+  aggregate: median
+  deterministic_cap: 3 # a failed deterministic check caps its check at this score
+checks:
+  clarity:
+    question: Is the intent stated in the owner's own words, with a single clear outcome?
+    anchors:
+      1: No intent recorded, or several unrelated outcomes mixed together.
+      3: Intent recorded but the outcome needs interpretation.
+      5: Verbatim intent with one clear outcome and a named beneficiary.
+    deterministic: [intent_present]
+  unambiguous:
+    question: Could two engineers read each requirement and build the same thing?
+    anchors:
+      1: Requirements rely on undefined adjectives or unstated actors.
+      3: Mostly precise; a few terms such as "quickly" or "appropriate" remain.
+      5: Every term is defined in the glossary or measurable; no vague wording.
+    deterministic: [no_vague_terms]
+  complete:
+    question: Is every decision from the interview settled or openly deferred?
+    anchors:
+      1: Many open decisions; error and boundary cases not discussed.
+      3: Main path settled; some decisions open or deferred without a reason.
+      5: Every decision settled or deferred with a reason; every researched fact has a source and a user confirmation.
+    deterministic: [decisions_settled, evidence_recorded]
+  correct:
+    question: Is every business term and rule consistent with the glossary and standards?
+    anchors:
+      1: Terms contradict the glossary or standards.
+      3: Terms used correctly but some are not in the glossary.
+      5: All terms resolve; applicable regulations for every region in scope are cited and verified; no assumed facts.
+    deterministic: [terms_resolved, no_assumptions, regulations_addressed]
+  feasible:
+    question: Can the change be made in the components named, given the code and standards?
+    anchors:
+      1: Components or paths named do not exist, or the change conflicts with standards.
+      3: Components exist; interfaces and impacts only partly examined.
+      5: Impacted paths found in each repo, and every upstream and downstream component has a recorded verdict with evidence.
+    deterministic: [impact_paths_exist, dependencies_assessed]
+  testable:
+    question: Can every requirement be verified by a test someone could write today?
+    anchors:
+      1: No acceptance criteria, or criteria that cannot be observed.
+      3: Criteria exist for the main path only; edge cases are prose.
+      5: Every requirement has EARS criteria, including error and boundary cases.
+    deterministic: [ears_form, criteria_per_requirement]
+  traceable:
+    question: Does every requirement trace to glossary terms and an owning component?
+    anchors:
+      1: No references.
+      3: Some requirements reference IDs.
+      5: Every requirement cites glossary and component IDs that resolve.
+    deterministic: [ids_resolve, component_assigned, glossary_cited]
