@@ -1,0 +1,20 @@
+flowchart LR
+  Customer["Customer (policy owner, synthetic identity)"]
+  Compliance["Compliance (deferred review)"]
+  PORTAL["CM-PORTAL shield-customer-portal (modified)"]
+  CLAIMS["CM-CLAIMS shield-claims-service (modified)"]
+  POLICY["CM-POLICY shield-policy-service (unchanged)"]
+  BILLING["CM-BILLING shield-billing-service (unchanged)"]
+  FRAUD["CM-FRAUD shield-fraud-scoring (unchanged)"]
+  UW["CM-UW-RULES shield-underwriting-rules (not touched)"]
+
+  Customer -->|views claim explanation| PORTAL
+  PORTAL -->|get_claim: amounts, reasons, decision-time deductible and coverage| CLAIMS
+  PORTAL -->|get_policy: owner customer_id| POLICY
+  CLAIMS -->|get_policy: deductible, coverage| POLICY
+  CLAIMS -->|score_fraud| FRAUD
+  CLAIMS -->|create_payout| BILLING
+  FRAUD -->|policy risk view| POLICY
+  BILLING --> POLICY
+  POLICY -->|evaluate| UW
+  Compliance -.->|approves wording, applicability REG-US-01 and REG-US-02 unverified| PORTAL

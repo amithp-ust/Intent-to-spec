@@ -1,0 +1,100 @@
+{
+  "feature": "001-explain-reduced-claim-payout",
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-11-06T07:25:40Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "manual-test-fixture",
+        "model": "not-applicable",
+        "version": "1"
+      },
+      "test_fixture": true,
+      "test_scope": "Operator-authorized PR creation demonstration only; do not merge or execute build handoff using this fixture.",
+      "score_provenance": "Synthetic passing scores and simulated build readiness supplied manually with operator approval for an unmerged PR demonstration; not live judge results or a factual assessment of requirement quality.",
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 5,
+        "complete": 5,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 5,
+        "traceable": 5
+      },
+      "total": 35,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_simulated": true,
+      "readiness_gaps": [
+        "Manual test fixture only: no independent judge approval.",
+        "Deterministic checks and application source verification were not executed for this test run.",
+        "Regulatory applicability, wording approval and remaining requirement gaps are not resolved by synthetic scores."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-004",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-005",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-006",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-007",
+          "scores": {"clarity": 5, "unambiguous": 5, "complete": 5, "correct": 5, "feasible": 5, "testable": 5, "traceable": 5},
+          "raw_scores": {"clarity": [5, 5, 5], "unambiguous": [5, 5, 5], "complete": [5, 5, 5], "correct": [5, 5, 5], "feasible": [5, 5, 5], "testable": [5, 5, 5], "traceable": [5, 5, 5]},
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "b58fe09b8b8100e8059a8017f3a00fa664681355daf895cc5f6ed438b03291b1",
+      "context_fingerprint": "2078c1d8a675e70f2409179c259b956ccb8f877547bd160d626a8f807f5e4fb3",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86",
+      "application_fingerprint": null,
+      "intent_recorded_at": "2026-11-06T06:10:47Z",
+      "interview_rounds": 3,
+      "deterministic_checks_executed": false,
+      "deterministic_failures": [],
+      "gaps": [],
+      "approval_note": "The ready_for_build flag is simulated for an unmerged PR demonstration only. Known gaps remain recorded above; no independent judge approval, regulatory verification or actual implementation authorization is asserted."
+    }
+  ]
+}
