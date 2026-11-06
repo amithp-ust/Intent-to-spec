@@ -1,10 +1,11 @@
 import json
 import re
 import unittest
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ACCELERATOR = "2a88203c73cf5539db6974b0b63a042c9c6fe6e3"
+ACCELERATOR = "bc98b0c602f9199159009d0b815cf3617857c21e"
 
 
 class InstallationTests(unittest.TestCase):
@@ -37,14 +38,33 @@ class InstallationTests(unittest.TestCase):
         for name in ("interview", "context", "gate"):
             self.assertTrue((ROOT / f".github/skills/speckit-ust-i2s-{name}/SKILL.md").is_file())
 
-    def test_workflows_pin_the_same_accelerator(self):
+    def test_workflows_install_the_committed_vendor_without_accelerator_tokens(self):
         for name in ("i2s-gate", "i2s-metrics", "copilot-setup-steps"):
             text = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r'ref: "([0-9a-f]{40})"', text), [ACCELERATOR])
+            self.assertIn("uv tool install --from ./vendor/ust-i2s ust-i2s", text)
+            self.assertNotIn("I2S_ACCELERATOR_TOKEN", text)
+            self.assertNotIn("repository: UST-PACE", text)
             self.assertNotIn("__I2S_REF__", text)
         metrics = (ROOT / ".github/workflows/i2s-metrics.yml").read_text(encoding="utf-8")
         self.assertIn("contents: read", metrics)
         self.assertNotIn("git push", metrics)
+
+    def test_vendor_manifest_and_generated_files_match_the_committed_source(self):
+        sys.path.insert(0, str(ROOT / "vendor/ust-i2s/src"))
+        from i2s.vendoring import verify
+        from i2s.adapters.copilot import drift
+
+        manifest = verify(ROOT / "vendor/ust-i2s")
+        self.assertEqual(manifest["source_commit"], ACCELERATOR)
+        self.assertEqual(manifest["source_repository"], "UST-PACE/Intent-to-spec-accelerator")
+        self.assertEqual(drift(ROOT), [])
+        self.assertIn("speckit/preset-ust-i2s/templates/tasks-template.md", manifest["files"])
+
+    def test_local_demo_context_is_pinned_and_setup_is_present(self):
+        config = json.loads((ROOT / ".i2s-demo.json").read_text(encoding="utf-8"))
+        self.assertEqual(config["context_repository"], "amithp-ust/shield-context")
+        self.assertRegex(config["context_ref"], r"^[0-9a-f]{40}$")
+        self.assertTrue((ROOT / "scripts/prepare-demo.ps1").is_file())
 
     def test_generated_files_have_no_machine_local_paths(self):
         for folder in (ROOT / ".specify", ROOT / ".github"):

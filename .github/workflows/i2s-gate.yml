@@ -32,31 +32,22 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.changes.outputs.specs == 'true'
         with:
-          repository: UST-PACE/Intent-to-spec-accelerator
-          ref: "2a88203c73cf5539db6974b0b63a042c9c6fe6e3"
-          token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
-          path: .i2s-tool
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        if: steps.changes.outputs.specs == 'true'
-        with:
           repository: ${{ vars.I2S_CONTEXT_REPOSITORY }}
           ref: ${{ vars.I2S_CONTEXT_REF }}
-          token: ${{ secrets.I2S_CONTEXT_TOKEN }}
+          token: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
           path: .i2s-context
           persist-credentials: false
       - uses: astral-sh/setup-uv@v5
         if: steps.changes.outputs.specs == 'true'
-      - run: uv tool install --from ./.i2s-tool ust-i2s
+      - run: uv tool install --from ./vendor/ust-i2s ust-i2s
         if: steps.changes.outputs.specs == 'true'
       - run: i2s context check .i2s-context
         if: steps.changes.outputs.specs == 'true'
       - name: Read current application snapshots
         if: steps.changes.outputs.specs == 'true'
         env:
-          GH_TOKEN: ${{ secrets.I2S_APPLICATION_TOKEN }}
+          GH_TOKEN: ${{ secrets.I2S_APPLICATION_TOKEN || github.token }}
         run: |
-          test -n "$GH_TOKEN" || { echo "::error::Set read-scoped I2S_APPLICATION_TOKEN for the application repositories"; exit 1; }
           i2s context repositories .i2s-context --profile .i2s-context/i2s.profile.yaml > "$RUNNER_TEMP/i2s-application-repositories"
           while IFS= read -r repository; do
             gh repo clone "$repository" ".i2s-apps/${repository#*/}" -- --depth 1

@@ -4,12 +4,16 @@ description: Run the clarity gate on a feature folder and report the scorecard. 
 ---
 # Clarity review
 
-You do not score. The `i2s` command-line tool does, so scores are identical on every surface.
+You do not score. Every surface calls the same `i2s` gate and rubric; independent model scores
+can vary between runs and are recorded rather than invented by the interviewer.
 
-1. Run `i2s doctor --scope session --context <context repo>`. If any check fails, stop and tell the facilitator which one.
+1. Run `i2s doctor --scope session --context <context repo>
+   --profile <context repo>/i2s.profile.yaml --live-judge`. If any check fails, stop and tell the facilitator which one.
 2. From the configured specs checkout run `i2s gate run specs/<feature> --context <context repo> --surface copilot`.
    Supply `--app-repo <application checkout or sibling clones root>` only when code inspection was authorized.
    Add `--entry-point unvetted-idea` when assessment was used.
+   Optionally add `--jobs 4` to overlap independent calls (allowed range 1-8, default 1).
+   This does not reduce the three judge runs per check or the approval threshold.
 3. Report the scorecard exactly as printed: the seven scores, the total, and pass or fail.
 4. If the gate failed, list each named gap with its reasons. Return each gap to `i2s-interview` as a decision to re-open. Do not fix gaps by guessing; ask the owner.
 5. Never edit `scorecard.json`, and never write `spec.md` while the latest run has failed.
@@ -18,6 +22,8 @@ You do not score. The `i2s` command-line tool does, so scores are identical on e
 7. Any change to the spec, interview, research, diagram, plan or tasks invalidates the approval.
    Re-run the gate after final writing. Copilot judging uses fresh tool-disabled sessions with
    the configured model; the interviewing session must not supply its own scores.
+   Each scoring prompt is delivered on standard input only; a one-time response token detects
+   missing input. Gate execution first tests that exact path with a live canary.
 
 The gate checks that nothing is assumed: every upstream and downstream component has a verdict,
 every region in scope has a verified or confirmed regulation, and every researched fact is sourced

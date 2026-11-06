@@ -33,4 +33,10 @@ Run all authoring commands from the dedicated `specs_repo` checkout named by the
    --ref <reviewed-40-character-specs-commit> --context <context repo>
    --profile <context repo>/i2s.profile.yaml`.
    Inspect the dry run before adding `--execute`. Issue links always reference the canonical specs
-   commit. Only groups explicitly routed to that application are assigned. Do not copy specs to apps.
+   commit, which must be on the fetched remote default branch. Only groups explicitly routed to
+   that application are assigned. No spec files are copied to apps, but each issue includes its
+   relevant requirements, context and task group so a coding agent need not read a private specs repo.
+   Confirm permission before posting private requirements to a public application issue.
+   Use official GitHub CLI 2.80.0 or newer; assignment defaults to `@copilot`.
+   Use `--no-assign` if automatic assignment is unavailable, then assign in GitHub.
+   Verify a coding-agent session actually starts; issue creation alone is not execution.

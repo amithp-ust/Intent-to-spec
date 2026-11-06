@@ -4,4 +4,5 @@ __pycache__/
 .i2s-tool/
 .i2s-context/
 .i2s-apps/
+.tools/
 # Canonical specs, interviews and scorecards are intentionally versioned.

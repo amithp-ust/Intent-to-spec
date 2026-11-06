@@ -33,3 +33,15 @@ drop failed scorecard runs. Never push directly to protected branches.
 The accelerator's agent, skills, gate, Spec Kit preset/extension, and schemas
 are UST-owned. Install them only from an approved pinned release; do not
 reimplement or edit them in this client repository.
+
+This private demo carries a committed accelerator in `vendor/ust-i2s`, with provenance
+in `VENDORED.json`. No accelerator PAT or UST runtime checkout is needed. Keep this repo private.
+Run `scripts\prepare-demo.ps1` before the interview. On Windows, if shell PATH does not inherit
+the workspace's terminal settings, use `& .\.venv\Scripts\i2s.exe <command>` explicitly.
+Use `& .\.tools\gh\gh.exe <command>` when the portable official CLI is installed here.
+Do not export a repository-only GH_TOKEN into a judge process: it can override Copilot's login.
+The sibling Shield context commit is pinned by `.i2s-demo.json`; never silently substitute another
+profile. The judge model is `claude-sonnet-5.5`, matching the operator's synthetic-demo approval.
+The interview and judge may share that model, but never their session history.
+The operator permits copying synthetic demo requirements into public Shield handoff issues.
+That permission does not cover private UST source, credentials or real client data.
