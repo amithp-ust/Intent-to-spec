@@ -47,8 +47,15 @@ The private UST checkout/token is no longer required at runtime. In Windows Powe
 
 If needed, run the script with `-GitHubCli <official-gh.exe-path>` to copy a portable CLI into
 the ignored `.tools/gh` directory. The script installs only a local `.venv`, verifies vendor
-hashes, selects the immutable sibling Shield context from `.i2s-demo.json`, clones missing
-mapped apps and runs the full doctor with a live canary. It preserves dirty existing context.
+hashes, resolves the Shield context repository's default branch to one immutable commit, clones
+missing mapped apps and runs the full doctor with a live canary. `.i2s-demo.json` identifies the
+repository, not a manually maintained SHA. The selected checkout is detached at the resolved commit;
+`.tools/context-snapshot.json` records its repository, SHA, selection mode and resolution time.
+Dirty context checkouts and unexpected origins are refused without discarding changes.
+Run preparation again before a new session to pick up newly reviewed context. To replay a specific
+snapshot, use `.\scripts\prepare-demo.ps1 -ContextRef <full-40-character-sha>`; the optional
+`I2S_CONTEXT_SHA` environment variable provides the same override. The override must be approved
+for that engagement; replaying old context is not approval against today's context.
 Install uv and official GitHub CLI >=2.80.0 first; sign in using `copilot.cmd login` and
 `gh.exe auth login` with the demo account. VS Code sign-in alone is not CLI authentication.
 If execution policy blocks the script, use a session-scoped policy allowed by your organization;
@@ -75,7 +82,26 @@ Set these variables in **this** repository:
 | Variable | Value |
 |---|---|
 | `I2S_CONTEXT_REPOSITORY` | `amithp-ust/shield-context` |
-| `I2S_CONTEXT_REF` | Approved full context commit SHA after coordinated review/merge |
+| `I2S_CONTEXT_SHA` | Optional full 40-character context SHA override; normally leave unset |
+
+`I2S_CONTEXT_REF` is deprecated and ignored by this workspace's new gate workflow. It may be
+removed after this change is merged; an existing legacy value does not silently pin new runs.
+No routine SHA updates are required. The default branch must contain reviewed client context;
+following it does not itself enforce review or branch protection.
+
+For each specification-checking run, CI resolves the current context default branch once and
+checks out that exact SHA for validation and approval checks. It records the SHA in the Actions
+summary and a `context-snapshot` artifact retained for 90 days, including when later gate checks
+fail. An invalid override, missing repository, failed lookup or inaccessible context stops the
+run; there is no fallback to cached or old context.
+
+Scorecards already bind approval to context and profile fingerprints. CI compares them with the
+resolved snapshot: relevant context/profile changes invalidate the old approval and require
+re-evaluation, even if an earlier run passed. A changed SHA with identical assessed inputs does not
+alone invalidate approval. This snapshot record supplements, rather than rewrites, scorecard history.
+Context-repository updates do not automatically rerun existing specs PR checks: rerun the gate
+before merging after such an update. These variables configure CI, not an already-open local session;
+run local preparation to refresh that session's context.
 
 Set read-scoped secrets only if context/applications are private:
 

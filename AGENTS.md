@@ -40,8 +40,13 @@ Run `scripts\prepare-demo.ps1` before the interview. On Windows, if shell PATH d
 the workspace's terminal settings, use `& .\.venv\Scripts\i2s.exe <command>` explicitly.
 Use `& .\.tools\gh\gh.exe <command>` when the portable official CLI is installed here.
 Do not export a repository-only GH_TOKEN into a judge process: it can override Copilot's login.
-The sibling Shield context commit is pinned by `.i2s-demo.json`; never silently substitute another
-profile. The judge model is `claude-sonnet-5.5`, matching the operator's synthetic-demo approval.
+The context repository is identified by `.i2s-demo.json`. Preparation resolves its reviewed default
+branch once, checks out the exact commit and records it in `.tools/context-snapshot.json`.
+Run preparation before a new session; never silently substitute another profile. A full-SHA
+`-ContextRef` / `I2S_CONTEXT_SHA` override is optional for approved replay. The legacy
+`I2S_CONTEXT_REF` variable is no longer used. CI rechecks context/profile fingerprints against its
+resolved snapshot; stale approvals require re-evaluation.
+The judge model is `claude-sonnet-5.5`, matching the operator's synthetic-demo approval.
 The interview and judge may share that model, but never their session history.
 The operator permits copying synthetic demo requirements into public Shield handoff issues.
 That permission does not cover private UST source, credentials or real client data.
