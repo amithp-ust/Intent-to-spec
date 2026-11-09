@@ -22,11 +22,13 @@ no placeholder feature, scorecard, model approval or compliance approval is supp
 
 ## Installed toolchain
 
-- Accelerator revision: `bc98b0c602f9199159009d0b815cf3617857c21e`, vendored in
+- Accelerator revision: `e3a548ead90205c495cc699a9f26623e2db0b382`, vendored in
   `vendor/ust-i2s` with source/file hashes in `VENDORED.json`. Keep this repository private.
 - Spec Kit CLI: **1.0.10**, initialized for Copilot with portable Python scripts.
 - UST extension and preset: **0.1.0**, installed from the accelerator revision above.
 - Generated Intent-to-Spec agent, five skills and vendored gate/setup/metrics workflows.
+- The interview adapts the upstream grilling decision-tree method; the judge reports live progress
+  and readable score tables, with a default ten-minute deadline and four concurrent calls.
 - The constitution is generated from Shield context standards, not an invented compliance sign-off.
 
 Review the coordinated [context PR](https://github.com/amithp-ust/shield-context/pull/2) before
@@ -73,6 +75,8 @@ the same approved accelerator checkout, run `i2s bootstrap --root . --profile
 ..\shield-context\i2s.profile.yaml --vendored`, and regenerate the
 constitution with `i2s constitution ..\shield-context --out .specify\memory\constitution.md`.
 Review all generated changes through a PR. Initialization may overwrite generated templates.
+Bootstrap also overwrites this repository's customized gate workflow: preserve its context
+snapshot resolver, immutable checkout verification and artifact when updating workflows.
 Upstream generated files retain their [Spec Kit license](LICENSE-SPECKIT).
 
 ## Repository administrator setup

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ACCELERATOR = "bc98b0c602f9199159009d0b815cf3617857c21e"
+ACCELERATOR = "e3a548ead90205c495cc699a9f26623e2db0b382"
 
 
 class InstallationTests(unittest.TestCase):
@@ -35,6 +35,13 @@ class InstallationTests(unittest.TestCase):
         self.assertIn("specs_repo", agent)
         for name in ("interview", "discovery", "context", "clarity-review", "spec-writing"):
             self.assertTrue((ROOT / f".github/skills/i2s-{name}/SKILL.md").is_file())
+        interview = (ROOT / ".github/skills/i2s-interview/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Adapted grilling method", interview)
+        self.assertIn("At most 3 questions per round", interview)
+        self.assertIn("Copyright (c) 2026 Matt Pocock", interview)
+        review = (ROOT / ".github/skills/i2s-clarity-review/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("four concurrent calls", review)
+        self.assertIn("requirement tables", review)
         for name in ("interview", "context", "gate"):
             self.assertTrue((ROOT / f".github/skills/speckit-ust-i2s-{name}/SKILL.md").is_file())
 

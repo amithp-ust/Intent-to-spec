@@ -59,7 +59,12 @@ def latest_passing(feature_dir: str | Path, *, context_dir: str | Path | None = 
         return None
     run = runs[-1]
     from i2s.gate.engine import load_rubric
-    from i2s.gate.judge import CopilotJudge
+    from i2s.gate.judge import CopilotJudge, PROVIDERS
+
+    if run.get("test_fixture") or run.get("readiness_simulated"):
+        return None
+    if run.get("judge", {}).get("provider") not in PROVIDERS:
+        return None
 
     if (run.get("judge", {}).get("provider") == "copilot"
             and run["judge"].get("protocol") != CopilotJudge.PROTOCOL):

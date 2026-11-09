@@ -21,14 +21,6 @@ jobs:
           else
             echo "specs=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Require client context configuration
-        if: steps.changes.outputs.specs == 'true'
-        env:
-          CONTEXT_REPOSITORY: ${{ vars.I2S_CONTEXT_REPOSITORY }}
-          CONTEXT_REF: ${{ vars.I2S_CONTEXT_REF }}
-        run: |
-          test -n "$CONTEXT_REPOSITORY" || { echo "::error::Set I2S_CONTEXT_REPOSITORY"; exit 1; }
-          [[ "$CONTEXT_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Set I2S_CONTEXT_REF to an approved full commit SHA"; exit 1; }
       # i2s:token-checkout:start
       - uses: actions/checkout@v4
         if: steps.changes.outputs.specs == 'true'
@@ -39,18 +31,39 @@ jobs:
           path: .i2s-tool
           persist-credentials: false
       # i2s:token-checkout:end
-      - uses: actions/checkout@v4
-        if: steps.changes.outputs.specs == 'true'
-        with:
-          repository: ${{ vars.I2S_CONTEXT_REPOSITORY }}
-          ref: ${{ vars.I2S_CONTEXT_REF }}
-          token: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
-          path: .i2s-context
-          persist-credentials: false
       - uses: astral-sh/setup-uv@v5
         if: steps.changes.outputs.specs == 'true'
       - run: uv tool install --from __I2S_TOOL_DIR__ ust-i2s
         if: steps.changes.outputs.specs == 'true'
+      - name: Resolve current context snapshot
+        id: context
+        if: steps.changes.outputs.specs == 'true'
+        env:
+          CONTEXT_REPOSITORY: ${{ vars.I2S_CONTEXT_REPOSITORY }}
+          CONTEXT_SHA: ${{ vars.I2S_CONTEXT_SHA }}
+          GH_TOKEN: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
+        run: i2s context snapshot --repository "$CONTEXT_REPOSITORY" --ref "$CONTEXT_SHA" --out .tools/context-snapshot.json
+      - name: Preserve resolved context snapshot
+        uses: actions/upload-artifact@v4
+        if: steps.context.outcome == 'success'
+        with:
+          name: context-snapshot
+          path: .tools/context-snapshot.json
+          include-hidden-files: true
+          retention-days: 90
+      - uses: actions/checkout@v4
+        if: steps.changes.outputs.specs == 'true'
+        with:
+          repository: ${{ vars.I2S_CONTEXT_REPOSITORY }}
+          ref: ${{ steps.context.outputs.sha }}
+          token: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
+          path: .i2s-context
+          persist-credentials: false
+      - name: Verify immutable context checkout
+        if: steps.changes.outputs.specs == 'true'
+        env:
+          CONTEXT_SHA: ${{ steps.context.outputs.sha }}
+        run: test "$(git -C .i2s-context rev-parse HEAD)" = "$CONTEXT_SHA"
       - run: i2s context check .i2s-context
         if: steps.changes.outputs.specs == 'true'
       - name: Read current application snapshots

@@ -110,8 +110,8 @@ def load_feature(path: str | Path) -> Feature:
         l.lstrip("> ").rstrip() for l in _section(interview, "Intent").splitlines()
     ).strip()
     decisions = _decisions(interview)
-    # The spec wins once it exists; before that the draft in the interview is scored.
-    reqs = parse_requirements(spec if spec_p.is_file() else interview)
+    # Empty scaffold files are not authored specifications.
+    reqs = parse_requirements(spec if spec.strip() else interview)
     new_terms = re.findall(r"NEW-TERM[:\s]+([^\n,;.]+)", interview + "\n" + spec)
     rounds = max([int(d.get("round", 0) or 0) for d in decisions] or [0])
     return Feature(

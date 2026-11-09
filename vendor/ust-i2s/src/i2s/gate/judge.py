@@ -1,4 +1,4 @@
-"""Judge interface. Real providers are configured per client; only `mock` ships here.
+"""Independent mock and Copilot judge providers.
 
 A provider implements `score(check, feature, signals) -> int` (1 to 5). `build_prompt`
 gives it the rubric question, the anchors and the artifacts, so adding a provider is
@@ -14,6 +14,8 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+import signal
+import time
 
 from i2s.feature import Feature
 
@@ -87,8 +89,10 @@ class CopilotJudge:
             "--no-ask-user", "--disable-builtin-mcps", "--available-tools",
             "--deny-tool", "shell", "--deny-tool", "write", "--sync-session=off"]
 
-    def __init__(self, model: str, version: str, cli_version: str):
+    def __init__(self, model: str, version: str, cli_version: str,
+                 deadline: float | None = None):
         self.model, self.version, self.cli_version = model, version, cli_version
+        self.deadline = deadline
         command = shutil.which("copilot")
         if os.name == "nt":
             command = shutil.which("copilot.cmd") or command
@@ -102,19 +106,44 @@ class CopilotJudge:
         self.context = ""
 
     def _run(self, args: list[str], cwd: str | None = None, prompt: str | None = None,
-             timeout: int = 180) -> str:
+             timeout: float = 180) -> str:
         env = os.environ.copy()
         env.pop("COPILOT_ALLOW_ALL", None)
+        timeout = min(timeout, self.deadline - time.monotonic()) if self.deadline is not None else timeout
+        if timeout <= 0:
+            raise JudgeUnavailable("judge evaluation deadline exceeded; no partial approval")
         try:
-            result = subprocess.run([self.command, *args], cwd=cwd, env=env, capture_output=True,
-                                    text=True, encoding="utf-8", timeout=timeout, input=prompt)
-        except (OSError, subprocess.TimeoutExpired) as exc:
+            with subprocess.Popen(
+                [self.command, *args], cwd=cwd, env=env, stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
+                start_new_session=os.name != "nt",
+            ) as process:
+                try:
+                    stdout, stderr = process.communicate(input=prompt, timeout=timeout)
+                except subprocess.TimeoutExpired as exc:
+                    # Windows resolves copilot.cmd: kill its node children as well as the wrapper.
+                    if os.name == "nt":
+                        stopped = subprocess.run(
+                            ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                            capture_output=True, text=True,
+                        )
+                        if stopped.returncode and process.poll() is None:
+                            raise JudgeUnavailable(
+                                f"could not stop timed-out judge process {process.pid}: {stopped.stderr}"
+                            ) from exc
+                    else:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    process.communicate()
+                    raise JudgeUnavailable(
+                        "Copilot judge timed out (per-call limit or evaluation deadline); no partial approval"
+                    ) from exc
+                if process.returncode:
+                    raise JudgeUnavailable(f"Copilot judge failed: {(stderr or stdout).strip()}")
+        except OSError as exc:
             raise JudgeUnavailable(f"Copilot judge invocation failed: {exc}") from exc
-        if result.returncode:
-            raise JudgeUnavailable(f"Copilot judge failed: {(result.stderr or result.stdout).strip()}")
-        return result.stdout.strip()
+        return stdout.strip()
 
-    def _invoke(self, prompt: str, timeout: int) -> str:
+    def _invoke(self, prompt: str, timeout: float = 180) -> str:
         with tempfile.TemporaryDirectory(prefix="i2s-judge-") as cwd:
             return self._run(["--model", self.model, *self.ARGS], cwd=cwd, prompt=prompt,
                              timeout=timeout)
@@ -145,11 +174,41 @@ class CopilotJudge:
         if self._answer(self._invoke(prompt, 120), token) != 3:
             raise JudgeUnavailable("Copilot judge self-test returned the wrong score")
 
+    def score_checks(self, checks: dict, feature: Feature,
+                     signals: dict[str, list[dict]]) -> dict[str, int]:
+        """One isolated full-rubric sample; three samples still use three fresh sessions."""
+        token = secrets.token_hex(6)
+        spec = {
+            "question": "Independently score EVERY check using its own question and anchors:\n"
+                        + json.dumps(checks, default=str),
+            "anchors": {},
+        }
+        flattened = [{**s, "name": f"{check}/{s['name']}"}
+                     for check, values in signals.items() for s in values]
+        shape = json.dumps({"token": token, "scores": {name: "<integer 1..5>" for name in checks}})
+        prompt = build_prompt(
+            "full rubric", spec, feature, flattened, context=self.context,
+            answer="Return only one JSON object with exactly this structure (replace each score "
+                   "placeholder with your integer assessment). Do not use Markdown fences:\n" + shape,
+        )
+        try:
+            result = json.loads(self._invoke(prompt))
+        except json.JSONDecodeError as exc:
+            raise JudgeUnavailable("Copilot rubric judge must return exactly one JSON object") from exc
+        if (not isinstance(result, dict) or set(result) != {"token", "scores"}
+                or result["token"] != token or not isinstance(result["scores"], dict)
+                or set(result["scores"]) != set(checks)
+                or any(type(value) is not int or not 1 <= value <= 5
+                       for value in result["scores"].values())):
+            raise JudgeUnavailable("Copilot rubric judge must echo the one-time token and return "
+                                   "exactly one integer from 1 to 5 for every check")
+        return result["scores"]
+
 
 PROVIDERS = {"mock": MockJudge, "copilot": CopilotJudge}
 
 
-def get_judge(cfg: dict) -> Judge:
+def get_judge(cfg: dict, *, deadline: float | None = None) -> Judge:
     provider = cfg["provider"]
     if provider not in PROVIDERS:
         raise JudgeUnavailable(
@@ -159,5 +218,5 @@ def get_judge(cfg: dict) -> Judge:
     if provider == "copilot":
         if not cfg.get("allow_unpinned_model") or cfg.get("version") != "service-managed":
             raise JudgeUnavailable("Copilot requires the explicit service-managed model-version exception")
-        return CopilotJudge(cfg["model"], cfg["version"], cfg.get("cli_version", ""))
+        return CopilotJudge(cfg["model"], cfg["version"], cfg.get("cli_version", ""), deadline)
     return PROVIDERS[provider](cfg["model"], cfg["version"])

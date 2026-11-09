@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import math
+import time
 from pathlib import Path
 
 from i2s import __version__, calibrate as calib, metrics, scaffold, scorecard, vendoring
@@ -15,6 +17,7 @@ from i2s.gate.judge import JudgeUnavailable, get_judge
 from i2s import publish
 from i2s.profile import Check, all_ok, doctor, find_profile, load_profile
 from i2s.repository import valid_name
+from i2s import context_snapshot
 
 
 def _print_checks(checks) -> None:
@@ -27,9 +30,9 @@ def _profile(args) -> dict:
     return load_profile(find_profile(args.profile, ctx))
 
 
-def _checked_judge(profile: dict):
+def _checked_judge(profile: dict, *, deadline: float | None = None):
     """The approved judge, proven to work end to end before any scoring starts."""
-    judge = get_judge(profile["judge"])
+    judge = get_judge(profile["judge"], deadline=deadline)
     if hasattr(judge, "selftest"):
         judge.selftest()
     return judge
@@ -58,9 +61,12 @@ def cmd_doctor(args) -> int:
 
 
 def cmd_gate_run(args) -> int:
+    if not math.isfinite(args.timeout) or not 0 < args.timeout <= 600:
+        raise ValueError("--timeout must be > 0 and <= 600 seconds")
+    deadline = time.monotonic() + args.timeout
     profile = _profile(args)
-    if not 1 <= args.jobs <= 8:
-        print("refused: --jobs must be between 1 and 8", file=sys.stderr)
+    if not 1 <= args.workers <= 8:
+        print("refused: --workers/--jobs must be between 1 and 8", file=sys.stderr)
         return 2
     checks = doctor(profile, scope="gate")
     if not all_ok(checks):
@@ -76,7 +82,9 @@ def cmd_gate_run(args) -> int:
         print(f"refused: {feature_dir}/interview.md not found", file=sys.stderr)
         return 2
     try:
-        judge = _checked_judge(profile)
+        print(f"Starting independent judge: {profile['judge']['provider']}/"
+              f"{profile['judge']['model']} (validating CLI/provider)", file=sys.stderr, flush=True)
+        judge = _checked_judge(profile, deadline=deadline)
     except JudgeUnavailable as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
@@ -87,7 +95,9 @@ def cmd_gate_run(args) -> int:
         app_repo=Path(args.app_repo) if args.app_repo else None,
         surface=args.surface or profile["surfaces"][0],
         entry_point=args.entry_point or profile.get("entry_point", "approved-requirement"),
-        jobs=args.jobs,
+        workers=args.workers, timeout=args.timeout,
+        progress=lambda message: print(message, file=sys.stderr, flush=True),
+        scoring_mode=args.scoring_mode,
     )
     run["profile_fingerprint"] = scorecard.digest(profile)
     if profile["judge"]["provider"] == "copilot":
@@ -97,12 +107,28 @@ def cmd_gate_run(args) -> int:
     if args.json:
         print(json.dumps(run, indent=2))
     else:
-        print(f"run {run['run']}: " + "  ".join(f"{k} {v}" for k, v in run["scores"].items()))
-        print(f"total {run['total']} of {7 * 5}: {'PASSED' if run['passed'] else 'FAILED'}")
+        rubric = load_rubric(args.rubric)
+        print(f"\nEvaluation run {run['run']} | {run['judge']['provider']}/{run['judge']['model']}")
+        print("| Check | Score / 5 | Result |")
+        print("|---|---:|---|")
+        for name, value in run["scores"].items():
+            print(f"| {name} | {value} | {'PASS' if value >= rubric['gate']['check_min'] else 'FAIL'} |")
+        print(f"\nTotal: {run['total']}/{len(run['scores']) * 5} | "
+              f"Clarity gate: {'PASSED' if run['passed'] else 'FAILED'} | "
+              f"Build-ready: {'YES' if run['ready_for_build'] else 'NO'}")
+        print(f"Runtime: {run['runtime']['elapsed_seconds']}s; "
+              f"{run['runtime']['judge_calls']} judge calls / {run['runtime']['score_count']} scores; "
+              f"{run['runtime']['workers']} workers; {run['runtime']['scoring_mode']} mode")
+        print("\n| Requirement | Total | Result |")
+        print("|---|---:|---|")
+        for requirement in run["requirements"]:
+            print(f"| {requirement['id'] or '(feature)'} | {requirement['total']} | "
+                  f"{'PASS' if requirement['passed'] else 'FAIL'} |")
         if not run["ready_for_build"]:
             print("NOT BUILD-READY: " + "; ".join(run["readiness_gaps"] or ["clarity gate failed"]))
         for g in run["gaps"]:
-            print(f"gap [{g['check']}] scored {g['score']}: {g['question']}")
+            print(f"gap [{g['requirement'] or 'feature'}/{g['check']}] "
+                  f"scored {g['score']}: {g['question']}")
             for r in g["reasons"]:
                 print(f"    - {r}")
     return 0 if run["passed"] else 1
@@ -131,6 +157,13 @@ def cmd_context_check(args) -> int:
         print(f"FAIL  {p}")
     print("context valid" if not problems else f"{len(problems)} problem(s)")
     return 1 if problems else 0
+
+
+def cmd_context_snapshot(args) -> int:
+    snapshot = context_snapshot.resolve(args.repository, args.ref)
+    context_snapshot.record(snapshot, args.out)
+    print(json.dumps(snapshot, indent=2))
+    return 0
 
 
 def cmd_context_repositories(args) -> int:
@@ -308,9 +341,13 @@ def build_parser() -> argparse.ArgumentParser:
     gr.add_argument("--surface")
     gr.add_argument("--entry-point", choices=["unvetted-idea", "approved-requirement"])
     gr.add_argument("--rubric")
-    gr.add_argument("--jobs", type=int, default=1,
-                    help="overlap up to N judge calls (1-8); scores are identical to a sequential run")
     gr.add_argument("--json", action="store_true")
+    gr.add_argument("--workers", "--jobs", type=int, default=4,
+                    help="independent concurrent judge calls (1-8, default: 4; use 1 for sequential)")
+    gr.add_argument("--timeout", type=float, default=600,
+                    help="evaluation deadline in seconds, > 0 and <= 600 (default: 600)")
+    gr.add_argument("--scoring-mode", choices=["rubric", "single-check"], default="rubric",
+                    help="Copilot: full rubric per isolated sample (default), or separate calls per check")
     st = gs.add_parser("status", help="exit 0 only if the latest run passed")
     st.set_defaults(fn=cmd_gate_status)
     st.add_argument("path")
@@ -323,6 +360,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     c = add("context", None, help="context repo tools")
     cs = c.add_subparsers(dest="ctx_cmd", required=True)
+    snap = cs.add_parser("snapshot", help="resolve default-branch context to one immutable SHA")
+    snap.set_defaults(fn=cmd_context_snapshot)
+    snap.add_argument("--repository", required=True, help="authoritative client context owner/repo")
+    snap.add_argument("--ref", default="", help="optional full SHA override for approved replay")
+    snap.add_argument("--out", required=True, help="write the resolved snapshot JSON")
     cc = cs.add_parser("check", help="validate glossary and component map")
     cc.set_defaults(fn=cmd_context_check)
     cc.add_argument("path", nargs="?", default=".")

@@ -143,6 +143,7 @@ class SnapshotTests(unittest.TestCase):
             profile = {"test": "original"}
             scorecard.append(feature, {
                 "passed": True, "ready_for_build": True,
+                "judge": {"provider": "mock"},
                 "fingerprint": scorecard.fingerprint(feature),
                 "context_fingerprint": scorecard.context_fingerprint(context),
                 "profile_fingerprint": scorecard.digest(profile),
