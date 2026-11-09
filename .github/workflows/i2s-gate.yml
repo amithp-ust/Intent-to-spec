@@ -21,22 +21,40 @@ jobs:
           else
             echo "specs=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Require client context configuration
+      - uses: actions/setup-python@v5
+        if: steps.changes.outputs.specs == 'true'
+        with:
+          python-version: "3.11"
+      - name: Resolve current context snapshot
+        id: context
         if: steps.changes.outputs.specs == 'true'
         env:
           CONTEXT_REPOSITORY: ${{ vars.I2S_CONTEXT_REPOSITORY }}
-          CONTEXT_REF: ${{ vars.I2S_CONTEXT_REF }}
+          CONTEXT_SHA: ${{ vars.I2S_CONTEXT_SHA }}
+          GH_TOKEN: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
         run: |
-          test -n "$CONTEXT_REPOSITORY" || { echo "::error::Set I2S_CONTEXT_REPOSITORY"; exit 1; }
-          [[ "$CONTEXT_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Set I2S_CONTEXT_REF to an approved full commit SHA"; exit 1; }
+          python scripts/context_snapshot.py --repository "$CONTEXT_REPOSITORY" --ref "$CONTEXT_SHA" --snapshot .tools/context-snapshot.json
+      - name: Preserve resolved context snapshot
+        uses: actions/upload-artifact@v4
+        if: steps.context.outcome == 'success'
+        with:
+          name: context-snapshot
+          path: .tools/context-snapshot.json
+          include-hidden-files: true
+          retention-days: 90
       - uses: actions/checkout@v4
         if: steps.changes.outputs.specs == 'true'
         with:
           repository: ${{ vars.I2S_CONTEXT_REPOSITORY }}
-          ref: ${{ vars.I2S_CONTEXT_REF }}
+          ref: ${{ steps.context.outputs.sha }}
           token: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
           path: .i2s-context
           persist-credentials: false
+      - name: Verify immutable context checkout
+        if: steps.changes.outputs.specs == 'true'
+        env:
+          CONTEXT_SHA: ${{ steps.context.outputs.sha }}
+        run: test "$(git -C .i2s-context rev-parse HEAD)" = "$CONTEXT_SHA"
       - uses: astral-sh/setup-uv@v5
         if: steps.changes.outputs.specs == 'true'
       - run: uv tool install --from ./vendor/ust-i2s ust-i2s

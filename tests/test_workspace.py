@@ -60,11 +60,25 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(drift(ROOT), [])
         self.assertIn("speckit/preset-ust-i2s/templates/tasks-template.md", manifest["files"])
 
-    def test_local_demo_context_is_pinned_and_setup_is_present(self):
+    def test_local_demo_context_resolves_current_default_branch(self):
         config = json.loads((ROOT / ".i2s-demo.json").read_text(encoding="utf-8"))
         self.assertEqual(config["context_repository"], "amithp-ust/shield-context")
-        self.assertRegex(config["context_ref"], r"^[0-9a-f]{40}$")
+        self.assertNotIn("context_ref", config)
         self.assertTrue((ROOT / "scripts/prepare-demo.ps1").is_file())
+        setup = (ROOT / "scripts/prepare-demo.ps1").read_text(encoding="utf-8")
+        self.assertIn("scripts\\context_snapshot.py @snapshotArgs", setup)
+        self.assertIn("$env:I2S_CONTEXT_SHA", setup)
+
+    def test_gate_resolves_context_once_and_checks_out_the_resolved_sha(self):
+        text = (ROOT / ".github/workflows/i2s-gate.yml").read_text(encoding="utf-8")
+        self.assertNotIn("vars.I2S_CONTEXT_REF", text)
+        self.assertIn("vars.I2S_CONTEXT_SHA", text)
+        self.assertEqual(text.count("python scripts/context_snapshot.py"), 1)
+        self.assertIn("ref: ${{ steps.context.outputs.sha }}", text)
+        self.assertIn("Verify immutable context checkout", text)
+        self.assertIn("actions/upload-artifact@v4", text)
+        self.assertIn("include-hidden-files: true", text)
+        self.assertIn("--require-build-ready --context .i2s-context", text)
 
     def test_generated_files_have_no_machine_local_paths(self):
         for folder in (ROOT / ".specify", ROOT / ".github"):
