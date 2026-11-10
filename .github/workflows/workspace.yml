@@ -10,8 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout approved private accelerator
+        uses: actions/checkout@v4
+        with:
+          repository: UST-PACE/Intent-to-spec-accelerator
+          ref: d7834901eff9931ecabfba67ffa467f029d1df9c
+          token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
+          path: .i2s-tool
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install ./vendor/ust-i2s
+      - run: python -m pip install ./.i2s-tool
       - run: python -m unittest discover -s tests -v

@@ -34,8 +34,9 @@ The accelerator's agent, skills, gate, Spec Kit preset/extension, and schemas
 are UST-owned. Install them only from an approved pinned release; do not
 reimplement or edit them in this client repository.
 
-This private demo carries a committed accelerator in `vendor/ust-i2s`, with provenance
-in `VENDORED.json`. No accelerator PAT or UST runtime checkout is needed. Keep this repo private.
+This private demo fetches the approved UST accelerator commit from `.i2s-accelerator.json`.
+CI uses the read-only `I2S_ACCELERATOR_TOKEN` secret; local preparation uses separately
+authenticated GitHub CLI read access. Never expose the token. Keep this repo private.
 Run `scripts\prepare-demo.ps1` before the interview. On Windows, if shell PATH does not inherit
 the workspace's terminal settings, use `& .\.venv\Scripts\i2s.exe <command>` explicitly.
 Use `& .\.tools\gh\gh.exe <command>` when the portable official CLI is installed here.

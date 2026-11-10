@@ -128,7 +128,6 @@ class SnapshotTests(unittest.TestCase):
                              ["git", "clone", f"https://github.com/{REPOSITORY}.git", str(root)])
 
     def test_changed_context_and_profile_invalidate_prior_approval(self):
-        sys.path.insert(0, str(ROOT / "vendor/ust-i2s/src"))
         from i2s import scorecard
         from i2s.gate.engine import load_rubric
 
@@ -143,6 +142,7 @@ class SnapshotTests(unittest.TestCase):
             profile = {"test": "original"}
             scorecard.append(feature, {
                 "passed": True, "ready_for_build": True,
+                "judge": {"provider": "mock"},
                 "fingerprint": scorecard.fingerprint(feature),
                 "context_fingerprint": scorecard.context_fingerprint(context),
                 "profile_fingerprint": scorecard.digest(profile),

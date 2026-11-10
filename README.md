@@ -22,11 +22,12 @@ no placeholder feature, scorecard, model approval or compliance approval is supp
 
 ## Installed toolchain
 
-- Accelerator revision: `bc98b0c602f9199159009d0b815cf3617857c21e`, vendored in
-  `vendor/ust-i2s` with source/file hashes in `VENDORED.json`. Keep this repository private.
+- Accelerator repository and approved commit are recorded in `.i2s-accelerator.json`.
+  The bootstrap fetches the private UST repository locally and generates the agent/skills;
+  CI checks out the same commit using a read-only repository secret.
 - Spec Kit CLI: **1.0.10**, initialized for Copilot with portable Python scripts.
 - UST extension and preset: **0.1.0**, installed from the accelerator revision above.
-- Generated Intent-to-Spec agent, five skills and vendored gate/setup/metrics workflows.
+- Generated Intent-to-Spec agent, five skills and private-checkout gate/setup/metrics workflows.
 - The constitution is generated from Shield context standards, not an invented compliance sign-off.
 
 Review the coordinated [context PR](https://github.com/amithp-ust/shield-context/pull/2) before
@@ -39,15 +40,17 @@ This is not production approval; each environment must pass its own live check.
 Clone this repo, `shield-context` and the six Shield applications as siblings. Open **this** repo
 as the active VS Code workspace; use the application clones only for authorized code inspection.
 
-The private UST checkout/token is no longer required at runtime. In Windows PowerShell run:
+Local setup requires read access to the private UST repository through the official GitHub CLI;
+the GitHub repository secret used by Actions is not available in a local terminal. In Windows
+PowerShell run:
 
 ```powershell
 .\scripts\prepare-demo.ps1
 ```
 
 If needed, run the script with `-GitHubCli <official-gh.exe-path>` to copy a portable CLI into
-the ignored `.tools/gh` directory. The script installs only a local `.venv`, verifies vendor
-hashes, resolves the Shield context repository's default branch to one immutable commit, clones
+the ignored `.tools/gh` directory. The script installs the approved accelerator in the local
+`.venv`, resolves the Shield context repository's default branch to one immutable commit, clones
 missing mapped apps and runs the full doctor with a live canary. `.i2s-demo.json` identifies the
 repository, not a manually maintained SHA. The selected checkout is detached at the resolved commit;
 `.tools/context-snapshot.json` records its repository, SHA, selection mode and resolution time.
@@ -67,12 +70,13 @@ service-managed backend-version exception. Candidate regulations remain unverifi
 proper owner supplies evidence/decisions.
 
 The checked-in Spec Kit files are the installed authoring stack; no initialization in application
-repos is needed. When upgrading, use an approved pinned Spec Kit CLI, run `specify init --here
---force --non-interactive --integration copilot --script py`, install UST extension/preset from
-the same approved accelerator checkout, run `i2s bootstrap --root . --profile
-..\shield-context\i2s.profile.yaml --vendored`, and regenerate the
-constitution with `i2s constitution ..\shield-context --out .specify\memory\constitution.md`.
-Review all generated changes through a PR. Initialization may overwrite generated templates.
+repos is needed. To install or upgrade the agent and skills, set `.i2s-accelerator.json` to an
+approved accelerator commit and run `.\scripts\bootstrap-accelerator.ps1`. It fetches that
+commit, installs the CLI and regenerates the agent/skills while preserving customized workflows.
+Update the pinned commit in each of the four workflows to the same SHA, run tests and review the
+changes in a client PR. This is a deliberate upgrade, not an automatic download of `main`.
+When upgrading Spec Kit itself, use an approved pinned release, install the extension/preset from
+the same accelerator checkout and review generated changes. Initialization may overwrite templates.
 Upstream generated files retain their [Spec Kit license](LICENSE-SPECKIT).
 
 ## Repository administrator setup
@@ -108,8 +112,10 @@ Set read-scoped secrets only if context/applications are private:
 - `I2S_CONTEXT_TOKEN`: access to Shield context.
 - `I2S_APPLICATION_TOKEN`: access to the six mapped Shield application repositories.
 
-The public Shield context/applications use `github.token` as a fallback. No
-`I2S_ACCELERATOR_TOKEN` is used by these workflows; keep the vendored specs repository private.
+The public Shield context/applications use `github.token` as a fallback. Configure
+`I2S_ACCELERATOR_TOKEN` as a read-only Actions repository secret with access to the private UST
+accelerator. Do not write tokens into files or pass them in command arguments. Keep this repo
+private; generated skills and the local checkout contain licensed UST IP.
 
 Require `i2s-gate / scorecard`, `workspace / installation` and human specification review on the
 default branch. No agent changes branch protection or merges. The gate runs on every PR, skips

@@ -12,9 +12,14 @@ can vary between runs and are recorded rather than invented by the interviewer.
 2. From the configured specs checkout run `i2s gate run specs/<feature> --context <context repo> --surface copilot`.
    Supply `--app-repo <application checkout or sibling clones root>` only when code inspection was authorized.
    Add `--entry-point unvetted-idea` when assessment was used.
-   Optionally add `--jobs 4` to overlap independent calls (allowed range 1-8, default 1).
-   This does not reduce the three judge runs per check or the approval threshold.
+   The default is four concurrent calls, a 600-second evaluation deadline and three fresh
+   full-rubric samples per requirement. `--workers` (alias `--jobs`) accepts 1-8; lower it
+   for provider limits. `--scoring-mode single-check` restores isolated calls per check.
+   Neither mode reduces the three samples per check or the approval threshold.
 3. Report the scorecard exactly as printed: the seven scores, the total, and pass or fail.
+   Preserve the check and requirement tables, runtime and separate build-readiness verdict.
+   While it runs, show the terminal progress and heartbeat; do not invent progress percentages.
+   A timeout or invalid response refuses the evaluation; it is not a partial pass.
 4. If the gate failed, list each named gap with its reasons. Return each gap to `i2s-interview` as a decision to re-open. Do not fix gaps by guessing; ask the owner.
 5. Never edit `scorecard.json`, and never write `spec.md` while the latest run has failed.
 6. Report `NOT BUILD-READY` separately from the clarity score. If discovery was declined,

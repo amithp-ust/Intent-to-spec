@@ -49,8 +49,7 @@ try {
     if (-not (Test-Path .venv\Scripts\python.exe)) {
         Invoke-Checked { uv venv .venv } "Creating the local virtual environment"
     }
-    Invoke-Checked { uv pip install --system-certs --python .venv\Scripts\python.exe .\vendor\ust-i2s } "Installing the committed accelerator"
-    Invoke-Checked { & .\.venv\Scripts\i2s.exe vendor verify vendor\ust-i2s } "Verifying vendor provenance"
+    & .\scripts\bootstrap-accelerator.ps1 -GitHubCli $gh.Source -InstallOnly
 
     $repos = Split-Path $root -Parent
     $context = Join-Path $repos "shield-context"
