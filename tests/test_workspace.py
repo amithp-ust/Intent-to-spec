@@ -5,9 +5,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ACCELERATOR = "bc98b0c602f9199159009d0b815cf3617857c21e"
-
-
 class InstallationTests(unittest.TestCase):
     def test_one_authoritative_external_profile(self):
         self.assertFalse((ROOT / "i2s.profile.yaml").exists())
@@ -38,27 +35,26 @@ class InstallationTests(unittest.TestCase):
         for name in ("interview", "context", "gate"):
             self.assertTrue((ROOT / f".github/skills/speckit-ust-i2s-{name}/SKILL.md").is_file())
 
-    def test_workflows_install_the_committed_vendor_without_accelerator_tokens(self):
-        for name in ("i2s-gate", "i2s-metrics", "copilot-setup-steps"):
+    def test_workflows_checkout_the_approved_private_accelerator(self):
+        config = json.loads((ROOT / ".i2s-accelerator.json").read_text(encoding="utf-8"))
+        self.assertRegex(config["commit"], r"^[0-9a-f]{40}$")
+        self.assertEqual(config["repository"], "UST-PACE/Intent-to-spec-accelerator")
+        for name in ("i2s-gate", "i2s-metrics", "copilot-setup-steps", "workspace"):
             text = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
-            self.assertIn("uv tool install --from ./vendor/ust-i2s ust-i2s", text)
-            self.assertNotIn("I2S_ACCELERATOR_TOKEN", text)
-            self.assertNotIn("repository: UST-PACE", text)
+            self.assertIn("repository: UST-PACE/Intent-to-spec-accelerator", text)
+            self.assertIn("secrets.I2S_ACCELERATOR_TOKEN", text)
+            self.assertIn(config["commit"], text)
+            self.assertIn("persist-credentials: false", text)
             self.assertNotIn("__I2S_REF__", text)
         metrics = (ROOT / ".github/workflows/i2s-metrics.yml").read_text(encoding="utf-8")
         self.assertIn("contents: read", metrics)
         self.assertNotIn("git push", metrics)
 
-    def test_vendor_manifest_and_generated_files_match_the_committed_source(self):
-        sys.path.insert(0, str(ROOT / "vendor/ust-i2s/src"))
-        from i2s.vendoring import verify
+    def test_generated_files_match_the_installed_accelerator(self):
         from i2s.adapters.copilot import drift
 
-        manifest = verify(ROOT / "vendor/ust-i2s")
-        self.assertEqual(manifest["source_commit"], ACCELERATOR)
-        self.assertEqual(manifest["source_repository"], "UST-PACE/Intent-to-spec-accelerator")
         self.assertEqual(drift(ROOT), [])
-        self.assertIn("speckit/preset-ust-i2s/templates/tasks-template.md", manifest["files"])
+        self.assertFalse((ROOT / "vendor/ust-i2s/VENDORED.json").exists())
 
     def test_local_demo_context_resolves_current_default_branch(self):
         config = json.loads((ROOT / ".i2s-demo.json").read_text(encoding="utf-8"))

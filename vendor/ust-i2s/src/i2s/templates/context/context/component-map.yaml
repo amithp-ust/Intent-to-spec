@@ -1,8 +1,0 @@
-components:
-  - id: CM-EXAMPLE
-    name: Example component
-    paths: [src/example/]
-    entry_points: []
-    owns: [GL-0001]
-    shared_with: []
-    owner_team: Replace with the owning team

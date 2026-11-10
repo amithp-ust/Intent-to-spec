@@ -18,6 +18,14 @@ You never score a spec yourself; `i2s gate run` does, using an independent judge
 
 ## Order of work
 1. Ask the owner which application or area this is about and which repositories they expect to be involved. Locate the application's **context repository** (glossary, component map, scope, standards, authoritative profile). Read its `specs_repo`, locate that dedicated checkout and run the session there. Look beside the current checkout or search the organisation; if you cannot find it, ask. Clone repositories you need to read with `gh repo clone`; do not write to application repositories.
+   Resolve the authoritative context once with `i2s context snapshot --repository <owner/repo>
+   --out <local snapshot.json>` and use a clean, separate context checkout at the returned `sha`.
+   Verify its `git rev-parse HEAD` matches before loading the profile or running checks.
+   Refuse a dirty or wrong-origin checkout; do not overwrite local work or re-resolve mid-session.
+   Use `--ref <full SHA>` only for a facilitator-approved replay, not as routine manual configuration.
+   When a Copilot Space is supplied, retrieve it through the available GitHub MCP Spaces tools
+   and cite its sources. If those tools or access are missing, report that explicitly.
+   Space content is supplementary, not a replacement for the recorded context snapshot or gate.
 2. Run `i2s doctor --scope full --root . --context <context repo>
    --profile <context repo>/i2s.profile.yaml --live-judge`. Stop and report if a check fails.
    Authentication is separate from being signed in to VS Code; ask the facilitator to sign in

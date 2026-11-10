@@ -12,5 +12,13 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout approved private accelerator
+        uses: actions/checkout@v4
+        with:
+          repository: UST-PACE/Intent-to-spec-accelerator
+          ref: d7834901eff9931ecabfba67ffa467f029d1df9c
+          token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
+          path: .i2s-tool
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v5
-      - run: uv tool install --from ./vendor/ust-i2s ust-i2s
+      - run: uv tool install --from ./.i2s-tool ust-i2s
