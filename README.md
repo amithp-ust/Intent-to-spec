@@ -72,9 +72,10 @@ proper owner supplies evidence/decisions.
 The checked-in Spec Kit files are the installed authoring stack; no initialization in application
 repos is needed. To install or upgrade the agent and skills, set `.i2s-accelerator.json` to an
 approved accelerator commit and run `.\scripts\bootstrap-accelerator.ps1`. It fetches that
-commit, installs the CLI and regenerates the agent/skills while preserving customized workflows.
-Update the pinned commit in each of the four workflows to the same SHA, run tests and review the
-changes in a client PR. This is a deliberate upgrade, not an automatic download of `main`.
+commit, installs the CLI, regenerates the agent/skills and updates the four workflow pins
+without replacing customized steps. It refuses to overwrite locally changed generated files.
+Run tests and review the changes in a client PR. This is a deliberate upgrade, not an automatic
+download of `main`.
 When upgrading Spec Kit itself, use an approved pinned release, install the extension/preset from
 the same accelerator checkout and review generated changes. Initialization may overwrite templates.
 Upstream generated files retain their [Spec Kit license](LICENSE-SPECKIT).

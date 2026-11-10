@@ -5,9 +5,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ACCELERATOR = "d7834901eff9931ecabfba67ffa467f029d1df9c"
-
-
 class InstallationTests(unittest.TestCase):
     def test_one_authoritative_external_profile(self):
         self.assertFalse((ROOT / "i2s.profile.yaml").exists())
@@ -40,13 +37,13 @@ class InstallationTests(unittest.TestCase):
 
     def test_workflows_checkout_the_approved_private_accelerator(self):
         config = json.loads((ROOT / ".i2s-accelerator.json").read_text(encoding="utf-8"))
-        self.assertEqual(config["commit"], ACCELERATOR)
+        self.assertRegex(config["commit"], r"^[0-9a-f]{40}$")
         self.assertEqual(config["repository"], "UST-PACE/Intent-to-spec-accelerator")
         for name in ("i2s-gate", "i2s-metrics", "copilot-setup-steps", "workspace"):
             text = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
             self.assertIn("repository: UST-PACE/Intent-to-spec-accelerator", text)
             self.assertIn("secrets.I2S_ACCELERATOR_TOKEN", text)
-            self.assertIn(ACCELERATOR, text)
+            self.assertIn(config["commit"], text)
             self.assertIn("persist-credentials: false", text)
             self.assertNotIn("__I2S_REF__", text)
         metrics = (ROOT / ".github/workflows/i2s-metrics.yml").read_text(encoding="utf-8")
