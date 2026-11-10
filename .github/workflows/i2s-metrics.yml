@@ -11,11 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout approved private accelerator
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: UST-PACE/Intent-to-spec-accelerator
-          ref: d7834901eff9931ecabfba67ffa467f029d1df9c
+          ref: "1a31bcda1a8e1a0ff703993de62ed98bbb99f3d2"
           token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
           path: .i2s-tool
           persist-credentials: false

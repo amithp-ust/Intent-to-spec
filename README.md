@@ -71,7 +71,8 @@ proper owner supplies evidence/decisions.
 
 The checked-in Spec Kit files are the installed authoring stack; no initialization in application
 repos is needed. To install or upgrade the agent and skills, set `.i2s-accelerator.json` to an
-approved accelerator commit and run `.\scripts\bootstrap-accelerator.ps1`. It fetches that
+approved accelerator commit, keep `.i2s-installation.json` at the same revision, and run
+`.\scripts\bootstrap-accelerator.ps1`. It fetches that
 commit, installs the CLI, regenerates the agent/skills and updates the four workflow pins
 without replacing customized steps. It refuses to overwrite locally changed generated files.
 Run tests and review the changes in a client PR. This is a deliberate upgrade, not an automatic
@@ -80,14 +81,36 @@ When upgrading Spec Kit itself, use an approved pinned release, install the exte
 the same accelerator checkout and review generated changes. Initialization may overwrite templates.
 Upstream generated files retain their [Spec Kit license](LICENSE-SPECKIT).
 
+### Validate and review a generic-bootstrap migration
+
+The generated `.i2s-installation.json`, local `.i2s-accelerator.json`, and all four workflow
+checkout pins must name the same approved accelerator commit. Preparation refuses inconsistent
+metadata rather than silently reinstalling an older version. Generic bootstrap updates the three
+accelerator workflows; Shield's `workspace.yml` pin must also be reconciled in the migration PR.
+CI now uses `i2s context snapshot`; local preparation retains its checkout-aware helper.
+
+Before pushing, run:
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\i2s.exe render --root . --check
+```
+Review the diff, open a client PR and wait for installation and scorecard checks plus human review.
+A non-spec migration PR skips actual scorecard evaluation; green CI is not a judge pass.
+After merge, pull `main`, run `.\scripts\prepare-demo.ps1`, authenticate the generated
+GitHub MCP server in VS Code and enable its Spaces tools. Load the client Space and verify a
+source citation before starting an `intent-to-spec` session. Space creation, interview/gate
+execution and application handoff are separate checks, not completed by installation.
+
 ## Repository administrator setup
 
 Set these variables in **this** repository:
 
 | Variable | Value |
 |---|---|
-| `I2S_CONTEXT_REPOSITORY` | `amithp-ust/shield-context` |
 | `I2S_CONTEXT_SHA` | Optional full 40-character context SHA override; normally leave unset |
+
+The generic workflow embeds `amithp-ust/shield-context`; `I2S_CONTEXT_REPOSITORY` is no longer
+required by this gate. Local preparation reads `.i2s-demo.json` instead.
 
 `I2S_CONTEXT_REF` is deprecated and ignored by this workspace's new gate workflow. It may be
 removed after this change is merged; an existing legacy value does not silently pin new runs.

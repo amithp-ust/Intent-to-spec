@@ -39,6 +39,11 @@ class InstallationTests(unittest.TestCase):
         config = json.loads((ROOT / ".i2s-accelerator.json").read_text(encoding="utf-8"))
         self.assertRegex(config["commit"], r"^[0-9a-f]{40}$")
         self.assertEqual(config["repository"], "UST-PACE/Intent-to-spec-accelerator")
+        installation = json.loads((ROOT / ".i2s-installation.json").read_text(encoding="utf-8"))
+        self.assertEqual(installation["accelerator_commit"], config["commit"])
+        self.assertEqual(installation["accelerator_repository"], config["repository"])
+        self.assertEqual(installation["context_repository"], "amithp-ust/shield-context")
+        self.assertEqual(installation["specs_repository"], "amithp-ust/Intent-to-spec")
         for name in ("i2s-gate", "i2s-metrics", "copilot-setup-steps", "workspace"):
             text = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
             self.assertIn("repository: UST-PACE/Intent-to-spec-accelerator", text)
@@ -69,12 +74,23 @@ class InstallationTests(unittest.TestCase):
         text = (ROOT / ".github/workflows/i2s-gate.yml").read_text(encoding="utf-8")
         self.assertNotIn("vars.I2S_CONTEXT_REF", text)
         self.assertIn("vars.I2S_CONTEXT_SHA", text)
-        self.assertEqual(text.count("python scripts/context_snapshot.py"), 1)
+        self.assertEqual(text.count("i2s context snapshot --repository"), 1)
+        self.assertNotIn("python scripts/context_snapshot.py", text)
+        self.assertLess(text.index("uv tool install"), text.index("i2s context snapshot"))
+        self.assertIn("CONTEXT_REPOSITORY: amithp-ust/shield-context", text)
         self.assertIn("ref: ${{ steps.context.outputs.sha }}", text)
         self.assertIn("Verify immutable context checkout", text)
         self.assertIn("actions/upload-artifact@v4", text)
         self.assertIn("include-hidden-files: true", text)
         self.assertIn("--require-build-ready --context .i2s-context", text)
+
+    def test_spaces_mcp_is_enabled_without_embedded_credentials(self):
+        config = json.loads((ROOT / ".vscode/mcp.json").read_text(encoding="utf-8"))
+        github = config["servers"]["github"]
+        self.assertEqual(github["type"], "http")
+        self.assertEqual(github["url"], "https://api.githubcopilot.com/mcp/")
+        self.assertIn("copilot_spaces", github["headers"]["X-MCP-Toolsets"].split(","))
+        self.assertNotIn("Authorization", github["headers"])
 
     def test_generated_files_have_no_machine_local_paths(self):
         for folder in (ROOT / ".specify", ROOT / ".github"):

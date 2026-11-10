@@ -17,6 +17,13 @@ try {
         $config.commit -cnotmatch "^[0-9a-f]{40}$") {
         throw "Invalid accelerator repository or approved commit in .i2s-accelerator.json."
     }
+    if (Test-Path -LiteralPath ".i2s-installation.json") {
+        $installation = Get-Content -LiteralPath ".i2s-installation.json" -Raw | ConvertFrom-Json
+        if ($installation.accelerator_commit -cne $config.commit -or
+            $installation.accelerator_repository -cne $config.repository) {
+            throw "Installation metadata and .i2s-accelerator.json disagree. Reconcile the approved revision before preparation."
+        }
+    }
     $updates = @{}
     if (-not $InstallOnly) {
         $paths = @(".github/agents/intent-to-spec.agent.md", ".github/skills/i2s-discovery",
