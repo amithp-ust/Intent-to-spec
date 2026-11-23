@@ -25,7 +25,7 @@ jobs:
         if: steps.changes.outputs.specs == 'true'
         with:
           repository: UST-PACE/Intent-to-spec-accelerator
-          ref: "1a31bcda1a8e1a0ff703993de62ed98bbb99f3d2"
+          ref: "2783fc088f25033a164f29dfc735628ddf75b623"
           token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
           path: .i2s-tool
           persist-credentials: false
@@ -33,14 +33,16 @@ jobs:
         if: steps.changes.outputs.specs == 'true'
       - run: uv tool install --from ./.i2s-tool ust-i2s
         if: steps.changes.outputs.specs == 'true'
-      - name: Resolve current context snapshot
+      - name: Fetch current context inputs
         id: context
         if: steps.changes.outputs.specs == 'true'
         env:
           CONTEXT_REPOSITORY: amithp-ust/shield-context
           CONTEXT_SHA: ${{ vars.I2S_CONTEXT_SHA }}
           GH_TOKEN: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
-        run: i2s context snapshot --repository "$CONTEXT_REPOSITORY" --ref "$CONTEXT_SHA" --out .tools/context-snapshot.json
+        run: |
+          i2s context fetch --repository "$CONTEXT_REPOSITORY" --ref "$CONTEXT_SHA" --out .tools/i2s-context
+          cp .tools/i2s-context/.i2s-context-snapshot.json .tools/context-snapshot.json
       - name: Preserve resolved context snapshot
         uses: actions/upload-artifact@v4
         if: steps.context.outcome == 'success'
@@ -49,37 +51,17 @@ jobs:
           path: .tools/context-snapshot.json
           include-hidden-files: true
           retention-days: 90
-      - uses: actions/checkout@v4
+      - run: i2s context check .tools/i2s-context
         if: steps.changes.outputs.specs == 'true'
-        with:
-          repository: amithp-ust/shield-context
-          ref: ${{ steps.context.outputs.sha }}
-          token: ${{ secrets.I2S_CONTEXT_TOKEN || github.token }}
-          path: .i2s-context
-          persist-credentials: false
-      - name: Verify immutable context checkout
+      - run: i2s doctor --scope gate --profile .tools/i2s-context/i2s.profile.yaml
         if: steps.changes.outputs.specs == 'true'
-        env:
-          CONTEXT_SHA: ${{ steps.context.outputs.sha }}
-        run: test "$(git -C .i2s-context rev-parse HEAD)" = "$CONTEXT_SHA"
-      - run: i2s context check .i2s-context
-        if: steps.changes.outputs.specs == 'true'
-      - name: Read current application snapshots
+      - name: Verify changed canonical feature packages
         if: steps.changes.outputs.specs == 'true'
         env:
           GH_TOKEN: ${{ secrets.I2S_APPLICATION_TOKEN || github.token }}
         run: |
-          i2s context repositories .i2s-context --profile .i2s-context/i2s.profile.yaml > "$RUNNER_TEMP/i2s-application-repositories"
-          while IFS= read -r repository; do
-            gh repo clone "$repository" ".i2s-apps/${repository#*/}" -- --depth 1
-          done < "$RUNNER_TEMP/i2s-application-repositories"
-      - run: i2s doctor --scope gate --profile .i2s-context/i2s.profile.yaml
-        if: steps.changes.outputs.specs == 'true'
-      - name: Verify changed canonical feature packages
-        if: steps.changes.outputs.specs == 'true'
-        run: |
           while IFS= read -r feature; do
             if [ -d "specs/$feature" ]; then
-              i2s gate status "specs/$feature" --require-build-ready --context .i2s-context --profile .i2s-context/i2s.profile.yaml --app-repo .i2s-apps
+              i2s gate status "specs/$feature" --require-build-ready --context .tools/i2s-context --profile .tools/i2s-context/i2s.profile.yaml --github-apps
             fi
           done < "$RUNNER_TEMP/i2s-changed-features"

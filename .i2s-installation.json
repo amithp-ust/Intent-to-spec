@@ -1,6 +1,6 @@
 {
   "accelerator_repository": "UST-PACE/Intent-to-spec-accelerator",
-  "accelerator_commit": "1a31bcda1a8e1a0ff703993de62ed98bbb99f3d2",
+  "accelerator_commit": "2783fc088f25033a164f29dfc735628ddf75b623",
   "context_repository": "amithp-ust/shield-context",
   "application_repositories": [
     "amithp-ust/shield-billing-service",

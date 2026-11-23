@@ -1,8 +1,14 @@
 # Shield Intent-to-Spec workspace instructions
 
-Read the authoritative `..\shield-context\i2s.profile.yaml` and applicable files in
-`amithp-ust/shield-context` before starting a session. There is no local profile copy. Use the context repo's
+Fetch the authoritative profile and context from `amithp-ust/shield-context` with
+`i2s context fetch --repository amithp-ust/shield-context --out .tools/i2s-context`
+into a new or empty directory before starting a session. Use the recorded snapshot throughout
+that session; do not silently replace it. There is no checked-in profile copy. Use the context repo's
 glossary, component map, scope, and standards as the shared source of context.
+The specs repository is the active workspace, locally or in a supported Copilot cloud session.
+Do not clone context/application repositories for remote-source mode. With the owner's
+authorization, inspect relevant source using GitHub tools and use `--github-apps` for the
+gate, current-approval checks, publication and handoff.
 
 Do not run a model or gate until the client has approved the required models,
 tools, provider terms, and CLI configuration, and the installed accelerator
@@ -37,7 +43,13 @@ reimplement or edit them in this client repository.
 This private demo fetches the approved UST accelerator commit from `.i2s-accelerator.json`.
 CI uses the read-only `I2S_ACCELERATOR_TOKEN` secret; local preparation uses separately
 authenticated GitHub CLI read access. Never expose the token. Keep this repo private.
-Run `scripts\prepare-demo.ps1` before the interview. On Windows, if shell PATH does not inherit
+For the optional local-checkout workflow only, run `scripts\prepare-demo.ps1` before the
+interview; this helper still prepares sibling checkouts. Do not run it in remote/cloud mode.
+In remote/cloud mode, fetch context as above, then run
+`i2s doctor --scope full --root . --context .tools/i2s-context --profile .tools/i2s-context/i2s.profile.yaml --live-judge`.
+Stop if repository access, tools, environment approvals or judge authentication are unavailable.
+Cloud setup does not grant these permissions or authenticate the judge.
+On Windows, if shell PATH does not inherit
 the workspace's terminal settings, use `& .\.venv\Scripts\i2s.exe <command>` explicitly.
 Use `& .\.tools\gh\gh.exe <command>` when the portable official CLI is installed here.
 Do not export a repository-only GH_TOKEN into a judge process: it can override Copilot's login.

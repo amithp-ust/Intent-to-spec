@@ -4,7 +4,7 @@
     "ust-i2s": {
       "version": "0.1.0",
       "source": "local",
-      "manifest_hash": "sha256:9eff00b8721ad9ffe7ddc0ce09ab4b1c8688f97f0bc9909c683fadadecc7b75e",
+      "manifest_hash": "sha256:9a2673192b0d636997c7448a4c3f2f2a338b8f4eedc7bbde445709bc65a41576",
       "enabled": true,
       "priority": 10,
       "registered_commands": {},
@@ -13,7 +13,7 @@
         "speckit-ust-i2s-context",
         "speckit-ust-i2s-gate"
       ],
-      "installed_at": "2026-11-06T05:29:18.342073+00:00"
+      "installed_at": "2026-11-20T10:31:48.524973+00:00"
     }
   }
 }

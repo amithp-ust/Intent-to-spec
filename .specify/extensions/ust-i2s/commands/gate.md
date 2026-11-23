@@ -1,5 +1,7 @@
-Run `i2s gate run <feature folder> --context <context repo>` with the authorized `--app-repo`
-and report the scorecard. Do not score the requirement yourself.
+Run `i2s gate run <feature folder> --context .tools/i2s-context
+--profile .tools/i2s-context/i2s.profile.yaml --github-apps` after the owner authorizes
+application source inspection. This fetches only mapped source paths at immutable GitHub SHAs;
+it does not clone application repositories. Report the scorecard. Do not score the requirement yourself.
 If the gate fails, return the named gaps to the interview.
 Run this before specification to assess the draft, and again after the spec, plan and tasks are final.
 Publishing and coding-agent handoff require a current build-ready approval, not just a clarity pass.

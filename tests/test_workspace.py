@@ -70,19 +70,22 @@ class InstallationTests(unittest.TestCase):
         self.assertIn("scripts\\context_snapshot.py @snapshotArgs", setup)
         self.assertIn("$env:I2S_CONTEXT_SHA", setup)
 
-    def test_gate_resolves_context_once_and_checks_out_the_resolved_sha(self):
+    def test_gate_fetches_context_once_and_reads_remote_application_sources(self):
         text = (ROOT / ".github/workflows/i2s-gate.yml").read_text(encoding="utf-8")
         self.assertNotIn("vars.I2S_CONTEXT_REF", text)
         self.assertIn("vars.I2S_CONTEXT_SHA", text)
-        self.assertEqual(text.count("i2s context snapshot --repository"), 1)
+        self.assertEqual(text.count("i2s context fetch --repository"), 1)
         self.assertNotIn("python scripts/context_snapshot.py", text)
-        self.assertLess(text.index("uv tool install"), text.index("i2s context snapshot"))
+        self.assertLess(text.index("uv tool install"), text.index("i2s context fetch"))
         self.assertIn("CONTEXT_REPOSITORY: amithp-ust/shield-context", text)
-        self.assertIn("ref: ${{ steps.context.outputs.sha }}", text)
-        self.assertIn("Verify immutable context checkout", text)
+        self.assertIn('--ref "$CONTEXT_SHA" --out .tools/i2s-context', text)
+        self.assertNotIn("gh repo clone", text)
+        self.assertNotIn("repository: amithp-ust/shield-context", text)
         self.assertIn("actions/upload-artifact@v4", text)
         self.assertIn("include-hidden-files: true", text)
-        self.assertIn("--require-build-ready --context .i2s-context", text)
+        self.assertIn("--require-build-ready --context .tools/i2s-context", text)
+        self.assertIn("--github-apps", text)
+        self.assertIn("GH_TOKEN: ${{ secrets.I2S_APPLICATION_TOKEN || github.token }}", text)
 
     def test_spaces_mcp_is_enabled_without_embedded_credentials(self):
         config = json.loads((ROOT / ".vscode/mcp.json").read_text(encoding="utf-8"))

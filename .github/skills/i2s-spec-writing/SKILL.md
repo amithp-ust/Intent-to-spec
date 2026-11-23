@@ -17,12 +17,14 @@ Run all authoring commands from the dedicated `specs_repo` checkout named by the
    Each group MUST contain exactly one `Repo: <client-owner>/<application-repo>` line, matching the
    component map. Do not name the specs repository as a component owner.
    Spec Kit's specify/plan/tasks skills may be used in this specs workspace, keeping these sections.
-3. Re-run `i2s gate run specs/<feature> --context <context repo> --app-repo <sibling clones root>`.
+3. Re-run `i2s gate run specs/<feature> --context .tools/i2s-context
+   --profile .tools/i2s-context/i2s.profile.yaml --github-apps`.
    Only inspect authorized application code. After final writing, run `i2s gate status specs/<feature>
-   --require-build-ready --context <context repo> --profile <context repo>/i2s.profile.yaml`.
+   --require-build-ready --context .tools/i2s-context --profile .tools/i2s-context/i2s.profile.yaml
+   --github-apps`.
    Report unresolved readiness gaps rather than publishing as approved.
-4. Finalize with `i2s spec publish specs/<feature> --context <context repo>
-   --profile <context repo>/i2s.profile.yaml --repos-root <sibling clones root> --specs-root .`.
+4. Finalize with `i2s spec publish specs/<feature> --context .tools/i2s-context
+   --profile .tools/i2s-context/i2s.profile.yaml --github-apps --specs-root .`.
    The command verifies the specs checkout identity, current approval and application evidence.
    It writes one full canonical package and implementation ownership metadata, never app slices.
 5. Commit the complete feature folder, including failed and passing scorecard history, and open
@@ -30,8 +32,8 @@ Run all authoring commands from the dedicated `specs_repo` checkout named by the
    here; any versioned CSV changes also go through review.
 6. Only after human review/merge, hand off each application separately:
    `i2s handoff specs/<feature> --repo <client-owner>/<application-repo> --specs-root .
-   --ref <reviewed-40-character-specs-commit> --context <context repo>
-   --profile <context repo>/i2s.profile.yaml`.
+   --ref <reviewed-40-character-specs-commit> --context .tools/i2s-context
+   --profile .tools/i2s-context/i2s.profile.yaml --github-apps`.
    Inspect the dry run before adding `--execute`. Issue links always reference the canonical specs
    commit, which must be on the fetched remote default branch. Only groups explicitly routed to
    that application are assigned. No spec files are copied to apps, but each issue includes its
