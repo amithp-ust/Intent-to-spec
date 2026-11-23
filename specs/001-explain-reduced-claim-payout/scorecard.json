@@ -1,0 +1,1331 @@
+{
+  "feature": "001-explain-reduced-claim-payout",
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-11-06T07:25:40Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "manual-test-fixture",
+        "model": "not-applicable",
+        "version": "1"
+      },
+      "test_fixture": true,
+      "test_scope": "Operator-authorized PR creation demonstration only; do not merge or execute build handoff using this fixture.",
+      "score_provenance": "Synthetic passing scores and simulated build readiness supplied manually with operator approval for an unmerged PR demonstration; not live judge results or a factual assessment of requirement quality.",
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 5,
+        "complete": 5,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 5,
+        "traceable": 5
+      },
+      "total": 35,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_simulated": true,
+      "readiness_gaps": [
+        "Manual test fixture only: no independent judge approval.",
+        "Deterministic checks and application source verification were not executed for this test run.",
+        "Regulatory applicability, wording approval and remaining requirement gaps are not resolved by synthetic scores."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "b58fe09b8b8100e8059a8017f3a00fa664681355daf895cc5f6ed438b03291b1",
+      "context_fingerprint": "2078c1d8a675e70f2409179c259b956ccb8f877547bd160d626a8f807f5e4fb3",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86",
+      "application_fingerprint": null,
+      "intent_recorded_at": "2026-11-06T06:10:47Z",
+      "interview_rounds": 3,
+      "deterministic_checks_executed": false,
+      "deterministic_failures": [],
+      "gaps": [],
+      "approval_note": "The ready_for_build flag is simulated for an unmerged PR demonstration only. Known gaps remain recorded above; no independent judge approval, regulatory verification or actual implementation authorization is asserted."
+    },
+    {
+      "run": 2,
+      "timestamp": "2026-11-06T10:57:08Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "claude-sonnet-5.5",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 4,
+        "unambiguous": 3,
+        "complete": 3,
+        "correct": 2,
+        "feasible": 3,
+        "testable": 2,
+        "traceable": 2
+      },
+      "total": 19,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              2,
+              2,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 21,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              3
+            ],
+            "complete": [
+              3,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              4,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              4,
+              4
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              3
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              5,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              4
+            ],
+            "unambiguous": [
+              3,
+              4,
+              3
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 24,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 3,
+            "traceable": 2
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              4
+            ],
+            "unambiguous": [
+              3,
+              3,
+              3
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              2,
+              3
+            ],
+            "traceable": [
+              2,
+              2,
+              2
+            ]
+          },
+          "total": 20,
+          "passed": false
+        }
+      ],
+      "fingerprint": "73f68b488087800433fc82912a52ba2792ccc10a8c5bad32299abf75dfd3cbb8",
+      "context_fingerprint": "2078c1d8a675e70f2409179c259b956ccb8f877547bd160d626a8f807f5e4fb3",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "intent_recorded_at": "2026-11-06T06:10:47Z",
+      "interview_rounds": 3,
+      "runtime": {
+        "elapsed_seconds": 109.31,
+        "judge_calls": 21,
+        "score_count": 147,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600.0
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "name": "ears_form",
+          "failures": [
+            "REQ-001: not EARS form: \"When the claims service decides a claim, it shall store with the decision the deductible and coverage amounts (integer USD cents) from the policy used for that decision.\""
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "testable",
+          "name": "ears_form",
+          "failures": [
+            "REQ-005: not EARS form: \"How the viewer identity is established is deferred (D-011).\""
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "traceable",
+          "name": "glossary_cited",
+          "failures": [
+            "REQ-007: no glossary id (GL-...) cited"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "REQ-001: not EARS form: \"When the claims service decides a claim, it shall store with the decision the deductible and coverage amounts (integer USD cents) from the policy used for that decision.\""
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "REQ-005: not EARS form: \"How the viewer identity is established is deferred (D-011).\""
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: requested amount (domain architect",
+            "NEW-TERM not in glossary: customer (domain architect",
+            "NEW-TERM not in glossary: reduction reason (defined in this spec as deductible",
+            "REG-US-01: register entry is unverified; confirm with its owner or cite researched evidence",
+            "REG-US-02: register entry is unverified; confirm with its owner or cite researched evidence",
+            "US: no verified REG-.. or confirmed RES-.. cited; cite one, or list the region under 'Deferred regions:' with a deferred decision that has region: US"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: neighbour of CM-CLAIMS, CM-POLICY, CM-PORTAL has no row in Dependency impact; give a verdict backed by evidence the owner supplied, or ask the owner whether to look it up (OPT-DISCOVERY)"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "traceable",
+          "score": 2,
+          "question": "Does every requirement trace to glossary terms and an owning component?",
+          "reasons": [
+            "REQ-007: no glossary id (GL-...) cited"
+          ]
+        }
+      ],
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86"
+    }
+  ]
+}
