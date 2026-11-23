@@ -7,10 +7,10 @@ description: Run the clarity gate on a feature folder and report the scorecard. 
 You do not score. Every surface calls the same `i2s` gate and rubric; independent model scores
 can vary between runs and are recorded rather than invented by the interviewer.
 
-1. Run `i2s doctor --scope session --context <context repo>
-   --profile <context repo>/i2s.profile.yaml --live-judge`. If any check fails, stop and tell the facilitator which one.
-2. From the configured specs checkout run `i2s gate run specs/<feature> --context <context repo> --surface copilot`.
-   Supply `--app-repo <application checkout or sibling clones root>` only when code inspection was authorized.
+1. Run `i2s doctor --scope session --context .tools/i2s-context
+   --profile .tools/i2s-context/i2s.profile.yaml --live-judge`. If any check fails, stop and tell the facilitator which one.
+2. From the configured specs checkout run `i2s gate run specs/<feature> --context .tools/i2s-context --profile .tools/i2s-context/i2s.profile.yaml --surface copilot`.
+   Add `--github-apps` only when application source inspection was authorized. The gate fetches just touched component paths from GitHub and records immutable repository SHAs; do not clone whole application repositories.
    Add `--entry-point unvetted-idea` when assessment was used.
    The default is four concurrent calls, a 600-second evaluation deadline and three fresh
    full-rubric samples per requirement. `--workers` (alias `--jobs`) accepts 1-8; lower it

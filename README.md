@@ -35,10 +35,34 @@ using this installation. The demo operator approved `claude-sonnet-5.5` and loca
 for synthetic data. Copilot CLI 1.0.105 login and the real isolated judge canary passed locally.
 This is not production approval; each environment must pass its own live check.
 
-## Local setup
+## Remote-source and cloud sessions
 
-Clone this repo, `shield-context` and the six Shield applications as siblings. Open **this** repo
-as the active VS Code workspace; use the application clones only for authorized code inspection.
+Use this specs repository as the active workspace, either locally or in a supported Copilot
+cloud session. The user does not need to clone the Shield context or application repositories.
+After this installation is merged, select `intent-to-spec` in a supported GitHub Copilot host.
+Authenticate the official GitHub CLI with read access to context and application repositories;
+install the approved accelerator CLI and separately authenticate the approved independent
+judge. GitHub.com host support, tools, credentials and policy must be verified in that session.
+
+For each session, fetch context into a new or empty directory and run the live doctor:
+
+```powershell
+i2s context fetch --repository amithp-ust/shield-context --out .tools/i2s-context
+i2s doctor --scope full --root . --context .tools/i2s-context --profile .tools/i2s-context/i2s.profile.yaml --live-judge
+```
+
+Use this snapshot for the session. After the owner authorizes source inspection, the agent uses
+`--github-apps` for gate, approval rechecks, publication and handoff. The gate fetches only
+mapped paths at pinned application revisions. A snapshot from a previous session is not
+silently overwritten: choose a fresh directory or deliberately remove only that old snapshot.
+Stop if any required access, approval or live-judge check fails.
+
+## Optional local-checkout setup
+
+For the existing local-checkout workflow, clone this repo, `shield-context` and the six Shield
+applications as siblings. Open **this** repo as the active workspace; use the application
+clones only for authorized code inspection. The following preparation script still creates
+local checkouts and is not needed for remote-source mode.
 
 Local setup requires read access to the private UST repository through the official GitHub CLI;
 the GitHub repository secret used by Actions is not available in a local terminal. In Windows
@@ -96,10 +120,10 @@ Before pushing, run:
 ```
 Review the diff, open a client PR and wait for installation and scorecard checks plus human review.
 A non-spec migration PR skips actual scorecard evaluation; green CI is not a judge pass.
-After merge, pull `main`, run `.\scripts\prepare-demo.ps1`, authenticate the generated
-GitHub MCP server in VS Code and enable its Spaces tools. Load the client Space and verify a
-source citation before starting an `intent-to-spec` session. Space creation, interview/gate
-execution and application handoff are separate checks, not completed by installation.
+After merge, use the remote-source session steps above, or pull `main` and run the optional
+local preparation. If using a Space, authenticate its available GitHub MCP tools and verify a
+source citation. Space access, interview/gate execution and application handoff are separate
+checks, not completed by installation.
 
 ## Repository administrator setup
 
@@ -118,7 +142,7 @@ No routine SHA updates are required. The default branch must contain reviewed cl
 following it does not itself enforce review or branch protection.
 
 For each specification-checking run, CI resolves the current context default branch once and
-checks out that exact SHA for validation and approval checks. It records the SHA in the Actions
+fetches only the relevant context inputs at that SHA. It records the SHA in the Actions
 summary and a `context-snapshot` artifact retained for 90 days, including when later gate checks
 fail. An invalid override, missing repository, failed lookup or inaccessible context stops the
 run; there is no fallback to cached or old context.

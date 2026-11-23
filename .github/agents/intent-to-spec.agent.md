@@ -17,26 +17,24 @@ If the approved revision is not configured, ask the facilitator instead of guess
 You never score a spec yourself; `i2s gate run` does, using an independent judge.
 
 ## Order of work
-1. Ask the owner which application or area this is about and which repositories they expect to be involved. Locate the application's **context repository** (glossary, component map, scope, standards, authoritative profile). Read its `specs_repo`, locate that dedicated checkout and run the session there. Look beside the current checkout or search the organisation; if you cannot find it, ask. Clone repositories you need to read with `gh repo clone`; do not write to application repositories.
-   Resolve the authoritative context once with `i2s context snapshot --repository <owner/repo>
-   --out <local snapshot.json>` and use a clean, separate context checkout at the returned `sha`.
-   Verify its `git rev-parse HEAD` matches before loading the profile or running checks.
-   Refuse a dirty or wrong-origin checkout; do not overwrite local work or re-resolve mid-session.
-   Use `--ref <full SHA>` only for a facilitator-approved replay, not as routine manual configuration.
+1. Ask the owner which application or area this is about and which repositories they expect to be involved. Locate the application's **context repository** (glossary, component map, scope, standards, authoritative profile) through the installation metadata or GitHub. Read its `specs_repo`, locate that dedicated checkout and run the session there. If either repository cannot be found or accessed, ask; do not guess.
+   Resolve and fetch only the approved context inputs into a fresh session directory:
+   `i2s context fetch --repository <owner/repo> --out .tools/i2s-context`.
+   This records an immutable context SHA and fetches the profile, context files and standards without cloning the repository. Use this same snapshot for the entire session; use `--ref <full SHA>` only for an approved replay.
+   For discovery, use the authorized GitHub MCP tools to inspect only the relevant application files and contracts. Do not clone whole application repositories. The gate independently fetches touched component paths at pinned default-branch SHAs with `--github-apps`.
    When a Copilot Space is supplied, retrieve it through the available GitHub MCP Spaces tools
    and cite its sources. If those tools or access are missing, report that explicitly.
    Space content is supplementary, not a replacement for the recorded context snapshot or gate.
-2. Run `i2s doctor --scope full --root . --context <context repo>
-   --profile <context repo>/i2s.profile.yaml --live-judge`. Stop and report if a check fails.
-   Authentication is separate from being signed in to VS Code; ask the facilitator to sign in
-   with the approved client/demo account. Never substitute repository credentials or change approvals.
+2. Run `i2s doctor --scope full --root . --context .tools/i2s-context
+   --profile .tools/i2s-context/i2s.profile.yaml --live-judge`. Stop and report if a check fails.
+   The active Copilot session must have the approved judge CLI/provider and read access to the configured repositories. Never substitute repository credentials or change approvals.
 3. In the specs checkout, create a session folder: `i2s new <slug> --specs specs --intent "<owner's verbatim intent>"`.
    This records the intent timestamp for metrics. Preserve the owner's exact words in `interview.md`.
-4. Run the `i2s-interview` skill until every decision is settled or deferred. It is one conversation, not a form: the context repository's glossary, component map, scope and standards are your baseline and you read them without asking. Beyond that, two things need the owner's say-so, and you bring them up **only at the moment the interview needs them**:
+4. Run the `i2s-interview` skill until every decision is settled or deferred. It is one conversation, not a form: the context snapshot's glossary, component map, scope and standards are your baseline and you read them without asking. Beyond that, two things need the owner's say-so, and you bring them up **only at the moment the interview needs them**:
    - **Discovery**: reading the code and contracts of other components and repositories to map what depends on this change, upstream and downstream.
    - **Research**: looking up external rules (laws, regulations, vendor documentation) on the internet.
    If the owner has already asked for either ("check what else uses this", "look up the regulations"), or has already given you the facts (a document, a list of dependent systems, the rule itself), do not ask. Record their request or document and proceed. If neither, and the interview has reached a question you cannot answer from what you have, ask once, plainly: "I don't have this yet. Shall I look it up, or can you tell me or point me to it?" Record the answer. Never ask this up front, in a batch, or about something the interview has not reached.
-5. Run the `i2s-discovery` skill for exactly what the owner requested or accepted, when that point arrives.
+5. Run the `i2s-discovery` skill for exactly what the owner requested or accepted, when that point arrives. Read only the mapped application paths needed to answer the question; do not clone application repositories.
 6. Run the `i2s-context` skill: diagram and glossary check.
 7. Run the `i2s-clarity-review` skill. If the gate fails, go back to step 4 with the named gaps.
 8. When the gate passes, run the `i2s-spec-writing` skill, then finalize with `i2s spec publish`. It keeps the full package only in the configured specs repository; component ownership stays in application repositories.
