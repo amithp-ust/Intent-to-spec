@@ -1,0 +1,14 @@
+flowchart LR
+  Customer([Customer]) -->|opens claim| PORTAL[CM-PORTAL Shield customer portal]
+  PORTAL -->|get_claim: status, amounts, explanation| CLAIMS[CM-CLAIMS Shield claims service]
+  PORTAL -->|get_policy| POLICY[CM-POLICY Shield policy service]
+  PORTAL -->|premium_schedule| BILLING[CM-BILLING Shield billing service]
+  CLAIMS -->|get_policy: coverage, deductible| POLICY
+  CLAIMS -->|score, never shown to customer| FRAUD[CM-FRAUD Shield fraud scoring]
+  CLAIMS -->|create_payout| BILLING
+  FRAUD --> POLICY
+  BILLING --> POLICY
+  POLICY --> UW[CM-UW-RULES Shield underwriting rules]
+  PORTAL -.-> CACHE[(Portal claim_status cache; not in component map)]
+  classDef changed fill:#ffd,stroke:#333;
+  class PORTAL,CLAIMS changed;
