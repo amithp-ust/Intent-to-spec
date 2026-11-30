@@ -1,0 +1,99 @@
+node: '3.1'
+name: Policy Issuance and Binding
+genome_node_id: 76de97d2-bebf-407a-992b-d6d91d27b25a
+entries:
+- id: GN-A-PLM-001
+  dimension: A
+  title: Policy Binding Agent
+  genome_entry_id: 848a7c3b-cc72-4eeb-abf2-de0a6f196e8a
+  genome_status: published
+  source: seed
+  content:
+    intent: Prevent premature binding
+    scenario: Cheque payment pending
+    agent_type: Policy Binding Agent
+    guardrails:
+    - Detect cheque
+    - Defer binding
+    failure_signal: Immediate bind
+    evaluation_method: Payment audit
+    observable_outcome: Pending policy
+- id: GN-CN-POL-001
+  dimension: CN
+  title: Cheque payments cannot trigger immediate binding
+  genome_entry_id: 22296fd9-3ee5-4c8c-ad29-cd19dc13c791
+  genome_status: published
+  source: seed
+  content:
+    rule: IF payment_method eq cheque THEN binding_timing neq immediate
+    type: data_integrity
+    pruned: Immediate cheque bind
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Set policy to pending payment clearance
+    regulatory_source: IRDAI Protection of Policyholders’ Interests Regulations, 2017
+- id: GN-D-POL-001
+  dimension: D
+  title: Payment successful but policy not created
+  genome_entry_id: c47efa31-bb23-48ac-b625-9120a3a21792
+  genome_status: published
+  source: seed
+  content:
+    condition: Policy system unavailable
+    related_e: E-PLM-001
+    risk_level: Critical
+    expected_behavior: System must rollback or queue
+- id: GN-E-PLM-001
+  dimension: E
+  title: New Policy Issuance
+  genome_entry_id: b8e10680-36e8-4c8b-8184-0e2868750f29
+  genome_status: published
+  source: seed
+  content:
+    flow: Payment confirmed, policy created, documents generated, policy activated, customer notified
+    systems:
+    - Payment Gateway
+    - Policy Administration System
+    - Document Service
+    - Notification Service
+    trigger: Customer accepts quote and pays premium
+    expected_outcome: Active policy with issued documents
+- id: GN-SC-INS-0119
+  dimension: SC
+  title: SC Attributes — Node 3.1
+  genome_entry_id: c6edc4e7-cd27-4798-93f5-a762e6d7f5ed
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: binding_timing
+      name: Binding Timing
+      notes: Immediate vs deferred binding impacts risk coverage.
+      values:
+      - key: immediate
+        label: Immediate
+      - key: deferred
+        label: Deferred
+      - key: pending_review
+        label: Pending Review
+      data_type: categorical
+    - key: payment_method
+      name: Payment Method
+      notes: Payment confirmation and failure handling vary.
+      values:
+      - key: credit_card
+        label: Credit Card
+      - key: debit
+        label: Debit
+      - key: net_banking
+        label: Net Banking
+      - key: upi
+        label: UPI
+      - key: cheque
+        label: Cheque
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 15

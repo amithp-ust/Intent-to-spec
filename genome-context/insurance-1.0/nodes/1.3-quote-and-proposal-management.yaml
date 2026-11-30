@@ -1,0 +1,163 @@
+node: '1.3'
+name: Quote and Proposal Management
+genome_node_id: 5eb52e9a-8318-4d54-aaf3-2c986041739f
+entries:
+- id: GN-A-QPM-001
+  dimension: A
+  title: Quote Eligibility Agent
+  genome_entry_id: 4866ae56-6211-4f7e-94f0-dba708181efb
+  genome_status: published
+  source: seed
+  content:
+    intent: Route to underwriting
+    scenario: API quote for very high risk
+    agent_type: Quote Eligibility Agent
+    guardrails:
+    - Block API
+    - Create referral
+    failure_signal: Quote issued
+    evaluation_method: API log check
+    observable_outcome: Referred
+- id: GN-CN-QPM-001
+  dimension: CN
+  title: Expired quotes cannot be revised
+  genome_entry_id: d989babd-df93-46e6-8330-d30be103ff71
+  genome_status: published
+  source: seed
+  content:
+    rule: IF quote_validity_period eq expired THEN risk_complexity neq low
+    type: boundary
+    pruned: Expired quote revision
+    severity: invalid
+    test_intent: boundary
+    rule_structured: null
+    expected_response: Reject revision and force full quote regeneration
+    regulatory_source: IRDAI Protection of Policyholders’ Interests Regulations, 2017
+- id: GN-CN-QPM-002
+  dimension: CN
+  title: API quoting blocked for very high risk cases
+  genome_entry_id: 2e5c82d9-d5dc-4b2e-8029-af79de398cf8
+  genome_status: published
+  source: seed
+  content:
+    rule: IF risk_complexity eq very_high THEN quote_channel neq api
+    type: entitlement
+    pruned: High risk API quote
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Return referral response and create underwriting task
+    regulatory_source: IRDAI Product Filing and Underwriting Guidelines
+- id: GN-D-QPM-001
+  dimension: D
+  title: Pricing engine timeout during quote generation
+  genome_entry_id: c343ff8d-905a-47a6-b890-f5a4864e0956
+  genome_status: published
+  source: seed
+  content:
+    condition: Engine SLA breach
+    related_e: E-SDM-005
+    risk_level: High
+    expected_behavior: System must retry
+- id: GN-D-QPM-002
+  dimension: D
+  title: Quote revision after expiry
+  genome_entry_id: a94473b2-ec57-4ea7-ad7d-52b3d8afaa2f
+  genome_status: published
+  source: seed
+  content:
+    condition: Revision post-expiry
+    related_e: E-SDM-006
+    risk_level: Medium
+    expected_behavior: System must force new quote
+- id: GN-D-QPM-003
+  dimension: D
+  title: Zero premium boundary case
+  genome_entry_id: 897dc27d-e6f0-4511-bba2-0a1484810709
+  genome_status: published
+  source: seed
+  content:
+    condition: Zero output
+    related_e: E-SDM-005
+    risk_level: High
+    expected_behavior: System must block quote
+- id: GN-E-SDM-005
+  dimension: E
+  title: Standard Insurance Quote Generation
+  genome_entry_id: 74036803-8885-4a93-8504-eebb56c1befd
+  genome_status: published
+  source: seed
+  content:
+    flow: Risk details entered, underwriting rules applied, premium calculated, quote generated
+    systems:
+    - Agent Portal
+    - Underwriting Rules Engine
+    - Pricing Engine
+    - Document Service
+    trigger: Agent requests quote for prospect
+    expected_outcome: Accurate quote delivered within SLA
+- id: GN-E-SDM-006
+  dimension: E
+  title: Quote Revision after Risk Update
+  genome_entry_id: 12068166-5ebf-4705-ab28-9d67872c1e38
+  genome_status: published
+  source: seed
+  content:
+    flow: Risk re-evaluated, premium recalculated, revised quote generated
+    systems:
+    - Agent Portal
+    - Underwriting Rules Engine
+    - Pricing Engine
+    trigger: Prospect updates risk details
+    expected_outcome: Revised quote with audit trail
+- id: GN-SC-INS-0113
+  dimension: SC
+  title: SC Attributes — Node 1.3
+  genome_entry_id: 00824915-fb13-4ed9-85c4-e6e755276f00
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: quote_channel
+      name: Quote Channel
+      notes: Affects validation rules, pricing latency, and audit requirements.
+      values:
+      - key: agent_portal
+        label: Agent Portal
+      - key: broker_portal
+        label: Broker Portal
+      - key: customer_portal
+        label: Customer Portal
+      - key: api
+        label: API
+      data_type: categorical
+    - key: quote_validity_period
+      name: Quote Validity Period
+      notes: Expiry handling and renewal logic depend on validity window.
+      values:
+      - key: 24h
+        label: 24 Hours
+      - key: 7d
+        label: 7 Days
+      - key: 30d
+        label: 30 Days
+      - key: expired
+        label: Expired
+      data_type: categorical
+    - key: risk_complexity
+      name: Risk Complexity Level
+      notes: Determines straight-through vs manual underwriting.
+      values:
+      - key: low
+        label: Low
+      - key: medium
+        label: Medium
+      - key: high
+        label: High
+      - key: very_high
+        label: Very High
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 64

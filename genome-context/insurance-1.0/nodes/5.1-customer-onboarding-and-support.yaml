@@ -1,0 +1,52 @@
+node: '5.1'
+name: Customer Onboarding and Support
+genome_node_id: d81b5898-a71f-44a6-a298-42300781cba3
+entries:
+- id: GN-D-CSM-001
+  dimension: D
+  title: Customer support case without policy linkage
+  genome_entry_id: 2991ab9d-ac83-41d3-b7b3-fa6333f4edae
+  genome_status: published
+  source: seed
+  content:
+    condition: Policy lookup fails
+    related_e: E-CRM-001
+    risk_level: Medium
+    expected_behavior: System must require linkage before closure
+- id: GN-E-CRM-001
+  dimension: E
+  title: Customer Onboarding Support Case
+  genome_entry_id: 4a533f3b-b84f-46f7-92e0-e145209f8257
+  genome_status: published
+  source: seed
+  content:
+    flow: Case logged, customer profile verified, issue resolved or routed, case closed with feedback
+    systems:
+    - CRM
+    - Customer Service Platform
+    - Knowledge Base
+    trigger: New customer requests assistance
+    expected_outcome: Customer onboarded successfully
+- id: GN-SC-INS-0127
+  dimension: SC
+  title: SC Attributes — Node 5.1
+  genome_entry_id: da720ae1-2c70-4d99-9bd5-3989dbad827f
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: customer_type
+      name: Customer Type
+      notes: Onboarding steps differ by customer type.
+      values:
+      - key: new
+        label: New
+      - key: existing
+        label: Existing
+      - key: returning
+        label: Returning
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 3

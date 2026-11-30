@@ -1,0 +1,56 @@
+node: '5.2'
+name: Inquiries and Complaint Handling
+genome_node_id: 8109ac68-e7d3-4548-aed5-5b2c8eda9e02
+entries:
+- id: GN-D-CSM-002
+  dimension: D
+  title: Complaint SLA breach due to notification failure
+  genome_entry_id: d1df229c-0aa9-44a4-af9d-ab0c3527440b
+  genome_status: published
+  source: seed
+  content:
+    condition: Notification service unavailable
+    related_e: E-CRM-002
+    risk_level: High
+    expected_behavior: System must queue notification
+- id: GN-E-CRM-002
+  dimension: E
+  title: Complaint Resolution Process
+  genome_entry_id: aeb23c6a-2a66-4034-aaef-b9b308b94db4
+  genome_status: published
+  source: seed
+  content:
+    flow: Complaint registered, investigation conducted, resolution proposed, customer informed, closure recorded
+    systems:
+    - CRM
+    - Case Management System
+    - Notification Service
+    trigger: Customer submits complaint
+    expected_outcome: Complaint resolved within SLA
+- id: GN-SC-INS-0128
+  dimension: SC
+  title: SC Attributes — Node 5.2
+  genome_entry_id: 1b89d72a-20fe-411c-a055-7f31e8d1914e
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: complaint_category
+      name: Complaint Category
+      notes: SLA and escalation vary.
+      values:
+      - key: service
+        label: Service
+      - key: claims
+        label: Claims
+      - key: billing
+        label: Billing
+      - key: sales
+        label: Sales
+      - key: compliance
+        label: Compliance
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 5

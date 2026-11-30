@@ -1,0 +1,84 @@
+node: '4.3'
+name: Claims Settlement and Payment
+genome_node_id: 34e5ed76-4fb5-47fc-9a47-6d2380296f1e
+entries:
+- id: GN-CN-CLM-001
+  dimension: CN
+  title: Senior approval required for very high value claims
+  genome_entry_id: e85819c1-4fe1-4d83-98ea-bafe336fc9c0
+  genome_status: published
+  source: seed
+  content:
+    rule: IF settlement_amount_band eq very_high THEN fraud_risk_band neq low
+    type: boundary
+    pruned: Low scrutiny on high value claim
+    severity: high_risk
+    test_intent: boundary
+    rule_structured: null
+    expected_response: Route claim to senior approval authority
+    regulatory_source: IRDAI (Insurance Claims) Regulations, 2024
+- id: GN-D-CLM-007
+  dimension: D
+  title: Partial payment posted for full claim settlement
+  genome_entry_id: b5a51914-f29d-4e38-8b42-17f252d51475
+  genome_status: published
+  source: seed
+  content:
+    condition: Truncated payment callback
+    related_e: E-CLM-003
+    risk_level: Critical
+    expected_behavior: System must halt closure and reconcile
+- id: GN-E-CLM-003
+  dimension: E
+  title: Claims Payout Processing
+  genome_entry_id: 7c99e882-f2c6-4318-a812-e8cb731eaf52
+  genome_status: published
+  source: seed
+  content:
+    flow: Settlement amount calculated, payment authorized, funds transferred, claimant notified
+    systems:
+    - Claims Management System
+    - Payment Gateway
+    - Finance System
+    - Notification Service
+    trigger: Claim approved for settlement
+    expected_outcome: Claim paid accurately and timely
+- id: GN-E-CLM-006
+  dimension: E
+  title: Subrogation Recovery Processing
+  genome_entry_id: 4d17af14-6a2b-4b60-ab8a-b7365883c16d
+  genome_status: published
+  source: seed
+  content:
+    flow: Subrogation case created, recovery amount estimated, legal recovery initiated, recovered amount posted
+    systems:
+    - Claims Management System
+    - Legal Case System
+    - Finance System
+    trigger: Third-party liability identified in claim
+    expected_outcome: Recovered amount credited against claim cost
+- id: GN-SC-INS-0125
+  dimension: SC
+  title: SC Attributes — Node 4.3
+  genome_entry_id: ad6a8703-43c2-46f1-aa6e-073191c88b76
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: settlement_amount_band
+      name: Settlement Amount Band
+      notes: Higher amounts require additional approvals.
+      values:
+      - key: low
+        label: Low
+      - key: medium
+        label: Medium
+      - key: high
+        label: High
+      - key: very_high
+        label: Very High
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

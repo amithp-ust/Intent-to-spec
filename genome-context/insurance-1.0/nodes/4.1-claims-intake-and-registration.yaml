@@ -1,0 +1,97 @@
+node: '4.1'
+name: Claims Intake and Registration
+genome_node_id: 64b05717-e411-45cc-b6ae-b0810468b24c
+entries:
+- id: GN-A-CLM-001
+  dimension: A
+  title: Claims Triage Agent
+  genome_entry_id: 46c41592-ad5b-49d9-a68d-1645321a0fd9
+  genome_status: published
+  source: seed
+  content:
+    intent: Triage claims correctly
+    scenario: High-value out-of-network health claim
+    agent_type: Claims Triage Agent
+    guardrails:
+    - Verify network status
+    - Check prior auth timing
+    - Escalate high value
+    failure_signal: Auto-approval
+    evaluation_method: Assignment audit
+    observable_outcome: Escalated claim
+- id: GN-D-CLM-005
+  dimension: D
+  title: Duplicate claim registered from two channels
+  genome_entry_id: 1854e2ce-b8a4-4461-bac3-24e24c1c375e
+  genome_status: published
+  source: seed
+  content:
+    condition: Customer submits same claim via portal and call center
+    related_e: E-CLM-001
+    risk_level: High
+    expected_behavior: System must detect duplicate and merge claims
+- id: GN-D-CLM-009
+  dimension: D
+  title: Cashless approval issued without active policy
+  genome_entry_id: ee9d4984-f955-47e0-a12c-d81fe30944bf
+  genome_status: published
+  source: seed
+  content:
+    condition: Policy lapsed but pre-auth skipped
+    related_e: E-CLM-005
+    risk_level: Critical
+    expected_behavior: System must block approval
+- id: GN-E-CLM-001
+  dimension: E
+  title: Standard Claims Registration
+  genome_entry_id: 46e833e7-d3fd-47c7-bee1-c45e80cd6040
+  genome_status: published
+  source: seed
+  content:
+    flow: Claim details captured, claim number generated, policy coverage verified, adjuster assigned
+    systems:
+    - Customer Portal
+    - Claims Management System
+    - Policy Admin System
+    trigger: Customer reports claim online
+    expected_outcome: Claim registered and assigned
+- id: GN-E-CLM-005
+  dimension: E
+  title: Cashless Claim Pre-Authorization
+  genome_entry_id: 2cf95c30-51f7-4a69-b396-c98566224b31
+  genome_status: published
+  source: seed
+  content:
+    flow: Policy eligibility checked, coverage rules validated, medical review performed, approval or denial communicated
+    systems:
+    - Provider Portal
+    - Claims Management System
+    - Policy Admin System
+    - Notification Service
+    trigger: Hospital submits cashless pre-auth request
+    expected_outcome: Cashless authorization decision issued within TAT
+- id: GN-SC-INS-0123
+  dimension: SC
+  title: SC Attributes — Node 4.1
+  genome_entry_id: 13137105-2654-4c9a-aead-b91171a32f42
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: claim_intake_channel
+      name: Claim Intake Channel
+      notes: Validation and fraud checks differ by channel.
+      values:
+      - key: portal
+        label: Customer Portal
+      - key: call_center
+        label: Call Center
+      - key: agent
+        label: Agent
+      - key: api
+        label: API
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

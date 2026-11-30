@@ -1,0 +1,69 @@
+node: '2.1'
+name: Insurance Product Design
+genome_node_id: fd387ecb-5867-4e35-beba-8f2ece7692e5
+entries:
+- id: GN-D-PDM-001
+  dimension: D
+  title: Product approved without compliance signoff
+  genome_entry_id: b761c91b-df14-4411-b1ce-ffca52c1051a
+  genome_status: published
+  source: seed
+  content:
+    condition: Workflow misconfiguration
+    related_e: E-PUM-001
+    risk_level: Critical
+    expected_behavior: System must enforce gate
+- id: GN-E-PUM-001
+  dimension: E
+  title: New Insurance Product Design Approval
+  genome_entry_id: b05325ed-f815-4f6f-95ef-43e81ce5d53e
+  genome_status: published
+  source: seed
+  content:
+    flow: Product specifications documented, actuarial review conducted, compliance checks performed, management approval obtained, product registered
+    systems:
+    - Product Management System
+    - Actuarial System
+    - Compliance System
+    trigger: Product team proposes new policy
+    expected_outcome: Approved product ready for launch
+- id: GN-SC-INS-0115
+  dimension: SC
+  title: SC Attributes — Node 2.1
+  genome_entry_id: 5f4959a6-947f-425b-9c45-4ff74d8bde59
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: product_line
+      name: Product Line
+      notes: Different approval, pricing, and regulatory rules per line.
+      values:
+      - key: life
+        label: Life
+      - key: health
+        label: Health
+      - key: motor
+        label: Motor
+      - key: property
+        label: Property
+      - key: liability
+        label: Liability
+      data_type: categorical
+    - key: regulatory_approval_status
+      name: Regulatory Approval Status
+      notes: Product cannot be sold without required approvals.
+      values:
+      - key: draft
+        label: Draft
+      - key: submitted
+        label: Submitted
+      - key: approved
+        label: Approved
+      - key: rejected
+        label: Rejected
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 20

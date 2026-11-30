@@ -1,0 +1,79 @@
+node: '6.1'
+name: Premium Billing and Collections
+genome_node_id: 22f9bac5-3ca3-4a24-a4cd-26ab650a5372
+entries:
+- id: GN-D-FIN-004
+  dimension: D
+  title: Premium payment posted twice under load
+  genome_entry_id: e41accaf-f725-4552-9247-df3a60782406
+  genome_status: published
+  source: seed
+  content:
+    condition: Duplicate transaction ID
+    related_e: E-FIN-001
+    risk_level: Critical
+    expected_behavior: System must detect duplicate
+- id: GN-D-FIN-007
+  dimension: D
+  title: Multiple retry charges posted
+  genome_entry_id: 7360e895-b50f-4b8c-b720-27b377132220
+  genome_status: published
+  source: seed
+  content:
+    condition: Retry overlaps manual payment
+    related_e: E-FIN-004
+    risk_level: Critical
+    expected_behavior: System must reconcile
+- id: GN-E-FIN-001
+  dimension: E
+  title: Premium Billing Cycle
+  genome_entry_id: e87f7811-6bb2-480a-a78c-737e5e123492
+  genome_status: published
+  source: seed
+  content:
+    flow: Invoices generated, sent to customers, payments received, receipts issued, ledger updated
+    systems:
+    - Billing System
+    - Payment Gateway
+    - Finance System
+    trigger: Billing schedule date
+    expected_outcome: Premiums collected and recorded
+- id: GN-E-FIN-004
+  dimension: E
+  title: Failed Premium Collection Retry Cycle
+  genome_entry_id: 9b443d4f-9dc8-47ca-821d-85ddd89f6b44
+  genome_status: published
+  source: seed
+  content:
+    flow: Failure logged, retry schedule applied, customer notified, final disposition recorded
+    systems:
+    - Billing System
+    - Payment Gateway
+    - Notification Service
+    trigger: Initial premium debit fails
+    expected_outcome: Payment recovered or policy marked lapsed
+- id: GN-SC-INS-0130
+  dimension: SC
+  title: SC Attributes — Node 6.1
+  genome_entry_id: d2638e95-43d3-4f9d-85df-bac58fb22989
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: billing_frequency
+      name: Billing Frequency
+      notes: Impacts invoice generation and reconciliation.
+      values:
+      - key: monthly
+        label: Monthly
+      - key: quarterly
+        label: Quarterly
+      - key: annual
+        label: Annual
+      - key: one_time
+        label: One-Time
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

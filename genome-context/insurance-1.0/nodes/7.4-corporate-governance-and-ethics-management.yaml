@@ -1,0 +1,29 @@
+node: '7.4'
+name: Corporate Governance and Ethics Management
+genome_node_id: 6da9fa04-e6e0-44f1-8022-91eaa61a84dc
+entries:
+- id: GN-SC-INS-0137
+  dimension: SC
+  title: SC Attributes — Node 7.4
+  genome_entry_id: 8b7d6dd6-97ec-4434-898a-16c39e57c06c
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: ethics_case_status
+      name: Ethics Case Status
+      notes: Workflow differs by case state.
+      values:
+      - key: reported
+        label: Reported
+      - key: under_review
+        label: Under Review
+      - key: closed_substantiated
+        label: Closed Substantiated
+      - key: closed_unsubstantiated
+        label: Closed Unsubstantiated
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

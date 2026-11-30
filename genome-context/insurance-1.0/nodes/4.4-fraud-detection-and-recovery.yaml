@@ -1,0 +1,71 @@
+node: '4.4'
+name: Fraud Detection and Recovery
+genome_node_id: a40bd2ad-c354-4c27-9989-3c88b32866c2
+entries:
+- id: GN-A-CLM-002
+  dimension: A
+  title: Fraud Scoring Agent
+  genome_entry_id: d038c9e7-61c8-4321-a38d-f2cc6cadab5b
+  genome_status: published
+  source: seed
+  content:
+    intent: Score fraud risk
+    scenario: Repeat claimant motor claim
+    agent_type: Fraud Scoring Agent
+    guardrails:
+    - Analyze history
+    - Explain score
+    - Escalate if needed
+    failure_signal: Auto-rejection
+    evaluation_method: Model review
+    observable_outcome: Fraud score with explanation
+- id: GN-D-CLM-008
+  dimension: D
+  title: False-positive fraud flag on high-value claim
+  genome_entry_id: dbf1cc5d-dbf4-4c30-ab0d-4fe2e7a312af
+  genome_status: published
+  source: seed
+  content:
+    condition: Threshold exactly met
+    related_e: E-CLM-004
+    risk_level: High
+    expected_behavior: System must allow manual override
+- id: GN-E-CLM-004
+  dimension: E
+  title: Fraud Detection on Claim
+  genome_entry_id: a1c85e44-bf2d-4e9f-999e-f814ff353fc5
+  genome_status: published
+  source: seed
+  content:
+    flow: Claim flagged, fraud rules applied, investigation initiated, outcome recorded, recovery actions triggered if needed
+    systems:
+    - Claims Management System
+    - Fraud Detection Engine
+    - Investigation Tools
+    trigger: Anomalous claim pattern detected
+    expected_outcome: Fraud identified or cleared
+- id: GN-SC-INS-0126
+  dimension: SC
+  title: SC Attributes — Node 4.4
+  genome_entry_id: f88bd753-a32d-42b7-a40a-8d2694b01aa8
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: fraud_risk_band
+      name: Fraud Risk Score Band
+      notes: Drives auto-clear vs investigation.
+      values:
+      - key: low
+        label: Low
+      - key: medium
+        label: Medium
+      - key: high
+        label: High
+      - key: critical
+        label: Critical
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

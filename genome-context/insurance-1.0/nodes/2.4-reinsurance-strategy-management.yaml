@@ -1,0 +1,61 @@
+node: '2.4'
+name: Reinsurance Strategy Management
+genome_node_id: 59ea35aa-a0bd-4d95-acff-61ce290b4838
+entries:
+- id: GN-D-REI-001
+  dimension: D
+  title: Reinsurance allocation exceeds treaty limits
+  genome_entry_id: 57116450-8fa7-4915-a341-5a2749927b64
+  genome_status: published
+  source: seed
+  content:
+    condition: Boundary reached
+    related_e: E-PUM-004
+    risk_level: High
+    expected_behavior: System must alert reinsurance team
+- id: GN-E-PUM-004
+  dimension: E
+  title: Reinsurance Treaty Allocation
+  genome_entry_id: c7179345-1f33-466a-8657-5d93b30fe088
+  genome_status: published
+  source: seed
+  content:
+    flow: Excess risk identified, reinsurance allocation calculated, treaty records updated
+    systems:
+    - Policy Admin System
+    - Reinsurance Management System
+    - Finance System
+    trigger: Policy exceeds retention limit
+    expected_outcome: Risk transferred per treaty
+- id: GN-SC-INS-0118
+  dimension: SC
+  title: SC Attributes — Node 2.4
+  genome_entry_id: a7e683d8-730d-4cda-810f-1ad6d060800d
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: treaty_type
+      name: Reinsurance Treaty Type
+      notes: Allocation logic differs by treaty.
+      values:
+      - key: proportional
+        label: Proportional
+      - key: excess_of_loss
+        label: Excess of Loss
+      - key: facultative
+        label: Facultative
+      data_type: categorical
+    - key: retention_limit_exceeded
+      name: Retention Limit Exceeded
+      notes: Drives automatic reinsurance allocation.
+      values:
+      - key: 'yes'
+        label: 'Yes'
+      - key: 'no'
+        label: 'No'
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 6

@@ -63,3 +63,16 @@ The judge model is `claude-sonnet-5.5`, matching the operator's synthetic-demo a
 The interview and judge may share that model, but never their session history.
 The operator permits copying synthetic demo requirements into public Shield handoff issues.
 That permission does not cover private UST source, credentials or real client data.
+
+## Genome domain context (experimental)
+
+`genome-context/insurance-1.0/` is a pinned, read-only snapshot of the Genome "Insurance" domain. See its
+`manifest.yaml` for the source calls, version, fetch time and review state, and `genome-context/README.md` for the rules.
+It is proposed domain knowledge: no human reviewer is recorded in Genome.
+
+- After the owner's core decisions are settled, load `genome-context/insurance-1.0/index.yaml`, open the node files that match
+  the intent, and use their flows, variants, constraints and scenario attributes to find edge cases not yet covered.
+- Ask the owner about each one in the normal rounds and cite the `GN-` id in the question. The owner decides; a Genome item never
+  becomes a settled decision by itself.
+- A Genome `regulatory_source` is a lead to check, not a verified regulation. The context repository's register stays authoritative.
+- List Genome items you reviewed and did not use under `## Genome items considered` in `interview.md`.

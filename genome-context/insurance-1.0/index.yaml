@@ -1,0 +1,879 @@
+domain: Insurance
+version: '1.0'
+items:
+- id: GN-A-SDM-001
+  dimension: A
+  title: Marketing Segmentation Agent
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: &id001
+  - market
+  - segmentation
+  - targeting
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-CN-MST-001
+  dimension: CN
+  title: HNWI targeting restricted to non-digital channels
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-CN-MST-002
+  dimension: CN
+  title: Cross-border marketing limited to intermediary channels
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-D-SDM-001
+  dimension: D
+  title: Duplicate lead creation due to concurrent campaign sync
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-D-SDM-002
+  dimension: D
+  title: Lead segmentation boundary threshold mismatch
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-D-SDM-003
+  dimension: D
+  title: Malformed character encoding in web lead data
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-E-SDM-001
+  dimension: E
+  title: Target Segment Campaign Initialization
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-E-SDM-002
+  dimension: E
+  title: Digital Channel Lead Capture
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-SC-INS-0111
+  dimension: SC
+  title: SC Attributes — Node 1.1
+  node: '1.1'
+  node_name: Market Segmentation and Targeting
+  tags: *id001
+  path: nodes/1.1-market-segmentation-and-targeting.yaml
+- id: GN-A-SDM-002
+  dimension: A
+  title: Agent Onboarding Validation Agent
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: &id002
+  - agent
+  - broker
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-CN-ABM-001
+  dimension: CN
+  title: Inactive agents prohibited from selling policies
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-CN-ABM-002
+  dimension: CN
+  title: Expired license mandates agent suspension
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-D-ABM-001
+  dimension: D
+  title: Agent activated without commission setup
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-D-ABM-002
+  dimension: D
+  title: Concurrent broker scorecard recalculation
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-D-ABM-003
+  dimension: D
+  title: Missing licensing document during onboarding
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-E-SDM-003
+  dimension: E
+  title: Broker Performance Review Cycle
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-E-SDM-004
+  dimension: E
+  title: New Agent Onboarding
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-SC-INS-0112
+  dimension: SC
+  title: SC Attributes — Node 1.2
+  node: '1.2'
+  node_name: Agent and Broker Management
+  tags: *id002
+  path: nodes/1.2-agent-and-broker-management.yaml
+- id: GN-A-QPM-001
+  dimension: A
+  title: Quote Eligibility Agent
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: &id003
+  - proposal
+  - quote
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-CN-QPM-001
+  dimension: CN
+  title: Expired quotes cannot be revised
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-CN-QPM-002
+  dimension: CN
+  title: API quoting blocked for very high risk cases
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-D-QPM-001
+  dimension: D
+  title: Pricing engine timeout during quote generation
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-D-QPM-002
+  dimension: D
+  title: Quote revision after expiry
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-D-QPM-003
+  dimension: D
+  title: Zero premium boundary case
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-E-SDM-005
+  dimension: E
+  title: Standard Insurance Quote Generation
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-E-SDM-006
+  dimension: E
+  title: Quote Revision after Risk Update
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-SC-INS-0113
+  dimension: SC
+  title: SC Attributes — Node 1.3
+  node: '1.3'
+  node_name: Quote and Proposal Management
+  tags: *id003
+  path: nodes/1.3-quote-and-proposal-management.yaml
+- id: GN-A-SPI-001
+  dimension: A
+  title: Incentive Calculation Agent
+  node: '1.4'
+  node_name: Sales Performance and Incentives
+  tags: &id004
+  - incentives
+  - performance
+  - sales
+  path: nodes/1.4-sales-performance-and-incentives.yaml
+- id: GN-D-SPI-001
+  dimension: D
+  title: Incentive overpayment due to retroactive sales reversal
+  node: '1.4'
+  node_name: Sales Performance and Incentives
+  tags: *id004
+  path: nodes/1.4-sales-performance-and-incentives.yaml
+- id: GN-E-SDM-007
+  dimension: E
+  title: Sales Incentive Calculation
+  node: '1.4'
+  node_name: Sales Performance and Incentives
+  tags: *id004
+  path: nodes/1.4-sales-performance-and-incentives.yaml
+- id: GN-SC-INS-0114
+  dimension: SC
+  title: SC Attributes — Node 1.4
+  node: '1.4'
+  node_name: Sales Performance and Incentives
+  tags: *id004
+  path: nodes/1.4-sales-performance-and-incentives.yaml
+- id: GN-D-PDM-001
+  dimension: D
+  title: Product approved without compliance signoff
+  node: '2.1'
+  node_name: Insurance Product Design
+  tags: &id005
+  - design
+  - insurance
+  - product
+  path: nodes/2.1-insurance-product-design.yaml
+- id: GN-E-PUM-001
+  dimension: E
+  title: New Insurance Product Design Approval
+  node: '2.1'
+  node_name: Insurance Product Design
+  tags: *id005
+  path: nodes/2.1-insurance-product-design.yaml
+- id: GN-SC-INS-0115
+  dimension: SC
+  title: SC Attributes — Node 2.1
+  node: '2.1'
+  node_name: Insurance Product Design
+  tags: *id005
+  path: nodes/2.1-insurance-product-design.yaml
+- id: GN-D-PRC-001
+  dimension: D
+  title: Stale loss data used in pricing update
+  node: '2.2'
+  node_name: Pricing and Rating Strategy
+  tags: &id006
+  - pricing
+  - rating
+  - strategy
+  path: nodes/2.2-pricing-and-rating-strategy.yaml
+- id: GN-E-PUM-002
+  dimension: E
+  title: Underwriting Pricing Table Update
+  node: '2.2'
+  node_name: Pricing and Rating Strategy
+  tags: *id006
+  path: nodes/2.2-pricing-and-rating-strategy.yaml
+- id: GN-SC-INS-0116
+  dimension: SC
+  title: SC Attributes — Node 2.2
+  node: '2.2'
+  node_name: Pricing and Rating Strategy
+  tags: *id006
+  path: nodes/2.2-pricing-and-rating-strategy.yaml
+- id: GN-A-UND-001
+  dimension: A
+  title: Underwriting Recommendation Agent
+  node: '2.3'
+  node_name: Risk Assessment and Underwriting
+  tags: &id007
+  - assessment
+  - risk
+  - underwriting
+  path: nodes/2.3-risk-assessment-and-underwriting.yaml
+- id: GN-CN-UND-001
+  dimension: CN
+  title: Inspection mandatory before underwriting acceptance
+  node: '2.3'
+  node_name: Risk Assessment and Underwriting
+  tags: *id007
+  path: nodes/2.3-risk-assessment-and-underwriting.yaml
+- id: GN-D-UND-001
+  dimension: D
+  title: Underwriting decision after policy issuance
+  node: '2.3'
+  node_name: Risk Assessment and Underwriting
+  tags: *id007
+  path: nodes/2.3-risk-assessment-and-underwriting.yaml
+- id: GN-E-PUM-003
+  dimension: E
+  title: Manual Underwriting Referral
+  node: '2.3'
+  node_name: Risk Assessment and Underwriting
+  tags: *id007
+  path: nodes/2.3-risk-assessment-and-underwriting.yaml
+- id: GN-SC-INS-0117
+  dimension: SC
+  title: SC Attributes — Node 2.3
+  node: '2.3'
+  node_name: Risk Assessment and Underwriting
+  tags: *id007
+  path: nodes/2.3-risk-assessment-and-underwriting.yaml
+- id: GN-D-REI-001
+  dimension: D
+  title: Reinsurance allocation exceeds treaty limits
+  node: '2.4'
+  node_name: Reinsurance Strategy Management
+  tags: &id008
+  - reinsurance
+  - strategy
+  path: nodes/2.4-reinsurance-strategy-management.yaml
+- id: GN-E-PUM-004
+  dimension: E
+  title: Reinsurance Treaty Allocation
+  node: '2.4'
+  node_name: Reinsurance Strategy Management
+  tags: *id008
+  path: nodes/2.4-reinsurance-strategy-management.yaml
+- id: GN-SC-INS-0118
+  dimension: SC
+  title: SC Attributes — Node 2.4
+  node: '2.4'
+  node_name: Reinsurance Strategy Management
+  tags: *id008
+  path: nodes/2.4-reinsurance-strategy-management.yaml
+- id: GN-A-PLM-001
+  dimension: A
+  title: Policy Binding Agent
+  node: '3.1'
+  node_name: Policy Issuance and Binding
+  tags: &id009
+  - binding
+  - issuance
+  - policy
+  path: nodes/3.1-policy-issuance-and-binding.yaml
+- id: GN-CN-POL-001
+  dimension: CN
+  title: Cheque payments cannot trigger immediate binding
+  node: '3.1'
+  node_name: Policy Issuance and Binding
+  tags: *id009
+  path: nodes/3.1-policy-issuance-and-binding.yaml
+- id: GN-D-POL-001
+  dimension: D
+  title: Payment successful but policy not created
+  node: '3.1'
+  node_name: Policy Issuance and Binding
+  tags: *id009
+  path: nodes/3.1-policy-issuance-and-binding.yaml
+- id: GN-E-PLM-001
+  dimension: E
+  title: New Policy Issuance
+  node: '3.1'
+  node_name: Policy Issuance and Binding
+  tags: *id009
+  path: nodes/3.1-policy-issuance-and-binding.yaml
+- id: GN-SC-INS-0119
+  dimension: SC
+  title: SC Attributes — Node 3.1
+  node: '3.1'
+  node_name: Policy Issuance and Binding
+  tags: *id009
+  path: nodes/3.1-policy-issuance-and-binding.yaml
+- id: GN-E-PLM-002
+  dimension: E
+  title: Policy Endorsement Processing
+  node: '3.2'
+  node_name: Policy Endorsements and Changes
+  tags: &id010
+  - changes
+  - endorsements
+  - policy
+  path: nodes/3.2-policy-endorsements-and-changes.yaml
+- id: GN-SC-INS-0120
+  dimension: SC
+  title: SC Attributes — Node 3.2
+  node: '3.2'
+  node_name: Policy Endorsements and Changes
+  tags: *id010
+  path: nodes/3.2-policy-endorsements-and-changes.yaml
+- id: GN-CN-REN-001
+  dimension: CN
+  title: Manual renewals suppress automated renewal messaging
+  node: '3.3'
+  node_name: Renewals and Cancellations
+  tags: &id011
+  - cancellations
+  - renewals
+  path: nodes/3.3-renewals-and-cancellations.yaml
+- id: GN-D-PLM-002
+  dimension: D
+  title: Refund calculated using incorrect proration table
+  node: '3.3'
+  node_name: Renewals and Cancellations
+  tags: *id011
+  path: nodes/3.3-renewals-and-cancellations.yaml
+- id: GN-D-REN-001
+  dimension: D
+  title: Auto-renewal triggered during open claim
+  node: '3.3'
+  node_name: Renewals and Cancellations
+  tags: *id011
+  path: nodes/3.3-renewals-and-cancellations.yaml
+- id: GN-E-PLM-003
+  dimension: E
+  title: Automated Policy Renewal
+  node: '3.3'
+  node_name: Renewals and Cancellations
+  tags: *id011
+  path: nodes/3.3-renewals-and-cancellations.yaml
+- id: GN-E-PLM-004
+  dimension: E
+  title: Mid-term Premium Refund on Cancellation
+  node: '3.3'
+  node_name: Renewals and Cancellations
+  tags: *id011
+  path: nodes/3.3-renewals-and-cancellations.yaml
+- id: GN-SC-INS-0121
+  dimension: SC
+  title: SC Attributes — Node 3.3
+  node: '3.3'
+  node_name: Renewals and Cancellations
+  tags: *id011
+  path: nodes/3.3-renewals-and-cancellations.yaml
+- id: GN-SC-INS-0122
+  dimension: SC
+  title: SC Attributes — Node 3.4
+  node: '3.4'
+  node_name: Policy Documentation and Communication
+  tags:
+  - communication
+  - documentation
+  - policy
+  path: nodes/3.4-policy-documentation-and-communication.yaml
+- id: GN-A-CLM-001
+  dimension: A
+  title: Claims Triage Agent
+  node: '4.1'
+  node_name: Claims Intake and Registration
+  tags: &id012
+  - claims
+  - intake
+  - registration
+  path: nodes/4.1-claims-intake-and-registration.yaml
+- id: GN-D-CLM-005
+  dimension: D
+  title: Duplicate claim registered from two channels
+  node: '4.1'
+  node_name: Claims Intake and Registration
+  tags: *id012
+  path: nodes/4.1-claims-intake-and-registration.yaml
+- id: GN-D-CLM-009
+  dimension: D
+  title: Cashless approval issued without active policy
+  node: '4.1'
+  node_name: Claims Intake and Registration
+  tags: *id012
+  path: nodes/4.1-claims-intake-and-registration.yaml
+- id: GN-E-CLM-001
+  dimension: E
+  title: Standard Claims Registration
+  node: '4.1'
+  node_name: Claims Intake and Registration
+  tags: *id012
+  path: nodes/4.1-claims-intake-and-registration.yaml
+- id: GN-E-CLM-005
+  dimension: E
+  title: Cashless Claim Pre-Authorization
+  node: '4.1'
+  node_name: Claims Intake and Registration
+  tags: *id012
+  path: nodes/4.1-claims-intake-and-registration.yaml
+- id: GN-SC-INS-0123
+  dimension: SC
+  title: SC Attributes — Node 4.1
+  node: '4.1'
+  node_name: Claims Intake and Registration
+  tags: *id012
+  path: nodes/4.1-claims-intake-and-registration.yaml
+- id: GN-D-CLM-006
+  dimension: D
+  title: Investigation document upload failure
+  node: '4.2'
+  node_name: Claims Assessment and Investigation
+  tags: &id013
+  - assessment
+  - claims
+  - investigation
+  path: nodes/4.2-claims-assessment-and-investigation.yaml
+- id: GN-E-CLM-002
+  dimension: E
+  title: Claims Investigation Workflow
+  node: '4.2'
+  node_name: Claims Assessment and Investigation
+  tags: *id013
+  path: nodes/4.2-claims-assessment-and-investigation.yaml
+- id: GN-SC-INS-0124
+  dimension: SC
+  title: SC Attributes — Node 4.2
+  node: '4.2'
+  node_name: Claims Assessment and Investigation
+  tags: *id013
+  path: nodes/4.2-claims-assessment-and-investigation.yaml
+- id: GN-CN-CLM-001
+  dimension: CN
+  title: Senior approval required for very high value claims
+  node: '4.3'
+  node_name: Claims Settlement and Payment
+  tags: &id014
+  - claims
+  - payment
+  - settlement
+  path: nodes/4.3-claims-settlement-and-payment.yaml
+- id: GN-D-CLM-007
+  dimension: D
+  title: Partial payment posted for full claim settlement
+  node: '4.3'
+  node_name: Claims Settlement and Payment
+  tags: *id014
+  path: nodes/4.3-claims-settlement-and-payment.yaml
+- id: GN-E-CLM-003
+  dimension: E
+  title: Claims Payout Processing
+  node: '4.3'
+  node_name: Claims Settlement and Payment
+  tags: *id014
+  path: nodes/4.3-claims-settlement-and-payment.yaml
+- id: GN-E-CLM-006
+  dimension: E
+  title: Subrogation Recovery Processing
+  node: '4.3'
+  node_name: Claims Settlement and Payment
+  tags: *id014
+  path: nodes/4.3-claims-settlement-and-payment.yaml
+- id: GN-SC-INS-0125
+  dimension: SC
+  title: SC Attributes — Node 4.3
+  node: '4.3'
+  node_name: Claims Settlement and Payment
+  tags: *id014
+  path: nodes/4.3-claims-settlement-and-payment.yaml
+- id: GN-A-CLM-002
+  dimension: A
+  title: Fraud Scoring Agent
+  node: '4.4'
+  node_name: Fraud Detection and Recovery
+  tags: &id015
+  - detection
+  - fraud
+  - recovery
+  path: nodes/4.4-fraud-detection-and-recovery.yaml
+- id: GN-D-CLM-008
+  dimension: D
+  title: False-positive fraud flag on high-value claim
+  node: '4.4'
+  node_name: Fraud Detection and Recovery
+  tags: *id015
+  path: nodes/4.4-fraud-detection-and-recovery.yaml
+- id: GN-E-CLM-004
+  dimension: E
+  title: Fraud Detection on Claim
+  node: '4.4'
+  node_name: Fraud Detection and Recovery
+  tags: *id015
+  path: nodes/4.4-fraud-detection-and-recovery.yaml
+- id: GN-SC-INS-0126
+  dimension: SC
+  title: SC Attributes — Node 4.4
+  node: '4.4'
+  node_name: Fraud Detection and Recovery
+  tags: *id015
+  path: nodes/4.4-fraud-detection-and-recovery.yaml
+- id: GN-D-CSM-001
+  dimension: D
+  title: Customer support case without policy linkage
+  node: '5.1'
+  node_name: Customer Onboarding and Support
+  tags: &id016
+  - customer
+  - onboarding
+  - support
+  path: nodes/5.1-customer-onboarding-and-support.yaml
+- id: GN-E-CRM-001
+  dimension: E
+  title: Customer Onboarding Support Case
+  node: '5.1'
+  node_name: Customer Onboarding and Support
+  tags: *id016
+  path: nodes/5.1-customer-onboarding-and-support.yaml
+- id: GN-SC-INS-0127
+  dimension: SC
+  title: SC Attributes — Node 5.1
+  node: '5.1'
+  node_name: Customer Onboarding and Support
+  tags: *id016
+  path: nodes/5.1-customer-onboarding-and-support.yaml
+- id: GN-D-CSM-002
+  dimension: D
+  title: Complaint SLA breach due to notification failure
+  node: '5.2'
+  node_name: Inquiries and Complaint Handling
+  tags: &id017
+  - complaint
+  - handling
+  - inquiries
+  path: nodes/5.2-inquiries-and-complaint-handling.yaml
+- id: GN-E-CRM-002
+  dimension: E
+  title: Complaint Resolution Process
+  node: '5.2'
+  node_name: Inquiries and Complaint Handling
+  tags: *id017
+  path: nodes/5.2-inquiries-and-complaint-handling.yaml
+- id: GN-SC-INS-0128
+  dimension: SC
+  title: SC Attributes — Node 5.2
+  node: '5.2'
+  node_name: Inquiries and Complaint Handling
+  tags: *id017
+  path: nodes/5.2-inquiries-and-complaint-handling.yaml
+- id: GN-D-COM-001
+  dimension: D
+  title: Duplicate customer communication during batch run
+  node: '5.3'
+  node_name: Customer Communications Management
+  tags: &id018
+  - communications
+  - customer
+  path: nodes/5.3-customer-communications-management.yaml
+- id: GN-E-CRM-003
+  dimension: E
+  title: Proactive Customer Communication
+  node: '5.3'
+  node_name: Customer Communications Management
+  tags: *id018
+  path: nodes/5.3-customer-communications-management.yaml
+- id: GN-SC-INS-0129
+  dimension: SC
+  title: SC Attributes — Node 5.3
+  node: '5.3'
+  node_name: Customer Communications Management
+  tags: *id018
+  path: nodes/5.3-customer-communications-management.yaml
+- id: GN-D-CRM-004
+  dimension: D
+  title: Retention offer sent to prohibited segment
+  node: '5.4'
+  node_name: Retention and Loyalty Programs
+  tags: &id019
+  - loyalty
+  - programs
+  - retention
+  path: nodes/5.4-retention-and-loyalty-programs.yaml
+- id: GN-E-CRM-004
+  dimension: E
+  title: Customer Retention Offer Generation
+  node: '5.4'
+  node_name: Retention and Loyalty Programs
+  tags: *id019
+  path: nodes/5.4-retention-and-loyalty-programs.yaml
+- id: GN-D-FIN-004
+  dimension: D
+  title: Premium payment posted twice under load
+  node: '6.1'
+  node_name: Premium Billing and Collections
+  tags: &id020
+  - billing
+  - collections
+  - premium
+  path: nodes/6.1-premium-billing-and-collections.yaml
+- id: GN-D-FIN-007
+  dimension: D
+  title: Multiple retry charges posted
+  node: '6.1'
+  node_name: Premium Billing and Collections
+  tags: *id020
+  path: nodes/6.1-premium-billing-and-collections.yaml
+- id: GN-E-FIN-001
+  dimension: E
+  title: Premium Billing Cycle
+  node: '6.1'
+  node_name: Premium Billing and Collections
+  tags: *id020
+  path: nodes/6.1-premium-billing-and-collections.yaml
+- id: GN-E-FIN-004
+  dimension: E
+  title: Failed Premium Collection Retry Cycle
+  node: '6.1'
+  node_name: Premium Billing and Collections
+  tags: *id020
+  path: nodes/6.1-premium-billing-and-collections.yaml
+- id: GN-SC-INS-0130
+  dimension: SC
+  title: SC Attributes — Node 6.1
+  node: '6.1'
+  node_name: Premium Billing and Collections
+  tags: *id020
+  path: nodes/6.1-premium-billing-and-collections.yaml
+- id: GN-D-FIN-005
+  dimension: D
+  title: Negative claim reserve calculated
+  node: '6.2'
+  node_name: Claims Reserves and Financial Accounting
+  tags: &id021
+  - accounting
+  - claims
+  - financial
+  - reserves
+  path: nodes/6.2-claims-reserves-and-financial-accounting.yaml
+- id: GN-E-FIN-002
+  dimension: E
+  title: Claims Reserve Update
+  node: '6.2'
+  node_name: Claims Reserves and Financial Accounting
+  tags: *id021
+  path: nodes/6.2-claims-reserves-and-financial-accounting.yaml
+- id: GN-SC-INS-0131
+  dimension: SC
+  title: SC Attributes — Node 6.2
+  node: '6.2'
+  node_name: Claims Reserves and Financial Accounting
+  tags: *id021
+  path: nodes/6.2-claims-reserves-and-financial-accounting.yaml
+- id: GN-A-FIN-001
+  dimension: A
+  title: Capital Adequacy Monitoring Agent
+  node: '6.3'
+  node_name: Capital and Solvency Management
+  tags: &id022
+  - capital
+  - solvency
+  path: nodes/6.3-capital-and-solvency-management.yaml
+- id: GN-CN-SOL-001
+  dimension: CN
+  title: Solvency breach prohibits ad-hoc reporting
+  node: '6.3'
+  node_name: Capital and Solvency Management
+  tags: *id022
+  path: nodes/6.3-capital-and-solvency-management.yaml
+- id: GN-D-FIN-006
+  dimension: D
+  title: Solvency ratio at minimum threshold
+  node: '6.3'
+  node_name: Capital and Solvency Management
+  tags: *id022
+  path: nodes/6.3-capital-and-solvency-management.yaml
+- id: GN-E-FIN-003
+  dimension: E
+  title: Regulatory Capital Assessment
+  node: '6.3'
+  node_name: Capital and Solvency Management
+  tags: *id022
+  path: nodes/6.3-capital-and-solvency-management.yaml
+- id: GN-SC-INS-0132
+  dimension: SC
+  title: SC Attributes — Node 6.3
+  node: '6.3'
+  node_name: Capital and Solvency Management
+  tags: *id022
+  path: nodes/6.3-capital-and-solvency-management.yaml
+- id: GN-SC-INS-0133
+  dimension: SC
+  title: SC Attributes — Node 6.4
+  node: '6.4'
+  node_name: Financial Reporting and Analysis
+  tags:
+  - analysis
+  - financial
+  - reporting
+  path: nodes/6.4-financial-reporting-and-analysis.yaml
+- id: GN-A-RCG-001
+  dimension: A
+  title: Regulatory Filing Preparation Agent
+  node: '7.1'
+  node_name: Regulatory Reporting and Filings
+  tags: &id023
+  - filings
+  - regulatory
+  - reporting
+  path: nodes/7.1-regulatory-reporting-and-filings.yaml
+- id: GN-CN-RPT-001
+  dimension: CN
+  title: Actuarial filings restricted to scheduled periods
+  node: '7.1'
+  node_name: Regulatory Reporting and Filings
+  tags: *id023
+  path: nodes/7.1-regulatory-reporting-and-filings.yaml
+- id: GN-D-RCG-004
+  dimension: D
+  title: Late regulatory filing due to validation error
+  node: '7.1'
+  node_name: Regulatory Reporting and Filings
+  tags: *id023
+  path: nodes/7.1-regulatory-reporting-and-filings.yaml
+- id: GN-E-RCG-001
+  dimension: E
+  title: Regulatory Filing Submission
+  node: '7.1'
+  node_name: Regulatory Reporting and Filings
+  tags: *id023
+  path: nodes/7.1-regulatory-reporting-and-filings.yaml
+- id: GN-SC-INS-0134
+  dimension: SC
+  title: SC Attributes — Node 7.1
+  node: '7.1'
+  node_name: Regulatory Reporting and Filings
+  tags: *id023
+  path: nodes/7.1-regulatory-reporting-and-filings.yaml
+- id: GN-D-RCG-005
+  dimension: D
+  title: Compliance exception closed without evidence
+  node: '7.2'
+  node_name: Compliance Monitoring and Controls
+  tags: &id024
+  - compliance
+  - controls
+  - monitoring
+  path: nodes/7.2-compliance-monitoring-and-controls.yaml
+- id: GN-E-RCG-002
+  dimension: E
+  title: Internal Compliance Monitoring
+  node: '7.2'
+  node_name: Compliance Monitoring and Controls
+  tags: *id024
+  path: nodes/7.2-compliance-monitoring-and-controls.yaml
+- id: GN-SC-INS-0135
+  dimension: SC
+  title: SC Attributes — Node 7.2
+  node: '7.2'
+  node_name: Compliance Monitoring and Controls
+  tags: *id024
+  path: nodes/7.2-compliance-monitoring-and-controls.yaml
+- id: GN-D-RCG-006
+  dimension: D
+  title: Audit findings overwritten concurrently
+  node: '7.3'
+  node_name: Audit and Examination Management
+  tags: &id025
+  - audit
+  - examination
+  path: nodes/7.3-audit-and-examination-management.yaml
+- id: GN-E-RCG-003
+  dimension: E
+  title: Audit Management Cycle
+  node: '7.3'
+  node_name: Audit and Examination Management
+  tags: *id025
+  path: nodes/7.3-audit-and-examination-management.yaml
+- id: GN-SC-INS-0136
+  dimension: SC
+  title: SC Attributes — Node 7.3
+  node: '7.3'
+  node_name: Audit and Examination Management
+  tags: *id025
+  path: nodes/7.3-audit-and-examination-management.yaml
+- id: GN-SC-INS-0137
+  dimension: SC
+  title: SC Attributes — Node 7.4
+  node: '7.4'
+  node_name: Corporate Governance and Ethics Management
+  tags:
+  - corporate
+  - ethics
+  - governance
+  path: nodes/7.4-corporate-governance-and-ethics-management.yaml

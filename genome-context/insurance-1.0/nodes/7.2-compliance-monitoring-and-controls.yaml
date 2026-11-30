@@ -1,0 +1,54 @@
+node: '7.2'
+name: Compliance Monitoring and Controls
+genome_node_id: 19c5b5f2-3fc4-43f7-9bea-f168a4248d12
+entries:
+- id: GN-D-RCG-005
+  dimension: D
+  title: Compliance exception closed without evidence
+  genome_entry_id: be5f5bf5-2eb0-4a1c-a097-87363dd10e90
+  genome_status: published
+  source: seed
+  content:
+    condition: Evidence missing
+    related_e: E-RCG-002
+    risk_level: High
+    expected_behavior: System must block closure
+- id: GN-E-RCG-002
+  dimension: E
+  title: Internal Compliance Monitoring
+  genome_entry_id: df2b283f-3c76-41f8-9a20-2b9a495b286e
+  genome_status: published
+  source: seed
+  content:
+    flow: Control checks executed, exceptions logged, remediation tasks assigned, closure verified
+    systems:
+    - Compliance System
+    - GRC Platform
+    - Issue Management
+    trigger: Scheduled compliance review
+    expected_outcome: Compliance gaps addressed
+- id: GN-SC-INS-0135
+  dimension: SC
+  title: SC Attributes — Node 7.2
+  genome_entry_id: bc78e75a-2c02-4766-8c1b-4c1e11dff770
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: control_severity
+      name: Control Severity Level
+      notes: Escalation and remediation differ.
+      values:
+      - key: low
+        label: Low
+      - key: medium
+        label: Medium
+      - key: high
+        label: High
+      - key: critical
+        label: Critical
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

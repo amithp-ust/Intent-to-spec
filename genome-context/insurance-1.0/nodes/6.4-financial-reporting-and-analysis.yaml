@@ -1,0 +1,29 @@
+node: '6.4'
+name: Financial Reporting and Analysis
+genome_node_id: 655cd630-9e07-46f7-bfef-c32601a23a1a
+entries:
+- id: GN-SC-INS-0133
+  dimension: SC
+  title: SC Attributes — Node 6.4
+  genome_entry_id: e637404f-544a-4a6c-b029-4b3f6b36de04
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: reporting_period
+      name: Reporting Period
+      notes: Rules and validations differ by period.
+      values:
+      - key: monthly
+        label: Monthly
+      - key: quarterly
+        label: Quarterly
+      - key: annual
+        label: Annual
+      - key: ad_hoc
+        label: Ad-hoc
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4
