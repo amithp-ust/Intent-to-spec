@@ -1,0 +1,10 @@
+flowchart LR
+  PH([Policyholder]) -->|signs in, requests cancellation, views result| PORTAL[CM-PORTAL customer portal]
+  PORTAL -->|cancel policy, read policy| POLICY[CM-POLICY policy service]
+  PORTAL -->|read refund and balance| BILLING[CM-BILLING billing service]
+  POLICY -->|record refund by cancellation id| BILLING
+  BILLING -->|read term premium| POLICY
+  POLICY -.->|status cancelled, policy_risk_view| FRAUD[CM-FRAUD fraud scoring]
+  CLAIMS[CM-CLAIMS claims service] -->|get_policy, rejects non-active| POLICY
+  PORTAL -.->|existing claim dashboard, unchanged| CLAIMS
+  UW[CM-UW-RULES underwriting rules] -.->|issue time only, not called on cancel| POLICY
