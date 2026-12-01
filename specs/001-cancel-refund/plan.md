@@ -1,6 +1,6 @@
 # Plan: cancel-refund (DRAFT, not approved)
 
-> Draft for comparison. The clarity gate failed (20/35); this plan is not approved. Arm A, baseline without Genome.
+> Draft, not approved. The clarity gate failed (20/35).
 
 ## Touched components
 
