@@ -1,0 +1,947 @@
+{
+  "feature": "001-cancel-refund",
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-11-30T10:59:28Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "claude-sonnet-5.5",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 4,
+        "unambiguous": 3,
+        "complete": 3,
+        "correct": 2,
+        "feasible": 4,
+        "testable": 2,
+        "traceable": 2
+      },
+      "total": 20,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [
+        "regulatory scope has deferred regions"
+      ],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              2,
+              2,
+              3
+            ],
+            "traceable": [
+              3,
+              4,
+              4
+            ]
+          },
+          "total": 22,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              2
+            ],
+            "feasible": [
+              4,
+              5,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              5,
+              4
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              3
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              3
+            ]
+          },
+          "total": 23,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              4,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              3
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              4,
+              5
+            ],
+            "unambiguous": [
+              3,
+              4,
+              3
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              2
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              4,
+              3,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              3,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              5
+            ],
+            "testable": [
+              3,
+              3,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 24,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              3,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              3
+            ],
+            "feasible": [
+              5,
+              4,
+              5
+            ],
+            "testable": [
+              4,
+              3,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 3,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 2
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              4
+            ],
+            "unambiguous": [
+              3,
+              3,
+              3
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              2,
+              3,
+              2
+            ]
+          },
+          "total": 21,
+          "passed": false
+        }
+      ],
+      "fingerprint": "89347c81c5d170190058cd82d1259d3b248f94ab8ad6d71484b38fb3277464a6",
+      "context_fingerprint": "1d27db9b5ddbed14cb73adf80d235ba866a9d015656e5413bac724ddc37ef176",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "11aef74460d829429d92d3dfb302fd470103ca329f887afe904e56da2dde4f08",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-11-30T09:28:43Z",
+      "interview_rounds": 6,
+      "runtime": {
+        "elapsed_seconds": 326.6,
+        "judge_calls": 30,
+        "score_count": 210,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "traceable",
+          "name": "glossary_cited",
+          "failures": [
+            "REQ-010: no glossary id (GL-...) cited"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: cancellation |",
+            "NEW-TERM not in glossary: refund |",
+            "NEW-TERM not in glossary: earned premium |"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "traceable",
+          "score": 2,
+          "question": "Does every requirement trace to glossary terms and an owning component?",
+          "reasons": [
+            "REQ-010: no glossary id (GL-...) cited"
+          ]
+        }
+      ],
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86"
+    }
+  ]
+}
