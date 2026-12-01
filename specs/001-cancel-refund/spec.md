@@ -1,6 +1,6 @@
 # Spec: cancel-refund (DRAFT, not approved)
 
-> **Draft for comparison only.** The clarity gate failed on the interview (first pass 22/35, not build-ready), so this spec is not approved and must not be built from. It was written after that run and has not been re-scored. Arm B, with pinned Genome context.
+> **Draft, not approved.** The clarity gate failed on the interview (first pass 22/35, not build-ready), so this spec must not be built from. It was written after that run and has not been re-scored.
 
 ## Intent
 

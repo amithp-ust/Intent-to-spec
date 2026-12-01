@@ -1,6 +1,6 @@
 # Tasks: cancel-refund (DRAFT, not approved)
 
-> Draft for comparison. The clarity gate failed (22/35); do not hand these to a coding agent. Arm B, with pinned Genome context.
+> Draft, not approved. The clarity gate failed (22/35); do not hand these to a coding agent.
 
 ## Policy: cancellation operation and term data
 
