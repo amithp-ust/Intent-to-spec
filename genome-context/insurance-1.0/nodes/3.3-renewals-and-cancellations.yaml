@@ -1,0 +1,93 @@
+node: '3.3'
+name: Renewals and Cancellations
+genome_node_id: f6665de4-0ba6-4791-b2bd-9cb690230185
+entries:
+- id: GN-CN-REN-001
+  dimension: CN
+  title: Manual renewals suppress automated renewal messaging
+  genome_entry_id: 203c5714-a5e4-43f7-aa2b-c04e9fb4c44e
+  genome_status: published
+  source: seed
+  content:
+    rule: IF renewal_mode eq manual THEN communication_trigger_type neq renewal
+    type: temporal
+    pruned: Auto renewal messaging
+    severity: medium_risk
+    test_intent: dual
+    rule_structured: null
+    expected_response: Disable automation and prompt agent follow-up
+    regulatory_source: IRDAI Protection of Policyholders’ Interests Regulations, 2017
+- id: GN-D-PLM-002
+  dimension: D
+  title: Refund calculated using incorrect proration table
+  genome_entry_id: 7d3447d9-17d4-4bbb-9081-a9bb7962ae79
+  genome_status: published
+  source: seed
+  content:
+    condition: Cycle boundary
+    related_e: E-PLM-004
+    risk_level: High
+    expected_behavior: System must apply correct table
+- id: GN-D-REN-001
+  dimension: D
+  title: Auto-renewal triggered during open claim
+  genome_entry_id: 71e6122d-f017-4439-9898-5f6bc907a0d0
+  genome_status: published
+  source: seed
+  content:
+    condition: Open claim
+    related_e: E-PLM-003
+    risk_level: Medium
+    expected_behavior: System must enforce review
+- id: GN-E-PLM-003
+  dimension: E
+  title: Automated Policy Renewal
+  genome_entry_id: 455638f1-885f-454a-af0e-73080abd769f
+  genome_status: published
+  source: seed
+  content:
+    flow: Eligibility checked, renewal terms calculated, renewal notice sent, customer accepts, policy renewed
+    systems:
+    - Policy Administration System
+    - Pricing Engine
+    - Notification Service
+    trigger: Policy renewal date reached
+    expected_outcome: Policy renewed without lapse
+- id: GN-E-PLM-004
+  dimension: E
+  title: Mid-term Premium Refund on Cancellation
+  genome_entry_id: bc6bce2c-bfee-433c-8a88-7546a315ab5c
+  genome_status: published
+  source: seed
+  content:
+    flow: Cancellation request logged, refund calculated, approval obtained, payment processed
+    systems:
+    - Customer Portal
+    - Policy Admin System
+    - Billing System
+    - Payment Gateway
+    trigger: Customer cancels policy mid-term
+    expected_outcome: Accurate refund paid and policy closed
+- id: GN-SC-INS-0121
+  dimension: SC
+  title: SC Attributes — Node 3.3
+  genome_entry_id: 83fea88a-7d97-418a-b94e-63ab09758382
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: renewal_mode
+      name: Renewal Mode
+      notes: Auto-renewal vs manual renewal affects flow.
+      values:
+      - key: auto
+        label: Auto
+      - key: manual
+        label: Manual
+      - key: agent_assisted
+        label: Agent Assisted
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 3

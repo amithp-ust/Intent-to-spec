@@ -1,0 +1,81 @@
+node: '1.4'
+name: Sales Performance and Incentives
+genome_node_id: 6f9deb59-5057-48db-9f97-d65146b2ba1a
+entries:
+- id: GN-A-SPI-001
+  dimension: A
+  title: Incentive Calculation Agent
+  genome_entry_id: 0119bb7f-6846-416c-999b-e3b6b33a9f8b
+  genome_status: published
+  source: seed
+  content:
+    intent: Accurate incentives
+    scenario: Month-end broker payout
+    agent_type: Incentive Calculation Agent
+    guardrails:
+    - Reconcile reversals
+    - Version output
+    failure_signal: Overpayment
+    evaluation_method: Ledger check
+    observable_outcome: Correct payout
+- id: GN-D-SPI-001
+  dimension: D
+  title: Incentive overpayment due to retroactive sales reversal
+  genome_entry_id: 6d1ff7c7-da94-4987-99a8-6f4544085a88
+  genome_status: published
+  source: seed
+  content:
+    condition: Post-close reversal
+    related_e: E-SDM-007
+    risk_level: Critical
+    expected_behavior: System must claw back
+- id: GN-E-SDM-007
+  dimension: E
+  title: Sales Incentive Calculation
+  genome_entry_id: 1c62f7cf-9a19-4a80-8def-2c1b8c8b27bc
+  genome_status: published
+  source: seed
+  content:
+    flow: Sales data extracted, incentive rules applied, payouts calculated
+    systems:
+    - CRM
+    - Incentive Management
+    - Finance System
+    trigger: End of incentive period
+    expected_outcome: Approved incentive payouts
+- id: GN-SC-INS-0114
+  dimension: SC
+  title: SC Attributes — Node 1.4
+  genome_entry_id: f70884db-71b8-4622-ab3f-e950fa5e5b93
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: incentive_type
+      name: Incentive Type
+      notes: Calculation logic differs between commission, bonus, and contests.
+      values:
+      - key: commission
+        label: Commission
+      - key: bonus
+        label: Bonus
+      - key: contest
+        label: Contest
+      - key: override
+        label: Override
+      data_type: categorical
+    - key: sales_period_status
+      name: Sales Period Status
+      notes: Locked periods restrict recalculation and adjustments.
+      values:
+      - key: open
+        label: Open
+      - key: closed
+        label: Closed
+      - key: reopened
+        label: Reopened
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 12

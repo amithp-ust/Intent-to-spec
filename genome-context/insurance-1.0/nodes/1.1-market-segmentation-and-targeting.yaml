@@ -1,0 +1,184 @@
+node: '1.1'
+name: Market Segmentation and Targeting
+genome_node_id: 19f7fef1-eb9f-4ada-b3f1-1c509cce346f
+entries:
+- id: GN-A-SDM-001
+  dimension: A
+  title: Marketing Segmentation Agent
+  genome_entry_id: d7a1d194-c6f6-4008-83a9-a74305aff575
+  genome_status: published
+  source: seed
+  content:
+    intent: Correct segmentation
+    scenario: Digital health campaign
+    agent_type: Marketing Segmentation Agent
+    guardrails:
+    - Exclude HNWI digitally
+    - Log reasons
+    failure_signal: HNWI included
+    evaluation_method: Rule replay
+    observable_outcome: Eligible list
+- id: GN-CN-MST-001
+  dimension: CN
+  title: HNWI targeting restricted to non-digital channels
+  genome_entry_id: 2315d27b-0daa-4e6a-8b4a-aedc7dc5be6d
+  genome_status: published
+  source: seed
+  content:
+    rule: IF customer_segment_type eq hnw THEN acquisition_channel neq digital
+    type: demographic
+    pruned: HNWI digital targeting
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Block targeting and display channel restriction message
+    regulatory_source: IRDAI Guidelines on Corporate Governance for Insurers, 2016
+- id: GN-CN-MST-002
+  dimension: CN
+  title: Cross-border marketing limited to intermediary channels
+  genome_entry_id: c0ba3a19-c93c-4fcf-91eb-a3de15d191d3
+  genome_status: published
+  source: seed
+  content:
+    rule: IF geographic_region eq international THEN acquisition_channel in broker,partner
+    type: jurisdictional
+    pruned: Digital international acquisition
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Restrict campaign and display jurisdictional warning
+    regulatory_source: IRDAI (Registration of Indian Insurance Companies) Regulations, 2022
+- id: GN-D-SDM-001
+  dimension: D
+  title: Duplicate lead creation due to concurrent campaign sync
+  genome_entry_id: 38d0b499-a017-4b5f-a85f-16badf8277b8
+  genome_status: published
+  source: seed
+  content:
+    condition: Simultaneous sync
+    related_e: E-SDM-001
+    risk_level: High
+    expected_behavior: System must deduplicate
+- id: GN-D-SDM-002
+  dimension: D
+  title: Lead segmentation boundary threshold mismatch
+  genome_entry_id: 8f61230b-48fb-4c9c-82cf-49d5549ae7f0
+  genome_status: published
+  source: seed
+  content:
+    condition: Score equals cutoff
+    related_e: E-SDM-002
+    risk_level: Medium
+    expected_behavior: System must deterministically assign segment
+- id: GN-D-SDM-003
+  dimension: D
+  title: Malformed character encoding in web lead data
+  genome_entry_id: cc6f1ac9-63f2-40e5-81a9-16bbab3c0143
+  genome_status: published
+  source: seed
+  content:
+    condition: Invalid UTF input
+    related_e: E-SDM-002
+    risk_level: Medium
+    expected_behavior: System must sanitize input
+- id: GN-E-SDM-001
+  dimension: E
+  title: Target Segment Campaign Initialization
+  genome_entry_id: 8a36af7d-9dad-4a01-bb2a-4a575c4ccf34
+  genome_status: published
+  source: seed
+  content:
+    flow: Target segment defined, campaign synced, leads generated and routed
+    systems:
+    - CRM
+    - Marketing Automation
+    - Agent Portal
+    trigger: Marketing team launches a new insurance product campaign
+    expected_outcome: Qualified leads created and assigned
+- id: GN-E-SDM-002
+  dimension: E
+  title: Digital Channel Lead Capture
+  genome_entry_id: 15d52240-e71f-47df-b616-9a8165800830
+  genome_status: published
+  source: seed
+  content:
+    flow: Prospect data captured, enriched, scored, routed, acknowledgment sent
+    systems:
+    - Web Portal
+    - CRM
+    - Lead Scoring Engine
+    - Notification Service
+    trigger: Prospect submits interest via website form
+    expected_outcome: Lead assigned with response SLA started
+- id: GN-SC-INS-0111
+  dimension: SC
+  title: SC Attributes — Node 1.1
+  genome_entry_id: dbf7eab5-7034-4b36-adf7-7910370b577f
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: acquisition_channel
+      name: Acquisition Channel
+      notes: Lead routing, attribution, and SLA rules vary by channel.
+      values:
+      - key: digital
+        label: Digital
+      - key: agent
+        label: Agent
+      - key: broker
+        label: Broker
+      - key: partner
+        label: Partner
+      - key: direct_mail
+        label: Direct Mail
+      - key: unknown
+        label: Unknown
+      data_type: categorical
+    - key: geographic_region
+      name: Geographic Region
+      notes: Regional regulations, pricing factors, and campaign eligibility differ.
+      values:
+      - key: metro
+        label: Metro
+      - key: urban
+        label: Urban
+      - key: rural
+        label: Rural
+      - key: international
+        label: International
+      - key: unknown
+        label: Unknown
+      data_type: categorical
+    - key: lead_data_completeness
+      name: Lead Data Completeness
+      notes: Missing mandatory data impacts scoring, routing, and follow-up.
+      values:
+      - key: complete
+        label: Complete
+      - key: partial
+        label: Partial
+      - key: minimal
+        label: Minimal
+      - key: invalid
+        label: Invalid
+      data_type: categorical
+    - key: customer_segment_type
+      name: Target Customer Segment Type
+      notes: Segmentation logic, eligible products, pricing bands, and routing differ by customer type.
+      values:
+      - key: individual
+        label: Individual
+      - key: sme
+        label: SME
+      - key: corporate
+        label: Corporate
+      - key: hnw
+        label: High Net Worth
+      - key: unknown
+        label: Unknown
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 600

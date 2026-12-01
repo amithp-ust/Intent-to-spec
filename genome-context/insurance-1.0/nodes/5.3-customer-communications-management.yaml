@@ -1,0 +1,54 @@
+node: '5.3'
+name: Customer Communications Management
+genome_node_id: 2c7bb70b-3a22-4e56-b542-f0630fffedc8
+entries:
+- id: GN-D-COM-001
+  dimension: D
+  title: Duplicate customer communication during batch run
+  genome_entry_id: 6987af8d-04a9-400b-bea5-3e40c678999c
+  genome_status: published
+  source: seed
+  content:
+    condition: Retry sends duplicate
+    related_e: E-CRM-003
+    risk_level: Low
+    expected_behavior: System must enforce idempotency
+- id: GN-E-CRM-003
+  dimension: E
+  title: Proactive Customer Communication
+  genome_entry_id: c1f0f66e-0fbf-4534-8511-d5db50a569ac
+  genome_status: published
+  source: seed
+  content:
+    flow: Event identified, message generated, sent via preferred channel, delivery tracked
+    systems:
+    - Policy Admin System
+    - Communication Platform
+    - Notification Service
+    trigger: Upcoming policy event
+    expected_outcome: Customer informed proactively
+- id: GN-SC-INS-0129
+  dimension: SC
+  title: SC Attributes — Node 5.3
+  genome_entry_id: d5a62ece-15bf-4d93-acde-1355fd2245df
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: communication_trigger_type
+      name: Communication Trigger Type
+      notes: Content and timing differ by trigger.
+      values:
+      - key: renewal
+        label: Renewal
+      - key: payment_due
+        label: Payment Due
+      - key: claim_update
+        label: Claim Update
+      - key: regulatory
+        label: Regulatory
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

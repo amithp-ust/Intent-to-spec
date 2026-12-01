@@ -1,0 +1,67 @@
+node: '2.2'
+name: Pricing and Rating Strategy
+genome_node_id: 6fe0d109-949a-498e-9488-ac9d531b64e4
+entries:
+- id: GN-D-PRC-001
+  dimension: D
+  title: Stale loss data used in pricing update
+  genome_entry_id: 5559c7d7-001c-427f-8530-c15f48461c4b
+  genome_status: published
+  source: seed
+  content:
+    condition: Outdated snapshot
+    related_e: E-PUM-002
+    risk_level: High
+    expected_behavior: System must validate freshness
+- id: GN-E-PUM-002
+  dimension: E
+  title: Underwriting Pricing Table Update
+  genome_entry_id: 928a282a-3166-4c78-870f-a999f6c199a8
+  genome_status: published
+  source: seed
+  content:
+    flow: Claims and loss data analyzed, new rates calculated, pricing tables updated, approved rates deployed
+    systems:
+    - Data Warehouse
+    - Actuarial System
+    - Pricing Engine
+    trigger: Annual pricing review
+    expected_outcome: Updated rates in production
+- id: GN-SC-INS-0116
+  dimension: SC
+  title: SC Attributes — Node 2.2
+  genome_entry_id: ddc93a32-c386-4512-8d2b-761764163ae9
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: loss_ratio_band
+      name: Loss Ratio Band
+      notes: Triggers rate increases, decreases, or underwriting review.
+      values:
+      - key: below_target
+        label: Below Target
+      - key: at_target
+        label: At Target
+      - key: above_target
+        label: Above Target
+      - key: critical
+        label: Critical
+      data_type: categorical
+    - key: pricing_strategy_type
+      name: Pricing Strategy Type
+      notes: Different algorithms and constraints apply.
+      values:
+      - key: flat
+        label: Flat Rate
+      - key: risk_based
+        label: Risk Based
+      - key: dynamic
+        label: Dynamic
+      - key: promo
+        label: Promotional
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 16

@@ -1,0 +1,43 @@
+node: '3.2'
+name: Policy Endorsements and Changes
+genome_node_id: a174517c-d03b-41ea-aa38-f072883cb854
+entries:
+- id: GN-E-PLM-002
+  dimension: E
+  title: Policy Endorsement Processing
+  genome_entry_id: 0f948d8b-c06e-430d-81ad-10329ba9d78a
+  genome_status: published
+  source: seed
+  content:
+    flow: Change request logged, impact assessed, premium adjusted, endorsement issued, records updated
+    systems:
+    - Customer Portal
+    - Policy Administration System
+    - Billing System
+    trigger: Customer requests policy change
+    expected_outcome: Policy updated with endorsement
+- id: GN-SC-INS-0120
+  dimension: SC
+  title: SC Attributes — Node 3.2
+  genome_entry_id: fc78e6b6-a8b2-4d36-8b94-71d808517c19
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: endorsement_type
+      name: Endorsement Type
+      notes: Premium recalculation and approvals differ.
+      values:
+      - key: increase
+        label: Coverage Increase
+      - key: decrease
+        label: Coverage Decrease
+      - key: address_change
+        label: Address Change
+      - key: nominee_change
+        label: Nominee Change
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

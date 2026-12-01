@@ -1,0 +1,54 @@
+node: '7.3'
+name: Audit and Examination Management
+genome_node_id: b7d0e505-eaa7-4bd3-8ab2-3e5287b95bdd
+entries:
+- id: GN-D-RCG-006
+  dimension: D
+  title: Audit findings overwritten concurrently
+  genome_entry_id: da30410b-ac44-410c-95dd-176959cc7d5d
+  genome_status: published
+  source: seed
+  content:
+    condition: Concurrent edit
+    related_e: E-RCG-003
+    risk_level: Medium
+    expected_behavior: System must lock record
+- id: GN-E-RCG-003
+  dimension: E
+  title: Audit Management Cycle
+  genome_entry_id: 809a5af3-74d3-49c4-b819-5cb7c2cf0dd8
+  genome_status: published
+  source: seed
+  content:
+    flow: Audit scope defined, evidence requested and collected, findings documented, management responses recorded
+    systems:
+    - Audit Management System
+    - Document Management
+    - GRC Platform
+    trigger: Audit initiation
+    expected_outcome: Audit completed with findings tracked
+- id: GN-SC-INS-0136
+  dimension: SC
+  title: SC Attributes — Node 7.3
+  genome_entry_id: e02ba42a-6059-42b4-9f59-5275a76499ae
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: audit_type
+      name: Audit Type
+      notes: Scope and evidence requirements vary.
+      values:
+      - key: internal
+        label: Internal
+      - key: external
+        label: External
+      - key: regulatory
+        label: Regulatory
+      - key: special
+        label: Special
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

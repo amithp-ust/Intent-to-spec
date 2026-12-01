@@ -1,0 +1,29 @@
+node: '3.4'
+name: Policy Documentation and Communication
+genome_node_id: 9779c594-a807-4d38-a5eb-41c4fda0e85e
+entries:
+- id: GN-SC-INS-0122
+  dimension: SC
+  title: SC Attributes — Node 3.4
+  genome_entry_id: 6d83075a-c601-4e97-96f3-78f90a6536d8
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: document_delivery_channel
+      name: Document Delivery Channel
+      notes: Affects timing, format, and compliance.
+      values:
+      - key: email
+        label: Email
+      - key: portal
+        label: Portal
+      - key: physical
+        label: Physical Mail
+      - key: sms_link
+        label: SMS Link
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

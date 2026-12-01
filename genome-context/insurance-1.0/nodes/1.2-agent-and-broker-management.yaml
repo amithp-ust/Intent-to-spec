@@ -1,0 +1,165 @@
+node: '1.2'
+name: Agent and Broker Management
+genome_node_id: 59b2c6ab-e989-4510-a4c4-b6a8dbfb39bd
+entries:
+- id: GN-A-SDM-002
+  dimension: A
+  title: Agent Onboarding Validation Agent
+  genome_entry_id: 15a311ea-e89a-4143-afe8-da4bea8321dc
+  genome_status: published
+  source: seed
+  content:
+    intent: Prevent activation
+    scenario: Agent with expiring license
+    agent_type: Agent Onboarding Validation Agent
+    guardrails:
+    - Check license
+    - Verify training
+    failure_signal: Activated agent
+    evaluation_method: Activation audit
+    observable_outcome: Pending status
+- id: GN-CN-ABM-001
+  dimension: CN
+  title: Inactive agents prohibited from selling policies
+  genome_entry_id: e374098a-c0f9-4dc6-b5eb-66121bed3d7d
+  genome_status: published
+  source: seed
+  content:
+    rule: IF agent_status eq inactive THEN license_validity neq valid
+    type: entitlement
+    pruned: Inactive agent selling
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Block transaction and display agent status error
+    regulatory_source: IRDAI (Licensing of Insurance Agents) Regulations, 2015
+- id: GN-CN-ABM-002
+  dimension: CN
+  title: Expired license mandates agent suspension
+  genome_entry_id: 675b3713-e727-43c3-8446-f5bb26a67eca
+  genome_status: published
+  source: seed
+  content:
+    rule: IF license_validity eq expired THEN agent_status eq suspended
+    type: regulatory
+    pruned: Expired agent selling
+    severity: high_risk
+    test_intent: dual
+    rule_structured: null
+    expected_response: Auto-suspend agent record and notify compliance
+    regulatory_source: IRDAI (Licensing of Insurance Agents) Regulations, 2015
+- id: GN-D-ABM-001
+  dimension: D
+  title: Agent activated without commission setup
+  genome_entry_id: 9983a2b6-c43b-46ea-9082-fbf46a623143
+  genome_status: published
+  source: seed
+  content:
+    condition: Notification sent before commission system confirmation
+    related_e: E-SDM-004
+    risk_level: Critical
+    expected_behavior: Activation must be blocked until commission configuration is complete
+- id: GN-D-ABM-002
+  dimension: D
+  title: Concurrent broker scorecard recalculation
+  genome_entry_id: 3ecb4369-ef0f-4b4b-861e-a03f430a7bae
+  genome_status: published
+  source: seed
+  content:
+    condition: Two performance batch jobs run in parallel for same broker
+    related_e: E-SDM-003
+    risk_level: High
+    expected_behavior: System must lock broker record and ensure idempotent calculation
+- id: GN-D-ABM-003
+  dimension: D
+  title: Missing licensing document during onboarding
+  genome_entry_id: 99ed7124-ac45-4e72-9377-9c6602510a50
+  genome_status: published
+  source: seed
+  content:
+    condition: Required regulatory license not uploaded
+    related_e: E-SDM-004
+    risk_level: Critical
+    expected_behavior: System must prevent activation and prompt for missing document
+- id: GN-E-SDM-003
+  dimension: E
+  title: Broker Performance Review Cycle
+  genome_entry_id: 13aada87-3664-4736-adc0-0034e5ccbdb5
+  genome_status: published
+  source: seed
+  content:
+    flow: Sales data aggregated, metrics calculated, scorecards generated, incentives adjusted
+    systems:
+    - CRM
+    - Analytics Platform
+    - Incentive Management
+    trigger: Monthly broker performance review
+    expected_outcome: Updated broker performance ratings
+- id: GN-E-SDM-004
+  dimension: E
+  title: New Agent Onboarding
+  genome_entry_id: b8cfa1e6-0dc4-492c-9ae9-e171a8857772
+  genome_status: published
+  source: seed
+  content:
+    flow: Agent profile created, credentials provisioned, training assigned, commission configured
+    systems:
+    - Agent Management System
+    - LMS
+    - Commission System
+    - Notification Service
+    trigger: Approval of new agent appointment
+    expected_outcome: Agent enabled to sell products
+- id: GN-SC-INS-0112
+  dimension: SC
+  title: SC Attributes — Node 1.2
+  genome_entry_id: f235265d-d46e-4363-9aed-c4331c7015c6
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: agent_status
+      name: Agent/Broker Status
+      notes: Determines selling authority and access to products.
+      values:
+      - key: active
+        label: Active
+      - key: inactive
+        label: Inactive
+      - key: suspended
+        label: Suspended
+      - key: pending
+        label: Pending Approval
+      - key: terminated
+        label: Terminated
+      data_type: categorical
+    - key: channel_affiliation
+      name: Channel Affiliation
+      notes: Determines commission structure and reporting.
+      values:
+      - key: captive
+        label: Captive
+      - key: independent
+        label: Independent
+      - key: aggregator
+        label: Aggregator
+      - key: partner
+        label: Partner
+      data_type: categorical
+    - key: license_validity
+      name: License Validity
+      notes: Compliance rules block sales if licensing is expired or missing.
+      values:
+      - key: valid
+        label: Valid
+      - key: expired
+        label: Expired
+      - key: expiring_soon
+        label: Expiring Soon
+      - key: missing
+        label: Missing
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 80

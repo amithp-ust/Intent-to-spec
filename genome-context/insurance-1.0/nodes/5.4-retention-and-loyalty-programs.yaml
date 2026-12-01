@@ -1,0 +1,29 @@
+node: '5.4'
+name: Retention and Loyalty Programs
+genome_node_id: 91d75bef-b7bd-407d-ba29-7f64964a1934
+entries:
+- id: GN-D-CRM-004
+  dimension: D
+  title: Retention offer sent to prohibited segment
+  genome_entry_id: ff44bae5-5c9a-4744-b55b-2146bb43e1ed
+  genome_status: published
+  source: seed
+  content:
+    condition: Regulatory exclusion ignored
+    related_e: E-CRM-004
+    risk_level: Critical
+    expected_behavior: Offer must be suppressed
+- id: GN-E-CRM-004
+  dimension: E
+  title: Customer Retention Offer Generation
+  genome_entry_id: b7d8b493-5980-4fe4-a800-33d94848edd5
+  genome_status: published
+  source: seed
+  content:
+    flow: Risk score calculated, retention offer selected, customer contacted, response tracked
+    systems:
+    - CRM
+    - Analytics Platform
+    - Communication Platform
+    trigger: Policy identified as high lapse risk
+    expected_outcome: Retention decision recorded with outcome

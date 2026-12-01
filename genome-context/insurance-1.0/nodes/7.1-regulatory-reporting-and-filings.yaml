@@ -1,0 +1,85 @@
+node: '7.1'
+name: Regulatory Reporting and Filings
+genome_node_id: afa7b13a-7763-456a-b2d4-37ef02c2e930
+entries:
+- id: GN-A-RCG-001
+  dimension: A
+  title: Regulatory Filing Preparation Agent
+  genome_entry_id: cc769145-3265-49ba-9807-acc5ca841eff
+  genome_status: published
+  source: seed
+  content:
+    intent: Prevent invalid filing
+    scenario: Ad-hoc actuarial filing
+    agent_type: Regulatory Filing Preparation Agent
+    guardrails:
+    - Validate period
+    - Reject adhoc
+    failure_signal: Submission allowed
+    evaluation_method: Filing log
+    observable_outcome: Rejected filing
+- id: GN-CN-RPT-001
+  dimension: CN
+  title: Actuarial filings restricted to scheduled periods
+  genome_entry_id: e4c658b0-2274-4742-88c0-213c01f75a29
+  genome_status: published
+  source: seed
+  content:
+    rule: IF filing_type eq actuarial THEN reporting_period neq ad_hoc
+    type: jurisdictional
+    pruned: Ad-hoc actuarial filing
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Block submission and show period restriction message
+    regulatory_source: IRDAI Actuarial Standards (AS-1 to AS-9)
+- id: GN-D-RCG-004
+  dimension: D
+  title: Late regulatory filing due to validation error
+  genome_entry_id: a8734238-93df-484a-a710-27ba524f0218
+  genome_status: published
+  source: seed
+  content:
+    condition: Validation fails
+    related_e: E-RCG-001
+    risk_level: Critical
+    expected_behavior: System must escalate
+- id: GN-E-RCG-001
+  dimension: E
+  title: Regulatory Filing Submission
+  genome_entry_id: bb64456c-644d-4bee-ae6b-fdc1359539ca
+  genome_status: published
+  source: seed
+  content:
+    flow: Required data compiled, validation performed, report submitted to regulator portal, acknowledgment stored
+    systems:
+    - Compliance System
+    - Data Warehouse
+    - Regulator Portal
+    trigger: Regulatory reporting deadline
+    expected_outcome: Regulatory filing accepted
+- id: GN-SC-INS-0134
+  dimension: SC
+  title: SC Attributes — Node 7.1
+  genome_entry_id: 47a617a4-85bf-4c44-be0b-1381a0c1a35a
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: filing_type
+      name: Filing Type
+      notes: Different schemas and deadlines apply.
+      values:
+      - key: financial
+        label: Financial
+      - key: actuarial
+        label: Actuarial
+      - key: operational
+        label: Operational
+      - key: event_based
+        label: Event-Based
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4

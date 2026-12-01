@@ -1,0 +1,94 @@
+node: '2.3'
+name: Risk Assessment and Underwriting
+genome_node_id: 3337ea6b-b29b-4bfc-92d9-e064a5cea62e
+entries:
+- id: GN-A-UND-001
+  dimension: A
+  title: Underwriting Recommendation Agent
+  genome_entry_id: e413d6b9-55fb-45ab-acaf-efcf1abfc115
+  genome_status: published
+  source: seed
+  content:
+    intent: Avoid premature acceptance
+    scenario: Inspection-required life proposal
+    agent_type: Underwriting Recommendation Agent
+    guardrails:
+    - Check inspection
+    - required defer
+    failure_signal: Accepted early
+    evaluation_method: Workflow audit
+    observable_outcome: Under review
+- id: GN-CN-UND-001
+  dimension: CN
+  title: Inspection mandatory before underwriting acceptance
+  genome_entry_id: 23eb7f17-ff53-42b9-a5bc-247b181ac7b3
+  genome_status: published
+  source: seed
+  content:
+    rule: IF inspection_required eq yes THEN underwriting_decision_type neq accept
+    type: sequential
+    pruned: STP acceptance pending inspection
+    severity: invalid
+    test_intent: negative_only
+    rule_structured: null
+    expected_response: Block acceptance and schedule inspection
+    regulatory_source: IRDAI (Health Insurance) Regulations, 2016
+- id: GN-D-UND-001
+  dimension: D
+  title: Underwriting decision after policy issuance
+  genome_entry_id: 69a42615-4cf7-4dcc-9385-40e8e8bd2259
+  genome_status: published
+  source: seed
+  content:
+    condition: Race condition
+    related_e: E-PUM-003
+    risk_level: Critical
+    expected_behavior: System must block issuance
+- id: GN-E-PUM-003
+  dimension: E
+  title: Manual Underwriting Referral
+  genome_entry_id: ac11a5b9-7bb6-4da9-a620-13ff1a15119a
+  genome_status: published
+  source: seed
+  content:
+    flow: Application flagged, underwriter reviews details, additional documents requested, decision recorded, outcome sent
+    systems:
+    - Underwriting Workbench
+    - Document Management
+    - Agent Portal
+    trigger: High-risk application detected
+    expected_outcome: Underwriting decision completed
+- id: GN-SC-INS-0117
+  dimension: SC
+  title: SC Attributes — Node 2.3
+  genome_entry_id: c2217532-2088-4494-aa86-b062d728f22b
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: inspection_required
+      name: Medical/Inspection Requirement
+      notes: Introduces additional workflow and delays binding.
+      values:
+      - key: 'yes'
+        label: 'Yes'
+      - key: 'no'
+        label: 'No'
+      data_type: categorical
+    - key: underwriting_decision_type
+      name: Underwriting Decision Type
+      notes: Determines next steps.
+      values:
+      - key: accept
+        label: Accept
+      - key: accept_conditions
+        label: Accept with Conditions
+      - key: refer
+        label: Refer
+      - key: decline
+        label: Decline
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 8

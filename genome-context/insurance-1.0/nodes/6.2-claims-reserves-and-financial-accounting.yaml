@@ -1,0 +1,54 @@
+node: '6.2'
+name: Claims Reserves and Financial Accounting
+genome_node_id: 20d7bad5-c2ce-4cef-8f1f-8dd9700671f8
+entries:
+- id: GN-D-FIN-005
+  dimension: D
+  title: Negative claim reserve calculated
+  genome_entry_id: ae4a1d9e-b5cf-40a2-8935-b7e0c170e604
+  genome_status: published
+  source: seed
+  content:
+    condition: Recovery over-adjustment
+    related_e: E-FIN-002
+    risk_level: High
+    expected_behavior: System must floor reserve
+- id: GN-E-FIN-002
+  dimension: E
+  title: Claims Reserve Update
+  genome_entry_id: 95373a1d-b22d-4733-af7b-acd7fafb3d8f
+  genome_status: published
+  source: seed
+  content:
+    flow: Reserve recalculated, accounting entries posted, reports updated
+    systems:
+    - Claims Management System
+    - Finance System
+    - Reporting Platform
+    trigger: Claim status change
+    expected_outcome: Accurate claims reserves
+- id: GN-SC-INS-0131
+  dimension: SC
+  title: SC Attributes — Node 6.2
+  genome_entry_id: b32b2158-3a3e-4b91-ba8e-d4d8bd4db68c
+  genome_status: published
+  source: seed
+  content:
+    attributes:
+    - key: reserve_adjustment_reason
+      name: Reserve Adjustment Reason
+      notes: Controls accounting entries and audit trail.
+      values:
+      - key: status_change
+        label: Status Change
+      - key: payment
+        label: Payment Made
+      - key: recovery
+        label: Recovery
+      - key: error_correction
+        label: Error Correction
+      data_type: categorical
+    valid_count: 0
+    pruned_count: 0
+    combination_matrix: []
+    raw_combination_count: 4
