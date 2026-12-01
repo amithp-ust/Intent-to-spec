@@ -69,8 +69,8 @@ That permission does not cover private UST source, credentials or real client da
 A Genome MCP server named `genomemcp` may be connected to this session. Genome is a shared library of business process knowledge
 (flows, decision variants, constraints, scenario attributes). It is proposed knowledge, not verified fact.
 
-- After the owner's core decisions are settled, call `genome_search` with the intent, then `genome_knowledge_bundle` or
-  `genome_entry_get` for the best matching process node, to find process steps and edge cases not yet covered.
+- After the owner's core decisions are settled, call `genomemcp-genome_search` with the intent, then `genomemcp-genome_knowledge_bundle` or
+  `genomemcp-genome_entry_get` for the best matching process node, to find process steps and edge cases not yet covered.
 - Ask the owner about each one in the normal rounds and cite the Genome entry code in the question. The owner decides; a Genome
   item never becomes a settled decision by itself.
 - A Genome regulatory source is a lead to check, not a verified regulation. The context repository's register stays authoritative.
