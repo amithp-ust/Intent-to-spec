@@ -20,7 +20,7 @@ can vary between runs and are recorded rather than invented by the interviewer.
    Preserve the check and requirement tables, runtime and separate build-readiness verdict.
    While it runs, show the terminal progress and heartbeat; do not invent progress percentages.
    A timeout or invalid response refuses the evaluation; it is not a partial pass.
-4. If the gate failed, list each named gap with its reasons. Return each gap to `i2s-interview` as a decision to re-open. Do not fix gaps by guessing; ask the owner.
+4. If the gate failed, list each named gap with its fixed-rule findings and any judge reason and suggested fix. If all checks passed but the total fell short, explain the shortfall and label the suggested improvements as such, not as failed checks. Take unresolved decisions back to `i2s-interview`; use the suggestions to ask focused questions, not to decide for the owner.
 5. Never edit `scorecard.json`, and never write `spec.md` while the latest run has failed.
 6. Report `NOT BUILD-READY` separately from the clarity score. If discovery was declined,
    keep the assessment honest; do not treat an unassessed dependency as ready to build.
