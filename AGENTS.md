@@ -59,7 +59,7 @@ Run preparation before a new session; never silently substitute another profile.
 `-ContextRef` / `I2S_CONTEXT_SHA` override is optional for approved replay. The legacy
 `I2S_CONTEXT_REF` variable is no longer used. CI rechecks context/profile fingerprints against its
 resolved snapshot; stale approvals require re-evaluation.
-The judge model is `claude-sonnet-5.5`, matching the operator's synthetic-demo approval.
+The judge model is `gemini-4-hydrogen`, as set in the fetched context profile (operator-approved on 2026-12-02 for the synthetic demo).
 The interview and judge may share that model, but never their session history.
 The operator permits copying synthetic demo requirements into public Shield handoff issues.
 That permission does not cover private UST source, credentials or real client data.

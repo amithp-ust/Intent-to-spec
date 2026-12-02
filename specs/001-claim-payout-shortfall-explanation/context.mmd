@@ -1,0 +1,23 @@
+flowchart LR
+    owner["Policy owner (GL-0011), synthetic customer id"]
+    portal["CM-PORTAL Shield customer portal (changes)"]
+    cache[("claim_status copy: status, paid, claimed amount, explanation")]
+    claims["CM-CLAIMS Shield claims service (changes): claim decision GL-0012, claim explanation GL-0009, reason code GL-0013"]
+    policy["CM-POLICY Shield policy service (read only): coverage GL-0003, deductible GL-0006, customer_id"]
+    fraud["CM-FRAUD Shield fraud scoring (no change): fraud score GL-0007"]
+    billing["CM-BILLING Shield billing service (no change): payout GL-0005"]
+    uw["CM-UW-RULES Shield underwriting rules (no change)"]
+    compliance["Verified register REG-US-01 and REG-US-02 (D6)"]
+
+    owner -->|"opens claim with synthetic customer id; fixture selection limits scope"| portal
+    portal -->|"refresh on every open"| claims
+    portal --- cache
+    portal -->|"read policy, compare customer_id"| policy
+    portal -.->|"existing premium schedule only; not used for claim explanation"| billing
+    claims -->|"read coverage and deductible at decision"| policy
+    claims -->|"fraud score, 80 or more is manual review GL-0014"| fraud
+    claims -->|"create payout"| billing
+    fraud -->|"policy_risk_view"| policy
+    billing -->|"premium"| policy
+    policy -->|"eligibility and pricing"| uw
+    compliance -.->|"California homeowners; portal-only denial notices"| portal

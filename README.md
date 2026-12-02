@@ -31,7 +31,7 @@ no placeholder feature, scorecard, model approval or compliance approval is supp
 - The constitution is generated from Shield context standards, not an invented compliance sign-off.
 
 Review the coordinated [context PR](https://github.com/amithp-ust/shield-context/pull/2) before
-using this installation. The demo operator approved `claude-sonnet-5.5` and local CLI/tool use
+using this installation. The demo operator approved `claude-sonnet-5.5` , `gpt-6.2-sol` and `gemini-4-hydrogen` (active) and local CLI/tool use
 for synthetic data. Copilot CLI 1.0.105 login and the real isolated judge canary passed locally.
 This is not production approval; each environment must pass its own live check.
 
