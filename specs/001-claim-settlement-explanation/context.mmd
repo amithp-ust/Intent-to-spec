@@ -1,0 +1,25 @@
+flowchart LR
+    owner["Policy owner (GL-0011), synthetic California homeowners claim"]
+    subgraph portal_app["Billing and customer application"]
+        portal["CM-PORTAL Shield customer portal<br/>CHANGES: ownership check, portal-only notices, claim_status reconciliation"]
+    end
+    subgraph claims_app["Claims application"]
+        claims["CM-CLAIMS Shield claims service<br/>CHANGES: writes claim explanation, reason code and decision-time values at claim decision"]
+        fraud["CM-FRAUD Shield fraud scoring<br/>no change; score 80 or more gives manual review"]
+    end
+    subgraph policy_app["Policy administration application"]
+        policy["CM-POLICY Shield policy service<br/>READ ONLY: customer id, deductible, coverage"]
+        uw["CM-UW-RULES Shield underwriting rules<br/>no change"]
+    end
+    billing["CM-BILLING Shield billing service<br/>no change; creates payout"]
+
+    owner -->|"open claim, supplies customer id"| portal
+    portal -->|"get claim with explanation"| claims
+    portal -->|"get policy: customer id check"| policy
+    portal -->|"premium schedule"| billing
+    claims -->|"deductible and coverage"| policy
+    claims -->|"fraud score"| fraud
+    claims -->|"create payout"| billing
+    fraud -->|"policy risk view"| policy
+    billing -->|"premium"| policy
+    policy -->|"eligibility and pricing"| uw

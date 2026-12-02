@@ -1,0 +1,7211 @@
+{
+  "feature": "001-claim-settlement-explanation",
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-12-02T05:00:56Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "claude-sonnet-5.5",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 4,
+        "unambiguous": 4,
+        "complete": 3,
+        "correct": 2,
+        "feasible": 3,
+        "testable": 2,
+        "traceable": 4
+      },
+      "total": 22,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              2,
+              2,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 23,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              5,
+              5
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              4,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              4,
+              4,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              3,
+              2
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 23,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              3,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              5
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              3
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              5
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              4,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              3,
+              2,
+              2
+            ],
+            "traceable": [
+              5,
+              4,
+              4
+            ]
+          },
+          "total": 24,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              2,
+              3,
+              2
+            ],
+            "traceable": [
+              5,
+              4,
+              4
+            ]
+          },
+          "total": 24,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              4,
+              3
+            ],
+            "correct": [
+              2,
+              3,
+              2
+            ],
+            "feasible": [
+              3,
+              3,
+              3
+            ],
+            "testable": [
+              4,
+              4,
+              3
+            ],
+            "traceable": [
+              4,
+              5,
+              4
+            ]
+          },
+          "total": 24,
+          "passed": false
+        }
+      ],
+      "fingerprint": "2fab14c7b138c509a034f19e979d2f9560338be0f537a9d99f238ece91564774",
+      "context_fingerprint": "a4eda820641aa14a360720b29b7142d08d87f1de136e16044cbd6514894562eb",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 4,
+      "runtime": {
+        "elapsed_seconds": 280.87,
+        "judge_calls": 30,
+        "score_count": 210,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "testable",
+          "name": "ears_form",
+          "failures": [
+            "REQ-008: not EARS form: \"When the claims service makes a claim decision, it shall store the explanation values and reason code with it.\""
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "testable",
+          "name": "ears_form",
+          "failures": [
+            "REQ-009: not EARS form: \"When the claims service makes a claim decision, it shall store the deductible and coverage in force at that time with the claim decision.\""
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: markers remain"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\""
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "feasible",
+          "name": "dependencies_assessed",
+          "failures": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "REQ-008: not EARS form: \"When the claims service makes a claim decision, it shall store the explanation values and reason code with it.\""
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "REQ-009: not EARS form: \"When the claims service makes a claim decision, it shall store the deductible and coverage in force at that time with the claim decision.\""
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: markers remain",
+            "assumption wording: \"likely\" in \"- Components likely involved per component map: CM-PORTAL (shows the explanation\"",
+            "region US (D-003) is not declared in scope.yaml"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [
+            "CM-BILLING: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-FRAUD: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-UW-RULES: row needs | id | direction | verdict (compatible/impacted-handled/no-impact) | evidence |",
+            "CM-PORTAL (consumer of Claim): row names a component not in the component map"
+          ]
+        }
+      ],
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86"
+    },
+    {
+      "run": 2,
+      "timestamp": "2026-12-02T05:07:29Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "claude-sonnet-5.5",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 4,
+        "unambiguous": 4,
+        "complete": 3,
+        "correct": 3,
+        "feasible": 4,
+        "testable": 2,
+        "traceable": 4
+      },
+      "total": 24,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              3
+            ],
+            "correct": [
+              3,
+              4,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              2,
+              2
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              4,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              5,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              5,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              4,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              2,
+              2
+            ],
+            "traceable": [
+              5,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              4,
+              3
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              2,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              4,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              2,
+              2
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              3
+            ],
+            "feasible": [
+              5,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              3
+            ],
+            "correct": [
+              3,
+              4,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              4,
+              3
+            ],
+            "traceable": [
+              4,
+              5,
+              3
+            ]
+          },
+          "total": 27,
+          "passed": false
+        }
+      ],
+      "fingerprint": "3426286921b97384fc770d14ea906f889d6b3e5bcba58488bfc9292a1b99984b",
+      "context_fingerprint": "a4eda820641aa14a360720b29b7142d08d87f1de136e16044cbd6514894562eb",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 4,
+      "runtime": {
+        "elapsed_seconds": 227.62,
+        "judge_calls": 30,
+        "score_count": 210,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        }
+      ],
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86"
+    },
+    {
+      "run": 3,
+      "timestamp": "2026-12-02T05:54:18Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "claude-sonnet-5.5",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 4,
+        "unambiguous": 4,
+        "complete": 3,
+        "correct": 3,
+        "feasible": 4,
+        "testable": 2,
+        "traceable": 4
+      },
+      "total": 24,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              3
+            ],
+            "correct": [
+              4,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              2,
+              3,
+              2
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              3,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              5
+            ],
+            "testable": [
+              3,
+              2,
+              3
+            ],
+            "traceable": [
+              5,
+              4,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              4,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              3,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              4
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              5,
+              4
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              4,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              2,
+              3,
+              2
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 25,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              4,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              5
+            ],
+            "testable": [
+              2,
+              2,
+              3
+            ],
+            "traceable": [
+              4,
+              3,
+              4
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              3,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              4,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 2,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              4
+            ],
+            "unambiguous": [
+              3,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              4,
+              3
+            ],
+            "correct": [
+              3,
+              4,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              2,
+              2,
+              2
+            ],
+            "traceable": [
+              3,
+              4,
+              4
+            ]
+          },
+          "total": 24,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              4,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 4,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              4,
+              4,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 26,
+          "passed": false
+        }
+      ],
+      "fingerprint": "8b63bf29cf94527220424afcc7d3b02dfcdcb94003f8b80399716ad69451d27f",
+      "context_fingerprint": "a4eda820641aa14a360720b29b7142d08d87f1de136e16044cbd6514894562eb",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 329.57,
+        "judge_calls": 30,
+        "score_count": 210,
+        "scoring_mode": "rubric",
+        "workers": 2,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "testable",
+          "score": 2,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        }
+      ],
+      "profile_fingerprint": "1ab243296b954dc68570f743494afe301a462126f125d7b4bd09c6e38a0c3f86"
+    },
+    {
+      "run": 4,
+      "timestamp": "2026-12-02T07:14:32Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gpt-6.2-sol",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 3,
+        "complete": 3,
+        "correct": 1,
+        "feasible": 4,
+        "testable": 3,
+        "traceable": 4
+      },
+      "total": 23,
+      "total_shortfall": 7,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              2,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              4,
+              3
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              3,
+              3
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              4,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 1,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              1,
+              1,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              5,
+              4
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              4,
+              3
+            ],
+            "complete": [
+              3,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              4,
+              4,
+              4
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              4
+            ],
+            "correct": [
+              2,
+              1,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              4
+            ]
+          },
+          "total": 27,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              3
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 26,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              3,
+              3,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 2,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              4,
+              3
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              2,
+              2,
+              2
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 27,
+          "passed": false
+        }
+      ],
+      "fingerprint": "8c1a0461dd03c6b94b018dee3c2db29c2f90d1431cdc1b096f80ff8c3f4693ae",
+      "context_fingerprint": "a4eda820641aa14a360720b29b7142d08d87f1de136e16044cbd6514894562eb",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 489.79,
+        "judge_calls": 30,
+        "score_count": 210,
+        "scoring_mode": "rubric",
+        "workers": 2,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "REQ-001 says 'only because of the deductible' without defining the exact trigger, including how to classify a claim whose amount after the deductible equals the coverage limit.",
+            "fix": "State the trigger as explicit comparisons using decision-time amounts, and define the source and USD formatting of each message placeholder in the criterion."
+          }
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 still lists 'under review' as a reason code despite D-013, D-007 specifies cache refresh but not reconciliation as required by the data standard, and US-wide regulatory applicability and notice approval remain unverified.",
+            "fix": "Align GL-0013 with the final reason-code decisions, specify how the portal cache reconciles with Claims, and have Compliance record which US rules apply and approve the notice wording."
+          }
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The sole EARS criterion verifies the deductible-only code and message. Boundary, error, and alternate outcomes are described in decisions but lack acceptance criteria.",
+            "fix": "Add EARS criteria with observable outputs for coverage-only and combined reductions, deductible equality and zero payout, fraud score 80, full payment, legacy claims, and identical no-data responses for missing or unauthorized claims."
+          }
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The coverage-only rule is consistent with the supplied payout calculation, but GL-0013 still lists under review as a reason code despite D-013, and applicability and notice wording are not verified for the US-wide scope.",
+            "fix": "Remove under review from the GL-0013 reason-code examples and have Compliance record the applicable US rules and wording approval without treating the California homeowners sign-off as nationwide."
+          }
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The single EARS criterion makes the positive path observable, but does not specify expected results at the coverage boundary, when a deductible also contributes, or when decision-time values are missing.",
+            "fix": "Add EARS criteria for the coverage threshold, the combined-reduction case, and the documented legacy fallback, with explicit assertions about whether the coverage_limit code and message appear."
+          }
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 still lists 'under review' as a reason code despite D-013 explicitly ruling it out, and applicability and notice wording are not verified for the US-wide scope.",
+            "fix": "Align GL-0013 with D-013 and have Compliance document the applicable US rules and approve the wording without treating the California homeowners sign-off as nationwide."
+          }
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The EARS criterion makes the combined case observable, but it does not cover the adjacent boundaries where the remainder equals the coverage limit or the deductible is zero.",
+            "fix": "Add EARS criteria confirming that equality produces the deductible-only result when the deductible is positive, and that a zero deductible with a claim above the limit produces the coverage-only result."
+          }
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The condition 'claimed amount does not exceed the deductible' includes equality, but it does not say whether denial applies when the same claim qualifies for manual review or predates the change.",
+            "fix": "State that manual review takes precedence and that the deductible explanation applies only to claims with decision-time values, with the legacy fallback defined in D-009."
+          }
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 still lists under review as a reason code despite D-013, and applicability and notice wording are not verified for the US-wide scope.",
+            "fix": "Update GL-0013 to reflect D-013, and record Compliance's applicability determination, verified citations, and notice wording approval for the US scope."
+          }
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The EARS criterion makes the denial and portal output observable, but it does not explicitly test the transition just above the deductible or the manual-review, legacy, and ownership cases.",
+            "fix": "Add EARS criteria for claims below, equal to, and one cent above the deductible, plus the documented outcomes for manual-review, legacy, and non-owner cases."
+          }
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 1,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 still lists 'under review' as a reason code, directly contradicting REQ-005 and D-013; applicable US rules and notice wording are also unverified for this scope.",
+            "fix": "Update GL-0013 to reflect D-013, then have Compliance reconcile the existing GLBA entry with the stated deferral, verify the remaining US requirements, and record the wording approval."
+          }
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The payout equality check is precise, but REQ-006 does not say whether its no-code rule overrides the legacy breakdown_unavailable rule for older paid-in-full claims, or whether no reason code means an omitted field or a null value.",
+            "fix": "Specify which rule takes precedence for older paid-in-full claims and define how the absence of a reason code is represented in the contract."
+          }
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 still lists under review as a reason code after D-013 explicitly removed it, and D-008 leaves US regulatory applicability and notice wording unverified for this change.",
+            "fix": "Update GL-0013 to reflect the settled reason-code rules and record Compliance's US applicability and wording determinations with citations, distinguishing applicable federal rules from state-specific sign-offs."
+          }
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The interview decisions are marked settled or deferred with a reason, but REQ-007 captures only access control. The agreed payout, review, and historical-claim behavior remains in the decision log, and repository findings lack recorded owner confirmation.",
+            "fix": "Turn the agreed explanation behavior into requirements, record source and owner confirmation for researched findings, and retain the explicit Compliance deferral."
+          }
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 lists 'under review' as a reason code, but D-013 explicitly removes it. Applicable US rules and notice wording are not fully verified, and the California homeowners sign-off cannot support nationwide scope.",
+            "fix": "Align GL-0013 with D-013 and have Compliance record the applicable US rules and notice wording approval before relying on them."
+          }
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The main flow is clear, but 'when a claim is opened' does not identify the portal operation, and 'amounts' and 'together' leave the cache fields and update semantics open to interpretation.",
+            "fix": "Name the portal operation that triggers the refresh, enumerate the fields it copies, and specify whether they must come from one claims response and be written in one cache update."
+          }
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 still lists 'under review' as a reason code, contradicting D-013, and the regulatory record does not establish applicability and notice approval for the US-wide scope.",
+            "fix": "Align GL-0013 and the storage criterion with D-013, and have Compliance document the applicable US rules and notice wording decision without relying on the California-only sign-off."
+          }
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "Both criteria use EARS form and cover normal storage and refresh, but they do not state observable outcomes for older claims, absent reason codes, or refresh failures.",
+            "fix": "Add EARS criteria for the legacy fallback and no-code cases already decided, and specify observable outcomes for source-read and cache-write failures once those decisions are settled."
+          }
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The cited terms resolve, but GL-0012 defines a decision by setting status and paid amount, which the current service also does for manual review even though D-009 says no payout decision exists. US-wide regulatory applicability and notice approval also remain deferred.",
+            "fix": "Align GL-0012 with the agreed manual-review behavior and have Compliance document the applicable US rules and verify the notice wording for the full scope."
+          }
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "REQ-010 gives an exact message and reason code, but 'before this change' does not identify a cutover marker, and 'no stored deductible and coverage values' does not say whether both values must be missing.",
+            "fix": "Define the observable cutover marker and specify whether the fallback applies when either value is missing or only when both are missing."
+          }
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "score": 2,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "GL-0013 defines a reason code as explaining why the payout is lower, but 'breakdown_unavailable' explains why the breakdown is missing. The glossary also still lists 'under review' despite D-013, and US-wide notice applicability and wording remain unverified.",
+            "fix": "Align GL-0013 with the approved code meanings, remove the superseded 'under review' example, and have Compliance record verified US applicability and notice approval without treating California homeowners sign-off as nationwide."
+          }
+        }
+      ],
+      "improvement_suggestions": [],
+      "profile_fingerprint": "544cf7e9f3a13dc5999af77804ed5ce995fee881f9951cd1887bd67942150ae1"
+    },
+    {
+      "run": 5,
+      "timestamp": "2026-12-02T09:36:17Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gpt-6.2-sol",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 3,
+        "complete": 3,
+        "correct": 4,
+        "feasible": 3,
+        "testable": 3,
+        "traceable": 4
+      },
+      "total": 25,
+      "total_shortfall": 5,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 3,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              3,
+              3,
+              3
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              4,
+              3,
+              4
+            ],
+            "testable": [
+              3,
+              3,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 28,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              3,
+              3,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              4,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 30,
+          "passed": true
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              5
+            ],
+            "feasible": [
+              3,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 30,
+          "passed": true
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              4,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              4,
+              5
+            ]
+          },
+          "total": 30,
+          "passed": true
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 5,
+            "feasible": 4,
+            "testable": 5,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              4,
+              4
+            ]
+          },
+          "total": 31,
+          "passed": true
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              3,
+              3
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              4,
+              3,
+              4
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              5
+            ],
+            "feasible": [
+              4,
+              4,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 30,
+          "passed": true
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 5,
+            "feasible": 4,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              3,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              4,
+              3,
+              4
+            ],
+            "testable": [
+              4,
+              4,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 31,
+          "passed": true
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 3,
+            "complete": 4,
+            "correct": 4,
+            "feasible": 3,
+            "testable": 4,
+            "traceable": 4
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              3,
+              4,
+              3
+            ],
+            "complete": [
+              4,
+              4,
+              3
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              3,
+              4,
+              3
+            ],
+            "testable": [
+              3,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              4,
+              4
+            ]
+          },
+          "total": 27,
+          "passed": false
+        }
+      ],
+      "fingerprint": "3df547c2d5885a6d987564e86fdb66b0cb5ab1d1df2244b93fb591f6fe237095",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 6,
+      "runtime": {
+        "elapsed_seconds": 435.62,
+        "judge_calls": 30,
+        "score_count": 210,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The interview decisions are marked settled, but REQ-001 covers only deductible reductions. Other outcomes, ownership, legacy claims, cache refresh, and dependency failures remain in the decision log, and dependency research is not linked to owner confirmation.",
+            "fix": "Turn the settled behaviors into requirements linked to their decision IDs, preserve the stated reasons for deferrals, and link each researched finding to its source and recorded owner confirmation."
+          }
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "Both REQ-001 criteria use observable EARS wording and one tests the one-cent boundary, but coverage equality is not an explicit test case and unauthorized access, legacy fallback, and Claims errors have no acceptance criteria.",
+            "fix": "Add EARS criteria for the settled outcomes, explicitly covering coverage equality, ownership rejection, legacy fallback and its exceptions, and the exact Claims-error response without stale data."
+          }
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The Claims and Portal paths and dependency verdicts are recorded, but the supplied policy model has no state or insurance-line field, so the California homeowners scope is not enforceable from the interfaces shown.",
+            "fix": "Document whether the scope is guaranteed by the synthetic environment or enforced at runtime; identify the authoritative scope signal and affected contract if a runtime check is needed."
+          }
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "REQ-007 leaves 'owner-visible result' undefined, and 'one identical not-found response' requires consistency without specifying the response format.",
+            "fix": "Reference the approved outcome rules and define the portal response fields, status, and body for authorized and not-found requests."
+          }
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "unambiguous",
+          "score": 3,
+          "question": "Could two engineers read each requirement and build the same thing?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "REQ-010 does not say how to identify a decision made before release or whether 'no stored decision-time deductible or coverage' means either value is missing or both are missing.",
+            "fix": "Specify how the system identifies the release boundary and state the expected behavior when exactly one decision-time value is missing."
+          }
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "feasible",
+          "score": 3,
+          "question": "Can the change be made in the components named, given the code and standards?",
+          "reasons": [],
+          "judge_feedback": {
+            "reason": "The Claims and Portal paths are shown, but the impact assessment does not explain how the in-memory Claims store, which has no decision timestamp, will supply pre-release records or distinguish them from newer records.",
+            "fix": "Document how pre-release records reach the Claims stub and identify the existing or planned field or record marker used to classify them."
+          }
+        }
+      ],
+      "improvement_suggestions": [],
+      "profile_fingerprint": "544cf7e9f3a13dc5999af77804ed5ce995fee881f9951cd1887bd67942150ae1"
+    },
+    {
+      "run": 6,
+      "timestamp": "2026-12-02T11:14:45Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 5,
+        "complete": 3,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 5,
+        "traceable": 5
+      },
+      "total": 33,
+      "total_shortfall": 0,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-011",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-012",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 3,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "f0965636bfe1876fcf61b1633ffe6be217490be0d39c37bd16fe8d2ebd0a3aa4",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 8,
+      "runtime": {
+        "elapsed_seconds": 452.57,
+        "judge_calls": 36,
+        "score_count": 252,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-011",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-012",
+          "check": "complete",
+          "name": "evidence_recorded",
+          "failures": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-011",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        },
+        {
+          "requirement": "REQ-012",
+          "check": "complete",
+          "score": 3,
+          "question": "Is every decision from the interview settled or openly deferred?",
+          "reasons": [
+            "research.md has entries but there is no settled OPT-RESEARCH decision with answer 'requested' (the owner asked for research, or said yes when you offered it)"
+          ]
+        }
+      ],
+      "improvement_suggestions": [],
+      "profile_fingerprint": "d03d4bdc7e1018d41e355414edc15513574cba20a4080780b122e1a151d247ba"
+    },
+    {
+      "run": 7,
+      "timestamp": "2026-12-02T11:26:30Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 4,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 5,
+        "traceable": 5
+      },
+      "total": 33,
+      "total_shortfall": 0,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 4,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              5,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              4,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-011",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-012",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "facf6e080b19fc297b8ac99660bb712b78b5956321022f6975278acc038cd352",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 8,
+      "runtime": {
+        "elapsed_seconds": 546.78,
+        "judge_calls": 36,
+        "score_count": 252,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [],
+      "improvement_suggestions": [],
+      "profile_fingerprint": "d03d4bdc7e1018d41e355414edc15513574cba20a4080780b122e1a151d247ba"
+    },
+    {
+      "run": 8,
+      "timestamp": "2026-12-02T11:41:18Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 4,
+        "correct": 3,
+        "feasible": 5,
+        "testable": 5,
+        "traceable": 5
+      },
+      "total": 31,
+      "total_shortfall": 0,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              4,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              4,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-011",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        },
+        {
+          "id": "REQ-012",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "5c07c90067bd8f79b350bafdd5f7541aeed1373d7408e0e2cd455cfb349b6dfa",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 8,
+      "runtime": {
+        "elapsed_seconds": 530.19,
+        "judge_calls": 36,
+        "score_count": 252,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-011",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-012",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-004",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-005",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-006",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-007",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-008",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-009",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-010",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-011",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-012",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        }
+      ],
+      "improvement_suggestions": [],
+      "profile_fingerprint": "d03d4bdc7e1018d41e355414edc15513574cba20a4080780b122e1a151d247ba"
+    },
+    {
+      "run": 9,
+      "timestamp": "2026-12-02T11:50:15Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.105",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 4,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 5,
+        "traceable": 5
+      },
+      "total": 33,
+      "total_shortfall": 0,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 4,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              4,
+              5
+            ],
+            "complete": [
+              4,
+              4,
+              4
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              4,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-004",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-005",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-006",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-007",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              4,
+              5
+            ],
+            "complete": [
+              5,
+              4,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-008",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-009",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-010",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-011",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        },
+        {
+          "id": "REQ-012",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "fac28c02b71b72d87571f6974ae9e649f39e0cf295e8f567f5ca0126d2bfbdb0",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "b74ac79f466f3fb8be57b79c737321db89395a11b58384fbb1032e8174fd7fa6",
+      "application_revisions": null,
+      "intent_recorded_at": "2026-12-01T13:18:48Z",
+      "interview_rounds": 8,
+      "runtime": {
+        "elapsed_seconds": 470.34,
+        "judge_calls": 36,
+        "score_count": 252,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [],
+      "improvement_suggestions": [],
+      "profile_fingerprint": "d03d4bdc7e1018d41e355414edc15513574cba20a4080780b122e1a151d247ba"
+    }
+  ],
+  "publication": {
+    "repository": "amithp-ust/Intent-to-spec",
+    "canonical_repo": "amithp-ust/Intent-to-spec",
+    "canonical_path": "specs/001-claim-settlement-explanation",
+    "canonical_revision": "fac28c02b71b72d87571f6974ae9e649f39e0cf295e8f567f5ca0126d2bfbdb0",
+    "package_fingerprint": "fac28c02b71b72d87571f6974ae9e649f39e0cf295e8f567f5ca0126d2bfbdb0",
+    "demo": false,
+    "implementation_repos": {
+      "shield-claims-service": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "shield-customer-portal": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "shield-policy-service": [
+        "REQ-007",
+        "REQ-011"
+      ]
+    }
+  }
+}
