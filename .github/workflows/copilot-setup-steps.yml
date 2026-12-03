@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: UST-PACE/Intent-to-spec-accelerator
-          ref: "2783fc088f25033a164f29dfc735628ddf75b623"
+          ref: "e5a818304c0d3e711fcf14ad5f8ba7369dc3d531"
           token: ${{ secrets.I2S_ACCELERATOR_TOKEN }}
           path: .i2s-tool
           persist-credentials: false
