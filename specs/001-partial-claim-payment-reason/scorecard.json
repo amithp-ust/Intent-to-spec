@@ -1,0 +1,1956 @@
+{
+  "feature": "001-partial-claim-payment-reason",
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-12-23T04:50:59Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 4,
+        "correct": 3,
+        "feasible": 5,
+        "testable": 3,
+        "traceable": 5
+      },
+      "total": 29,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 4,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 3,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              4,
+              4
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              3,
+              3,
+              3
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 29,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              5,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "4f4e39a8e363315eee6e288742b1ebf8ed71ff830c4802f655d4a66ac60b37a6",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 4,
+      "runtime": {
+        "elapsed_seconds": 116.79,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"assume\" in \"answer: Display exactly \"Explanation not available for this claim.\" Do not gener\"",
+            "assumption wording: \"assume\" in \"- When the claims service has no explanation available for an older claim, the c\""
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"assume\" in \"answer: Display exactly \"Explanation not available for this claim.\" Do not gener\"",
+            "assumption wording: \"assume\" in \"- When the claims service has no explanation available for an older claim, the c\""
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "no_assumptions",
+          "failures": [
+            "assumption wording: \"assume\" in \"answer: Display exactly \"Explanation not available for this claim.\" Do not gener\"",
+            "assumption wording: \"assume\" in \"- When the claims service has no explanation available for an older claim, the c\""
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "assumption wording: \"assume\" in \"answer: Display exactly \"Explanation not available for this claim.\" Do not gener\"",
+            "assumption wording: \"assume\" in \"- When the claims service has no explanation available for an older claim, the c\""
+          ]
+        },
+        {
+          "requirement": "REQ-001",
+          "check": "testable",
+          "score": 3,
+          "question": "Can every requirement be verified by a test someone could write today?",
+          "reasons": [
+            "judge scored below the minimum without a deterministic failure"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "assumption wording: \"assume\" in \"answer: Display exactly \"Explanation not available for this claim.\" Do not gener\"",
+            "assumption wording: \"assume\" in \"- When the claims service has no explanation available for an older claim, the c\""
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "assumption wording: \"assume\" in \"answer: Display exactly \"Explanation not available for this claim.\" Do not gener\"",
+            "assumption wording: \"assume\" in \"- When the claims service has no explanation available for an older claim, the c\""
+          ]
+        }
+      ],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 2,
+      "timestamp": "2026-12-23T04:57:52Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 3,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 31,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 31,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "ebc675e83a828442a879c74fb2b6d3ba578e51227823073036f0de1f0e18be6c",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 83.72,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |"
+          ]
+        }
+      ],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 3,
+      "timestamp": "2026-12-23T05:02:45Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 3,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 31,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              3,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 31,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "84098f549a80a5d35289095e2b7e6de4b85a6776601817112adf78d9c27430dc",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 92.2,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        }
+      ],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 4,
+      "timestamp": "2026-12-23T05:18:30Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 3,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 31,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              4,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 31,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              3,
+              3,
+              3
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "84098f549a80a5d35289095e2b7e6de4b85a6776601817112adf78d9c27430dc",
+      "context_fingerprint": "435ff2cb9b38417284b20394a5103207fa9e821c39be17f40cab9a0d6f80271a",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 85.1,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "terms_resolved",
+          "failures": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "NEW-TERM not in glossary: Claims Business Owner |",
+            "NEW-TERM not in glossary: Claims Business Owner`"
+          ]
+        }
+      ],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 5,
+      "timestamp": "2026-12-23T10:11:04Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 33,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "373fb19299a0f96787d78b4e48c15f339a992d99ce31ee97480171a1a8994ac7",
+      "context_fingerprint": "dbb845fefdc0fbfdb25ebafdec251a2834c6ed4ce71852efe16e7345cd1d14cd",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 89.99,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 6,
+      "timestamp": "2026-12-23T10:17:29Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 3,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 31,
+      "passed": false,
+      "ready_for_build": false,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 31,
+          "passed": false
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 32,
+          "passed": false
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 3,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              4,
+              4,
+              4
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": false
+        }
+      ],
+      "fingerprint": "07b0786abe66e6f767a8d0d32c6329cba95136d9be23f6a6ce841ed1c26ca5b2",
+      "context_fingerprint": "dbb845fefdc0fbfdb25ebafdec251a2834c6ed4ce71852efe16e7345cd1d14cd",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 95.94,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "name": "regulations_addressed",
+          "failures": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "requirement": "REQ-001",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-002",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        },
+        {
+          "requirement": "REQ-003",
+          "check": "correct",
+          "score": 3,
+          "question": "Is every business term and rule consistent with the glossary and standards?",
+          "reasons": [
+            "none: listed under Deferred regions but no deferred decision carries region: none"
+          ]
+        }
+      ],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 7,
+      "timestamp": "2026-12-23T10:21:28Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 33,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "564f64f11ecdaf7dca30cbd991e62852ac5fca5ec5e090d53890a4983110a5ec",
+      "context_fingerprint": "dbb845fefdc0fbfdb25ebafdec251a2834c6ed4ce71852efe16e7345cd1d14cd",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 91.52,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    },
+    {
+      "run": 8,
+      "timestamp": "2026-12-23T10:27:03Z",
+      "surface": "copilot",
+      "spec_format": "spec-kit",
+      "entry_point": "unvetted-idea",
+      "judge": {
+        "provider": "copilot",
+        "model": "gemini-4-hydrogen",
+        "version": "service-managed",
+        "protocol": "isolated-stdin-token-v1",
+        "cli_version": "1.0.115",
+        "model_version_exception": true
+      },
+      "scores": {
+        "clarity": 5,
+        "unambiguous": 4,
+        "complete": 5,
+        "correct": 5,
+        "feasible": 5,
+        "testable": 4,
+        "traceable": 5
+      },
+      "total": 33,
+      "passed": true,
+      "ready_for_build": true,
+      "readiness_gaps": [],
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 4,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              4,
+              4,
+              4
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              4
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 33,
+          "passed": true
+        },
+        {
+          "id": "REQ-002",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 4,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              4,
+              4,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 34,
+          "passed": true
+        },
+        {
+          "id": "REQ-003",
+          "scores": {
+            "clarity": 5,
+            "unambiguous": 5,
+            "complete": 5,
+            "correct": 5,
+            "feasible": 5,
+            "testable": 5,
+            "traceable": 5
+          },
+          "raw_scores": {
+            "clarity": [
+              5,
+              5,
+              5
+            ],
+            "unambiguous": [
+              5,
+              5,
+              5
+            ],
+            "complete": [
+              5,
+              5,
+              5
+            ],
+            "correct": [
+              5,
+              5,
+              5
+            ],
+            "feasible": [
+              5,
+              5,
+              5
+            ],
+            "testable": [
+              5,
+              5,
+              5
+            ],
+            "traceable": [
+              5,
+              5,
+              5
+            ]
+          },
+          "total": 35,
+          "passed": true
+        }
+      ],
+      "fingerprint": "564f64f11ecdaf7dca30cbd991e62852ac5fca5ec5e090d53890a4983110a5ec",
+      "context_fingerprint": "dbb845fefdc0fbfdb25ebafdec251a2834c6ed4ce71852efe16e7345cd1d14cd",
+      "rubric_fingerprint": "e28e0cf7dd0d0f3d330807340594bdcbc86a3bd435f0fe7b74e80d7701e4ba8d",
+      "application_fingerprint": "fb2ced5af68f6e1e1acc8bbfac4ce441c0b6d71e043d51f5712ce76ed091a001",
+      "application_revisions": {
+        "amithp-ust/shield-claims-service": "ebd51a09c42753b4ca79ee46fcb9fa61295823b3",
+        "amithp-ust/shield-customer-portal": "e336c199fdf2a5ca91415b640ad8f90b51f2b803"
+      },
+      "intent_recorded_at": "2026-12-23T04:21:03Z",
+      "interview_rounds": 5,
+      "runtime": {
+        "elapsed_seconds": 93.89,
+        "judge_calls": 9,
+        "score_count": 63,
+        "scoring_mode": "rubric",
+        "workers": 4,
+        "timeout_seconds": 600
+      },
+      "deterministic_failures": [],
+      "gaps": [],
+      "profile_fingerprint": "33200dde6b35834c35c31629e21cd8a1d51b6b017ff774f1f9c92150279e97b7"
+    }
+  ]
+}

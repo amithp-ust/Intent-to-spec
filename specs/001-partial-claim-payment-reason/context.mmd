@@ -1,0 +1,18 @@
+flowchart LR
+    Owner["Policy owner<br/>GL-0011"]
+    Portal["Customer portal<br/>CM-PORTAL"]
+    Claims["Claims service<br/>CM-CLAIMS"]
+    Policy["Policy service<br/>CM-POLICY"]
+    Fraud["Fraud scoring<br/>CM-FRAUD"]
+    Billing["Billing service<br/>CM-BILLING"]
+    Underwriting["Underwriting rules<br/>CM-UW-RULES"]
+
+    Owner -->|"views claim explanation"| Portal
+    Portal -->|"claim status and explanation"| Claims
+    Portal -->|"policy summary"| Policy
+    Portal -->|"premium schedule"| Billing
+    Claims -->|"coverage and deductible"| Policy
+    Claims -->|"review score"| Fraud
+    Claims -->|"create payout"| Billing
+    Billing -->|"policy data"| Policy
+    Policy -->|"underwriting rules"| Underwriting
